@@ -11,9 +11,14 @@ built pk3 is in [pk3/](pk3/); [VERSION](VERSION) is the source's number.
 
 ## Builds, 2.0.2a to now
 
-Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5.3.pk3`. Builds marked
+Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5.4.pk3` (3.0.5.3 stays beside it). Builds marked
 *rig only* were tested on the development rig. Nothing in this changelog has been confirmed in the owner's headset yet.
 
+- **3.0.5.4** (12-12; *rig only*). `pk3/03_BD22_VR-Reloaded_3.0.5.4.pk3`, beside 3.0.5.3. The punch, butt strike and pistol whip
+  are RSQ Melee's now (this pack's own are gone). Door lift moved to RSQ Melee. Snap turns no longer fire the axe, the
+  Dragonslayer, the chainsaw or the reload gesture. Bullet-hit dots are engine particles (far cheaper). The throw is the
+  series' newest (snap-turn safe). Two-handed swings no longer punch; Rocket lock-on search and dual-wield inventory walks are
+  cheaper. The REMA compat pk3 is still 3.0.5.3's.
 - **REMA compat for 3.0.5.3** (12-07; *rig only*). `pk3/03r_BD22_VR-Reloaded_3.0.5.3_REMA.pk3`, made by the new
   `tools/rema/make_rema_compat.py`: on REMA the guns are drawn in the world in RS Avatar's hands, and these 8 scripts make
   shots, casings, scopes, the flamethrower tip and hand reloads follow the drawn gun. The release pk3 is unchanged. Load
