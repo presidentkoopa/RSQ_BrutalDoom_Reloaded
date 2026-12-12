@@ -181,7 +181,7 @@ turns the scope off and on, which saves the Quest a second view of the world.
 - **The Dragonslayer** needs a real swing, and two hands double its damage.
 - **The chainsaw** cuts whatever it touches while you hold the trigger.
 - **Real punches** with either fist, and a **pistol whip** with any pistol or revolver.
-- **Lift doors by hand:** take hold of a door and raise it. Past 40% it opens the rest of the way.
+- **Lift doors by hand** with RSQ Melee loaded (the door lift is Melee's since 2026-12-12): take hold of a door and raise it. Past 40% it opens the rest of the way.
 
 
 
@@ -214,7 +214,7 @@ under `src/zscript/`, each family with its own prefix so nothing collides with B
 |---|---|---|
 | `rsq/` | 10,040 in 39 files | The hands (`hands.zs`, the biggest at 1,436), dual wield (`dual.zs`, `dualtable.zs`), True Bullets (`playerrounds.zs`, `shotfx.zs`, the Dakka dots ported to ZScript), Ballistics, the muzzle and Two-Hand Spread, the Reload Gesture and its gate (`flick.zs`), live scopes, rocket lock-on, casings, skin tones, Instant Switch |
 | `rsr/` | 8,182 in 9 files | Reloading by hand: magazines and the off hand (`vreload.zs`), break-open guns (`rsr_break.zs`), the pump and its shell port (`rsr_pump.zs`), the under-barrel launcher (`rsr_m203.zs`), revolvers, and the capture zones that guide a magazine home (`rsr_assist.zs`) |
-| `rsvr/` | 3,427 in 5 files | Melee (`melee.zs`, 2,066 lines: the axe, the Dragonslayer, the chainsaw, punches, pistol whips), the axe pool (carry ten, throw from either hand), lifting doors by hand |
+| `rsvr/` | 3,427 in 5 files | Melee (`melee.zs`, 2,066 lines: the axe, the Dragonslayer, the chainsaw, punches, pistol whips), the axe pool (carry ten, throw from either hand) |
 | `rsld/` | 12,128 in 36 files | LegenDoom mode: 178 effects on Brutal Doom's guns, one file per group, the drops, the re-rolls and the Boss kiosk |
 | `rsg/`, `nosniper/` | 880 | The grenade (pins, teeth, cooking, shooting it out of the air) and the stand-ins for the six switched-off guns |
 
