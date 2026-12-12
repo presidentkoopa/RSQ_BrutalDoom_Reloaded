@@ -103,8 +103,6 @@ OptionMenu "RSQ_Options"
 	Option "Ballistics", "rsq_ballistics", "RSQ_Ballistics"
 	// tip: Throw grenades with your hand.
 	Option "VR Throwing", "rsg_vr", "OnOff"
-	// tip: A real punch with either fist lands a hit.
-	Option "VR Punching", "rsq_punch", "OnOff"
 	// tip: Weapons change at once, with no raise or lower.
 	Option "Instant Switch", "rsq_instant_switch", "OnOff"
 	StaticText " "

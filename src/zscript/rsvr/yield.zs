@@ -1,37 +1,32 @@
-// 2.0.4u RSQ MELEE IS THE MELEE MOD (owner 2026-11-13 01:32: "GET THE MELEE INTO RSQ MELEE ... IT IS CALLED RSQ MELEE NOT
-// RSQ SOMEMELEE"). The gun as a club and the empty-hand VR punch moved to RSQ Melee (RSQ_UBQSeries Melee/zscript/rsqml/
-// club.zs), ported line for line, the same numbers:
+// THE GUN AS A CLUB AND THE VR PUNCH ARE RSQ MELEE'S (2026-12-12, owner: "STRIP BD22 VR's own punch, butt strike and pistol
+// whip -- RSQ Melee owns them"). 2.0.4u moved them to RSQ Melee (RSQ_UBQSeries Melee/zscript/rsqml/club.zs, ported line for
+// line) and kept this pack's own copies for play without RSQ Melee. Those copies are gone now:
 //   the butt strike   melee.zs RSVR_Hand kinds RIFLEBUTT..MG42BUTT (rsq_butt, rsq_butt_speed, rsvr_butt_fwd)
 //   the pistol whip   melee.zs RSVR_Hand kinds PISTOL, REVOLVER, either hand (rsq_pistol_whip, rsq_whip_speed, rsvr_melee_down)
-//   the VR punch      rsq/fists.zs RSQ_FistHand (rsq_punch, rsq_punch_use)
-// WITH RSQ MELEE LOADED this pack's own stand down: it is asked by NAME at run time (RSQML_Service "owns" "club" / "punch"),
-// never linked, so this pack still loads and plays alone, and WITHOUT RSQ Melee it keeps its own, exactly as in 2.0.4t.
-// RSQ Melee knows this pack hands them over by this class's name (RSVR_MeleeYield); an older BD22 VR Reloaded keeps its
-// own strike and RSQ Melee leaves it alone.
+//   the VR punch      rsq/fists.zs RSQ_FistHand (rsq_punch, rsq_punch_use; the VR Punching row)
+// Without RSQ Melee no gun clubs and no fist punches by a swing here; Brutal Doom's own melee (the kick, the fists' trigger
+// punch when No Trigger Punch is off) is untouched.
 // Stays here, as each weapon's own attack: the axe (swing and throw), the Dragonslayer, the chainsaw. Also stays: the
 // Melee Hit Flash (melee.zs WorldThingDamaged: it draws on any player's MeleeStrike / KickAttack hit, RSQ Melee's too),
-// No Trigger Punch (fists.zs RSQ_NoTrigPunch: it stops BD22's canned button punch, a weapon's own animation).
-// rsvr_melee_log 1 logs who does each blow and when this pack's stand down.
+// No Trigger Punch (fists.zs RSQ_NoTrigPunch), and the off hand's fist weapon RSQ_Hands (it does the immersive reloads).
+//
+// WHAT RSQ MELEE ASKS OF THIS PACK BY NAME (none of it linked), kept so RSQ Melee and its LegenDoom mode behave as before:
+//   the class RSVR_MeleeYield exists   RSQ Melee's club.zs RSQML_Club.On(): this pack hands the butt strike, the pistol
+//                                      whip and the VR punch over, so RSQ Melee does them (with RSVR_MeleeHandler and
+//                                      Brutal Doom's BrutalWeapon). Without this class RSQ Melee would think an older
+//                                      BD22 VR Reloaded is loaded that strikes by itself, and stand its own club down.
+//   GetInt("punch.record", "", hand, mps, strike)   RSVR_MeleeService below: RSQ Melee's port of the VR punch records its
+//                                      strike as the old punch did (hand 0 main / 1 off, the swing in m/s), so the
+//                                      LegenDoom mode's fist effects read it (rsld handler.zs StrikeHand, ld_g7_fx.zs Swing).
+// (RSQ Melee's RSQML_Service "owns" "club" / "punch" is no longer asked: there is nothing here to stand down.)
 class RSVR_MeleeYield play
 {
-	// RSQ Melee's answer, asked once a second (and on each map) by RSVR_MeleeHandler: the service lookup is not per swing
-	static bool Club(PlayerPawn mo) { let h = RSVR_MeleeHandler(EventHandler.Find('RSVR_MeleeHandler')); return h ? h.mlClub : Ask("club"); }
-	static bool Punch(PlayerPawn mo) { let h = RSVR_MeleeHandler(EventHandler.Find('RSVR_MeleeHandler')); return h ? h.mlPunch : Ask("punch"); }
-
-	static bool Ask(String what)
-	{
-		let s = RSVR_Lookup.Find("RSQML_Service").Next();	// the cached lookup, rsvr_lookup.zs (performance, 2026-11-27)
-		return s && s.GetInt("owns", what) == 1;
-	}
-
-	static bool Logs(PlayerPawn mo) { return mo && RSQ.PlayerInt(mo, 'rsvr_melee_log', 0) > 0; }
+	// 2.0.4u-3.0.4.x asked RSQ Melee here whether it did the club and the punch. Kept as the name RSQ Melee looks for, and
+	// so a caller of the old functions still compiles: this pack does neither now, whoever is loaded.
+	static bool Club(PlayerPawn mo) { return true; }
+	static bool Punch(PlayerPawn mo) { return true; }
 }
 
-// What RSQ Melee asks of this pack by name (none of it linked):
-//   GetInt("punch.record", "", hand, mps, strike)   RSQ Melee's port of the VR punch records its strike as rsq/fists.zs
-//                                                   does (hand 0 main / 1 off, the swing in m/s), so the LegenDoom mode's
-//                                                   fist effects read it as before (rsld handler.zs StrikeHand, ld_g7_fx.zs
-//                                                   Swing). 1 recorded, 0 not.
 class RSVR_MeleeService : Service
 {
 	override int GetInt(String request, String stringArg, int intArg, double doubleArg, Object objectArg, Name nameArg)

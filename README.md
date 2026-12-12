@@ -180,7 +180,8 @@ turns the scope off and on, which saves the Quest a second view of the world.
   monster first and the axe homes on it. You can carry ten.
 - **The Dragonslayer** needs a real swing, and two hands double its damage.
 - **The chainsaw** cuts whatever it touches while you hold the trigger.
-- **Real punches** with either fist, and a **pistol whip** with any pistol or revolver.
+- **Punches, pistol whips and butt strikes are RSQ Melee's:** load it and swing a fist or a gun. Without it this pack
+  swings only the axe, the Dragonslayer and the chainsaw.
 - **Lift doors by hand** with RSQ Melee loaded (the door lift is Melee's since 2026-12-12): take hold of a door and raise it. Past 40% it opens the rest of the way.
 
 
@@ -214,7 +215,7 @@ under `src/zscript/`, each family with its own prefix so nothing collides with B
 |---|---|---|
 | `rsq/` | 10,040 in 39 files | The hands (`hands.zs`, the biggest at 1,436), dual wield (`dual.zs`, `dualtable.zs`), True Bullets (`playerrounds.zs`, `shotfx.zs`, the Dakka dots ported to ZScript), Ballistics, the muzzle and Two-Hand Spread, the Reload Gesture and its gate (`flick.zs`), live scopes, rocket lock-on, casings, skin tones, Instant Switch |
 | `rsr/` | 8,182 in 9 files | Reloading by hand: magazines and the off hand (`vreload.zs`), break-open guns (`rsr_break.zs`), the pump and its shell port (`rsr_pump.zs`), the under-barrel launcher (`rsr_m203.zs`), revolvers, and the capture zones that guide a magazine home (`rsr_assist.zs`) |
-| `rsvr/` | 3,427 in 5 files | Melee (`melee.zs`, 2,066 lines: the axe, the Dragonslayer, the chainsaw, punches, pistol whips), the axe pool (carry ten, throw from either hand) |
+| `rsvr/` | 3,427 in 5 files | Melee (`melee.zs`: the axe, the Dragonslayer, the chainsaw; punches and pistol whips are RSQ Melee's), the axe pool (carry ten, throw from either hand) |
 | `rsld/` | 12,128 in 36 files | LegenDoom mode: 178 effects on Brutal Doom's guns, one file per group, the drops, the re-rolls and the Boss kiosk |
 | `rsg/`, `nosniper/` | 880 | The grenade (pins, teeth, cooking, shooting it out of the air) and the stand-ins for the six switched-off guns |
 
@@ -237,7 +238,7 @@ The rest of the repo:
 **Legendary Economy** at the top, then hands and skin tone, the HUD (Brutal Doom's status bar or the **VR Row**: each
 hand's ammo on its side, the face between health and armour), and blocks for **Reloading** (VR Reloading, the Reload
 Gesture, what grabs the ammo, where a magazine comes from), **Combat** (True Bullets and its two sliders, Ballistics,
-throwing, punching, Instant Switch), **Weapons**, **Bullets**, **Grenades** and **Casings**. Under it are
+throwing, Instant Switch), **Weapons**, **Bullets**, **Grenades** and **Casings**. Under it are
 **Dual Wield**, **Voxels** and **Test and Debug** (fine-tuning sliders and the debug switches). With LegenDoom loaded
 there is a **LEGENDOOM x BD22 VR** page too.
 
@@ -262,7 +263,8 @@ Everything else described on this page is on. The pack binds no keys.
 - **The under-barrel launcher only unlatches while you two-hand the gun,** and the latch is always the off trigger.
 - **Scopes and Hand Skin Tone are single player only.**
 - **The Voxels page's Casings row overrides Casing Models.**
-- **Your fists punch when you swing them.** The trigger does not throw a canned punch in VR.
+- **Your fists punch when you swing them, with RSQ Melee loaded.** The trigger does not throw a canned punch in VR
+  (No Trigger Punch).
 - **With LegenDoom loaded,** Brutal Doom's own Dual Pistols weapon is put away. Hold a pistol in each hand instead.
 
 <p align="center"><img src="renders/readme/divider.png" alt=""></p>

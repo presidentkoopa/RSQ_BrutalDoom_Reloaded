@@ -908,28 +908,12 @@ class RSQ_Hands : Weapon
 			// from the gun still swung (Melee/Swing) and punched -- 1.92 never did that with a gun out.
 			// 2.0.3y (owner 11-06: "in bd my hands animate a punch, which isn't good... i just don't need the
 			// swinging fist automatically, when i swing it myself"): the off TRIGGER no longer throws the animated
-			// jab. The off fist still punches when you swing it (rsq_punch, fists.zs RSQ_FistHand, and RSQ Melee).
+			// jab. The off fist punches when you swing it with RSQ Melee loaded (2026-12-12: this pack's own VR punch is gone).
 			return;	// 2.0.5n: the old trigger jab that followed here could never run and is gone
 		}
 		offMesh = seq[offPunchTic];
-		if (offPunchTic == 2)
-		{
-			double ps = mo.Level.pixelstretch;
-			if (ps <= 0)
-				ps = 1.2;
-			Vector3 dir = RSVR_VRHand.OffDir(mo, 0, 0, ps);
-			Name sn = mo.CountInv('PowerStrength') > 0 ? 'MeleeStrike1Berserked' : 'MeleeStrikeNormal';
-			class<Actor> sc = RSQ_Fists.Cls(sn);
-			let a = sc ? Actor.Spawn(sc, RSVR_VRHand.OffPos(mo), ALLOW_REPLACE) : null;
-			if (a)
-			{
-				a.target = mo;
-				a.angle = VectorAngle(dir.x, dir.y);
-				a.pitch = -asin(clamp(dir.z, -1, 1));
-				a.vel = dir * 16;
-			}
-			RSQ_Fists.PunchUse(mo, RSVR_VRHand.OffPos(mo), dir);
-		}
+		// (2026-12-12: the jab's strike on the third frame is gone with this pack's punch, rsvr/yield.zs; the sequence was
+		// already unreachable since 2.0.5n -- nothing starts it -- and only the fist's frames are left)
 		offPunchTic++;
 	}
 

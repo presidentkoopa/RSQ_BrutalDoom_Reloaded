@@ -1,12 +1,10 @@
-// RS VR melee (zscript/rsvr/melee.zs): the axe and the Dragonslayer.
+// RS VR melee (zscript/rsvr/melee.zs): the axe, the Dragonslayer and the chainsaw.
 
 // How hard a swing has to be before the blade cuts. 1.0 is the shipped feel; higher asks for a
 // harder swing, lower cuts on less. Multiplies the per-weapon threshold.
 user float rsvr_melee_swing = 1.0;
-// How much of the pistol whip's motion must point DOWN: 0.25 is about 15 degrees below level. 2.0.5n: the axe and the
-// sword use their own fixed value (rsvr/melee.zs), whatever this is set to.
-user float rsvr_melee_down = 0.25;
-user int rsvr_melee_log = 0;	// 2.0.4u: 1 logs who does the butt strike / pistol whip / VR punch (this pack or RSQ Melee: rsvr/yield.zs)
+// (2026-12-12: rsvr_melee_down, the pistol whip's must-swing-down share, went with the whip to RSQ Melee: rsvr/yield.zs)
+user int rsvr_melee_log = 0;	// 2026-12-12: 1 logs each snap turn that re-seeded the axe / sword / chainsaw reading (rsvr/melee.zs Tick)
 
 // What you HOLD to ready the axe throw, as a usercmd button mask. Default 32 = BT_ALTATTACK
 // (F11: it was 16, which is BT_TURN180 -- d_event.h:46-47 -- so alt fire never held it),
@@ -36,4 +34,4 @@ user float rsvr_axe_lock_range = 1200.0;
 // F11: the throw's direction, 1 all the arm's motion, 0 all where the hand points (ShieldSaw: 0.7)
 user float rsvr_axe_throw_blend = 0.7;
 // (2.0.3f's doors lifted by hand, rsq_door*, went 2026-12-12: the door lift is RSQ Melee's, rsqml_door*)
-user float rsq_whip_speed = 5.0;	// 2.0.3g (owner 00:42): how hard a pistol whip must be swung (was 3.2, "too sensitive")
+// (2026-12-12: rsq_whip_speed went with the pistol whip to RSQ Melee)

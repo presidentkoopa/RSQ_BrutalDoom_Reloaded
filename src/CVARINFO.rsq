@@ -10,10 +10,7 @@ user int rsr_reload = 1;			// Reloading: 1 VR (zscript/rsr, on the guns that hav
 user bool rsq_reload_nonstd = true;	// 1.99x: Reload Non-Standard Guns -- the guns Brutal Doom gives no reload (zscript/rsq/counters.zs GUN[]); off = Brutal Doom's own
 nosave int rsq_ballistics = 1;	// 1.97 F5: 0 Stock (BD22), 1 Low, 2 Max; 2.0.4j (owner 11-12 03:41: "enhanced ballistics default on"): Low is the default
 nosave int rsq_ballistics_cfg = 0;	// 2.0.4j: 1 once a config saved under the old default (Stock) has been moved to Low (ballistics.zs WorldLoaded)	// enhanced impacts and projectile trails (server: they use playsim random)
-user int rsq_punch = 1;			// 2.0.5n (owner 11-24: "do both"): on by default (was 0): with No Trigger Punch on and this off, bare fists could not punch without RSQ Melee. VR punching: a real punch with either fist lands (zscript/rsq/fists.zs)
-// 2026-10-23: a punch that lands on a switch or any usable line works it, at the fist's own reach
-// instead of the engine's 64-unit use range. The LINE'S SPECIAL decides, not its texture.
-user bool rsq_punch_use = true;
+// (2026-12-12: rsq_punch and rsq_punch_use, the VR punch and its switch use, went: the VR punch is RSQ Melee's, rsvr/yield.zs)
 user bool rsq_no_trigger_punch = true;	// 2.0.3y (owner 11-06): in VR, BD22's fists throw no canned punch on trigger / alt fire; swing to punch (fists.zs RSQ_NoTrigPunch)
 nosave bool rsq_extra_weapons = false;	// cheats also give the MP40, MG42, Devastator, Hellish launcher, flame cannon, incendiary launcher (zscript/nosniper)
 user int rsr_grab_with = 0;		// 1.17 Grab ammo with: 0 off trigger, 1 off grip (1.14 rule), 2 Use key (only while a reload has the hand)
@@ -43,20 +40,13 @@ nosave bool rsq_moonlight_two = false;
 // zscript/rsq/counters.zs RSQ_Counters.Hud sets what SBARINFO.rsq draws.
 user int rsq_hud_ammo = 0;
 
-// 2.0.2 (owner r3 item 39): "Pistol Whip" -- swing a pistol or revolver into something and it strikes (zscript/rsvr/melee.zs).
-// The 1.97 kick-key gun bash (rsq_bash) is removed: the kick key is BD22's boot again.
-user bool rsq_pistol_whip = true;
+// (2026-12-12: rsq_pistol_whip went: the pistol whip is RSQ Melee's, rsvr/yield.zs)
 // the melee hit flash (zscript/rsq/bash.zs RSQ_BashFX), drawn on every melee hit
 user bool rsq_bash_flash = true;	// 2.0.3d (owner 21:53): the melee hit flash On / Off
 user int rsq_bash_fx = 0;		// which RS_CombatFX impact
 user int rsq_bash_tint = 0;		// recolours the hit flash, every style; 0 is the art as drawn
 
-// 1.97: the two-handed butt strike. OFF by default: of the three melee moves this
-// is the one most likely to misfire, because two hands on a rifle is the aiming
-// posture, so it is the player's choice to turn on.
-user int rsq_butt = 0;
-user float rsvr_butt_fwd = 0.5;		// of the butt's speed that must point forward
-user float rsq_butt_speed = 2.4;	// 2.0.3y (owner, BUGS_1.0 item 33): m/s at the stock a butt strike needs (was 3.6, fixed)
+// (2026-12-12: rsq_butt, rsvr_butt_fwd and rsq_butt_speed went: the butt strike is RSQ Melee's, rsvr/yield.zs)
 
 // 1.97 F5: per-gun recoil. Its own row, not the ballistics dial -- this costs one
 // float a tic, the effects cost a frame budget, and they are not the same decision.

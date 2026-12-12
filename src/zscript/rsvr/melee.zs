@@ -24,23 +24,8 @@ class RSVR_MeleeHandler : EventHandler
 {
 	RSVR_Hand hands[MAXPLAYERS];
 	RSVR_Hand offHands[MAXPLAYERS];	// 2.0.2: the off-hand axe (RSQ_Off_BrutalAxe)
-	// 2.0.4u (yield.zs): RSQ Melee does the butt strike and the pistol whip (mlClub) and the VR punch (mlPunch) while it
-	// is loaded; asked by name once a second and on each map
-	bool mlClub, mlPunch;
-	int mlAskAt;
-	void AskMelee()
-	{
-		bool c = RSVR_MeleeYield.Ask("club"), p = RSVR_MeleeYield.Ask("punch");
-		mlAskAt = level.maptime;
-		if (c == mlClub && p == mlPunch)
-			return;
-		mlClub = c;
-		mlPunch = p;
-		let mo = players[consoleplayer].mo;
-		if (RSVR_MeleeYield.Logs(mo))
-			Console.Printf("RSVR melee t%d: RSQ Melee %s: this pack's butt strike and pistol whip %s, its VR punch %s", level.maptime,
-				c || p ? "is loaded" : "is not loaded", c ? "stand down (RSQ Melee does them)" : "are its own", p ? "stands down" : "is its own");
-	}
+	// (2.0.4u's RSQ Melee question -- does it do the butt strike, the pistol whip, the VR punch? -- is gone with them,
+	// 2026-12-12: this pack has none of the three now, yield.zs)
 
 	// rsvr_axe_keys: the weapon hand's grip arrives as a KEY, not a usercmd button, so its codes
 	// become a synchronised event the same way rsr_grip_keys does in vreload.zs. Every machine
@@ -106,9 +91,6 @@ class RSVR_MeleeHandler : EventHandler
 	// the old level.
 	override void WorldLoaded(WorldEvent e)
 	{
-		mlClub = false;
-		mlPunch = false;
-		AskMelee();
 		for (int n = 0; n < MAXPLAYERS; n++)
 		{
 			keyDown[n] = false;	// a grip held through the exit is not a throw readied here
@@ -130,8 +112,6 @@ class RSVR_MeleeHandler : EventHandler
 
 	override void WorldTick()
 	{
-		if (level.maptime - mlAskAt >= 35 || level.maptime < mlAskAt)
-			AskMelee();
 		AxePickupTick();
 		for (int i = 0; i < MAXPLAYERS; i++)
 		{
@@ -441,6 +421,8 @@ class RSVR_Hand play
 	const SWORD_ARC = 34.0;		// 1 m of the point's travel (34 units a metre)
 	const SWORD_COOL = 12;		// about a third of a second
 	const SWORD_CALM = 4;		// tics below the speed that end a swing
+	// 2026-12-12: WHIP_SWING .. WHIP_USE below are the pistol whip's and the butt strike's, kept as the record of what RSQ
+	// Melee ported (club.zs); nothing here strikes with a gun now (KindOf)
 	const WHIP_SWING = 3.2;		// 1.97: a pistol is lighter than the axe
 	const BUTT_SWING = 3.6;		// 1.97: a long gun is heavy and swung short
 	// r4 (owner: "enemies back away as you close in, so the range is too short"). The butt strike
@@ -464,6 +446,11 @@ class RSVR_Hand play
 	const SAW_EVERY = 2;		// r6: tics between cuts on one body (BD22's held saw: A_CustomPunch(7) a tic)
 	const SAW_PAD = 4.0;		// r6: the bar's half-height, Chain_saw.md3 surface Cube.002_Cube z -11.3..1.0,
 							// x 1.5 (Scale) x 0.34 (34 units per metre / 100) = 3.1 map units, padded to 4
+	// 2026-12-12 code read: the snap-turn rule (Tick), RSQ Melee's numbers (club.zs RSQML_ClubHand, proven on the rig)
+	const SNAP_DEG = 10.0;		// a body yaw step this big in a tic is a turn, not an arm
+	const STILL_UNITS = 0.5;	// a blade point that moved less than this (about 1.5 cm) did not move: a stale frame
+	const TURN_LAG = 2;			// tics the turn takes through the two events to reach the pose
+	const TURN_WAIT = 35;		// how long a stale pose's late frame is waited for
 	const RISE = 0.15;			// of the blade's speed that may be upward before it is a backswing (about 9 degrees)
 
 	// rsvr_melee_swing scales how hard you have to swing; rsvr_melee_up is how much of the
@@ -516,6 +503,10 @@ class RSVR_Hand play
 	Vector3 prevRel;		// 1.11: the blade tip in the BODY's frame last tic (forward, left, up)
 	Vector3 prevRelIn;		// 1.97: and the inner end, so a butt strike can be asked to lead
 	int prevStamp;		// 1.97 F7: the stamp of the sample prevRel was taken from
+	double prevByaw;	// 2026-12-12 code read: the body yaw of that sample (the snap-turn rule in Tick)
+	bool turnStale;		// a snap's last lag tic found the blade unmoved: its late frame is still to come
+	Vector3 turnRel;
+	int turnTo, turnLagTo;
 	Actor lockTarget;	// the monster painted while a throw is readied
 	int lockSeen;		// 2.0.3e: the last tic the tagged monster was in sight
 	Actor lockRing;
@@ -723,50 +714,13 @@ class RSVR_Hand play
 			return SWORD;
 		if (n == 'Chain_saw')
 			return SAW;
-		// 2.0.4u: with RSQ Melee loaded the gun as a club is RSQ Melee's (yield.zs); without it, this pack's own as before
-		if (RSVR_MeleeYield.Club(mo))
-			return 0;
-		return ClubKind(mo, n);
-	}
-
-	// the butt strike and the pistol whip of the main hand's gun, whoever does them (KindOf; the stand-down log)
-	static int ClubKind(PlayerPawn mo, Name n)
-	{
-		if (RSQ.PlayerInt(mo, 'rsq_butt', 0) != 0)
-		{
-			if (n == 'Rifle')
-				return RIFLEBUTT;
-			if (n == 'Shot_Gun')
-				return SGBUTT;
-			if (n == 'SSG')
-				return SSGBUTT;
-			if (n == 'AssaultShotgun')
-				return ASGBUTT;
-			if (n == 'MP40')
-				return MP40BUTT;
-			if (n == 'BrutalSMG')
-				return SMGBUTT;
-			if (n == 'Machinegun')
-				return MGBUTT;
-			if (n == 'MG42')
-				return MG42BUTT;
-		}
-		// 2.0.2 (owner r3 item 39): "Pistol Whip" (rsq_pistol_whip, on by default) is its own option row
-		if (RSQ.PlayerInt(mo, 'rsq_pistol_whip', 1) == 0)
-			return 0;
-		if (n == 'BrutalPistol')
-			return PISTOL;
-		if (n == 'Revolver')
-			return REVOLVER;
-		// 2.0.2 (owner 2026-10-28 19:05): the Moonlight whips with the Shotvolver's (Revolver) whip points and
-		// move, copied as-is ("the handle is in the same enough place"): not measured on rev.md3
-		if (n == 'BrutalRevolver')
-			return REVOLVER;
+		// 2026-12-12 (owner: "STRIP BD22 VR's own punch, butt strike and pistol whip -- RSQ Melee owns them"): a gun is no
+		// club here any more, with or without RSQ Melee (it was this pack's own without it, 2.0.4u-3.0.4.x). The gun kinds
+		// (PISTOL..MG42BUTT), their striking points and their FBX moves stay below as data only: nothing returns them.
 		return 0;
 	}
 
-	// 2.0.2: what the OFF hand swings. Only the off-hand axe: the off hand's other weapons are guns, whose
-	// melee is the main hand's (and the fists' own punch, fists.zs).
+	// 2.0.2: what the OFF hand swings: only the off-hand axe (2026-12-12: the off-hand pistol whip is RSQ Melee's)
 	static int KindOfOff(PlayerPawn mo)
 	{
 		let p = mo.player;
@@ -774,52 +728,12 @@ class RSVR_Hand play
 			return 0;
 		if (p.OffhandWeapon is 'RSQ_Off_BrutalAxe')
 			return AXE;
-		// 2.0.4u: the off-hand pistol whip is RSQ Melee's with it loaded (yield.zs)
-		if (RSVR_MeleeYield.Club(mo))
-			return 0;
-		return OffClubKind(mo);
-	}
-
-	static int OffClubKind(PlayerPawn mo)
-	{
-		let p = mo.player;
-		// 2.0.3y (owner, BUGS_1.0 item 34: "i sometimes move weapons between hands, but i cannot pistol whip in
-		// offhand?"): a pistol or revolver in the off hand whips like the main hand's (same points, same swing,
-		// "Pistol Whip" and its Swing Needed row). With the off-hand rule (dual.zs) the off hand holds the off-hand
-		// version; the main versions are listed too, for a moment before it is swapped in.
-		if (RSQ.PlayerInt(mo, 'rsq_pistol_whip', 1) == 0)
-			return 0;
-		Name n = p.OffhandWeapon.GetClassName();
-		if (n == 'RSQ_Off_BrutalPistol' || n == 'BrutalPistol')
-			return PISTOL;
-		if (n == 'RSQ_Off_Revolver' || n == 'Revolver' || n == 'RSQ_Off_BrutalRevolver' || n == 'BrutalRevolver')
-			return REVOLVER;
 		return 0;
 	}
 
 	int KindFor(PlayerPawn mo)
 	{
 		return off ? KindOfOff(mo) : KindOf(mo);
-	}
-
-	// 2.0.4u (rsvr_melee_log): the gun in this hand would whip or butt-strike here, but RSQ Melee does it (yield.zs)
-	int yieldLogged;
-	void YieldLog(PlayerPawn mo)
-	{
-		let p = mo.player;
-		int yk = 0;
-		if (p && mo.health > 0 && RSVR_MeleeYield.Club(mo))
-		{
-			let w = off ? p.OffhandWeapon : p.ReadyWeapon;
-			if (w && (off || p.PendingWeapon == WP_NOCHANGE))
-				yk = off ? OffClubKind(mo) : ClubKind(mo, w.GetClassName());
-		}
-		if (yk == yieldLogged)
-			return;
-		yieldLogged = yk;
-		if (yk != 0)
-			Console.Printf("RSVR melee t%d: %s in the %s hand: this pack's %s stands down (RSQ Melee does it)", mo.Level.maptime,
-				(off ? p.OffhandWeapon : p.ReadyWeapon).GetClassName(), off ? "off" : "main", yk == PISTOL || yk == REVOLVER ? "pistol whip" : "butt strike");
 	}
 
 	// the weapon is in its held pose (AXEG A or a blood-colour copy, DSLA A):
@@ -1001,8 +915,6 @@ class RSVR_Hand play
 			lockRing.SetOrigin(RSVR_AxeLock.Above(lockTarget), true);
 
 		int k = KindFor(mo);
-		if (RSVR_MeleeYield.Logs(mo))
-			YieldLog(mo);
 		if (k != kind)
 		{
 			Reset();
@@ -1042,7 +954,63 @@ class RSVR_Hand play
 			prevRel = BodyFrame(mo, bout);
 			prevRelIn = BodyFrame(mo, bin);
 			prevStamp = pStamp;
+			prevByaw = pByaw;
 			havePrev = true;
+			return;
+		}
+
+		// 2026-12-12 code read: A SNAP TURN SWINGS NOTHING (owner: the snap-turn fix on everything that reads hand motion;
+		// the rule proven in RSQ Melee, RSQ_UBQSeries Melee/zscript/rsqml/club.zs RSQML_ClubHand, rig
+		// /home/claude/proof/snapfire). The F7 note above holds only when the hand sample and the body pose beside it come
+		// from the same frame. They do not on a snap: QuestZDoom writes the hands only when it renders, and the hand reaches
+		// this reader through two events a tic each (RSVR_HandSync's per-frame offset, then RSQ_PoseHandler's sample), so the
+		// turn arrives up to TURN_LAG tics after the body's yaw step -- and later still when no frame lands in between (a
+		// stale pose: the hand did not move on the snap tic). Measured in Melee's identical pipeline: a 45-degree snap read
+		// as a 9.7 m/s swing a tic or two after it. Here that was an axe whoosh and cut, a sword swing, a chainsaw sweep
+		// round the body. Now: a body yaw step of SNAP_DEG or more a tic re-seeds (the speed reading starts again); so does
+		// every sample through TURN_LAG tics after it; and a blade point that did not move on the last of those re-seeds once
+		// more on the first later tic it does move (the late frame arriving), within TURN_WAIT tics.
+		Vector3 relNow = BodyFrame(mo, bout);
+		bool reseed = false;
+		if (abs(Actor.DeltaAngle(prevByaw, pByaw)) >= SNAP_DEG * max(1, pStamp - prevStamp))
+		{
+			turnLagTo = mo.Level.maptime + TURN_LAG;
+			turnStale = false;
+			reseed = true;
+		}
+		else if (mo.Level.maptime <= turnLagTo)
+		{
+			if (mo.Level.maptime == turnLagTo)
+			{
+				turnStale = (relNow - prevRel).Length() < STILL_UNITS;
+				turnRel = relNow;
+				turnTo = mo.Level.maptime + TURN_WAIT;
+			}
+			reseed = true;
+		}
+		else if (turnStale)
+		{
+			if (mo.Level.maptime > turnTo)
+				turnStale = false;
+			else if ((relNow - turnRel).Length() >= STILL_UNITS)
+			{
+				turnStale = false;
+				reseed = true;
+			}
+		}
+		prevByaw = pByaw;
+		if (reseed)
+		{
+			if (RSQ.PlayerInt(mo, 'rsvr_melee_log', 0) > 0)
+				Console.Printf("RSVR melee t%d: %s hand re-seeded on a snap turn%s", mo.Level.maptime, off ? "off" : "main", turnStale ? ", pose stale" : "");
+			prevIn = bin; prevH = fH;
+			prevOut = bout;
+			prevPos = mo.pos;
+			prevRel = relNow;
+			prevRelIn = BodyFrame(mo, bin);
+			prevStamp = pStamp;
+			swingTics = 0;
+			calmTics = 0;
 			return;
 		}
 
@@ -1077,12 +1045,10 @@ class RSVR_Hand play
 			return;
 		}
 
-		bool isButt = k == RIFLEBUTT || k == SGBUTT || k == SSGBUTT || k == ASGBUTT || k == MP40BUTT || k == SMGBUTT || k == MGBUTT || k == MG42BUTT;
-		double thr = (k == AXE ? AXE_SWING : k == SWORD ? SWORD_SWING
-			: isButt ? clamp(Cv(mo, 'rsq_butt_speed', 2.4), 1.0, 8.0)	// 2.0.3y (owner item 33: "i need to do the motion extremely fast"): was BUTT_SWING 3.6
-			: clamp(Cv(mo, 'rsq_whip_speed', 5.0), 1.0, 12.0)) * vu / 35.	// 2.0.3g (owner 00:42, "pistol whip is too sensitive, make me whip harder"): was WHIP_SWING 3.2
+		// (2026-12-12: the butt strike's and the pistol whip's speeds went with them, to RSQ Melee)
+		double thr = (k == AXE ? AXE_SWING : SWORD_SWING) * vu / 35.
 			* max(0.2, Cv(mo, 'rsvr_melee_swing', 1.0))
-			* ((k == AXE || k == SWORD) ? 1.5 : 1.0);	// F11 (owner): "swing sensitivity seems too high"
+			* 1.5;	// F11 (owner): "swing sensitivity seems too high"
 		// 1.11 (owner: "goes insane with attacks just when I move around"). The blade is measured
 		// in the BODY's own frame (from the pawn, turned by the pawn's angle), so walking,
 		// strafing and turning move nothing; only the arm swinging the blade counts. (World
@@ -1096,7 +1062,6 @@ class RSVR_Hand play
 		Vector3 vel = (rel - prevRel) / gap;
 		prevRel = rel;
 		Vector3 relIn = BodyFrame(mo, bin);
-		Vector3 velIn = (relIn - prevRelIn) / gap;
 		prevRelIn = relIn;
 		prevStamp = pStamp;
 		double speed = vel.Length();
@@ -1108,16 +1073,10 @@ class RSVR_Hand play
 		// player winding up, so it does not cut, and it falls through to the calm branch below
 		// so the downswing that follows is a fresh swing with a cleared strike list.
 		double rise = speed > 0 ? vel.z / speed : 0;
-		// 2026-10-16 (owner): NO hits on the upswing. Only a level or downward blade cuts
-		// (rsvr_melee_up, default 0.15: about 9 degrees up at most; it was 0.55, about 33).
-		// 1.11 (owner): "swinging an axe DOWNWARD meaningfully". A blow must now point down by at
-		// least rsvr_melee_down of its speed (default 0.25, about 15 degrees below level); a
-		// level or rising blade never cuts.
-		bool backswing = rise > -clamp(Cv(mo, 'rsvr_melee_down', 0.25), 0.0, 0.9);
 		// F11 (owner): the axe and the sword cut on a DOWN or a SIDE swing, never an upswing --
-		// anything that rises more than about 9 degrees is a wind-up
-		if (k == AXE || k == SWORD)
-			backswing = rise > 0.15;
+		// anything that rises more than about 9 degrees is a wind-up (the pistol whip's must-point-down rule,
+		// rsvr_melee_down, went with the whip to RSQ Melee, 2026-12-12)
+		bool backswing = rise > 0.15;
 		// r6 (owner item 9): THE AXE CUTS ONLY WITH ITS EDGE LEADING. BladeIn is the top of the head
 		// and BladeOut the cutting edge, so rel - relIn is the way the edge faces, in the same body
 		// frame as the motion. Held like a gun the edge faces forward and down (BrutalAxe.md3 frame 5:
@@ -1133,25 +1092,6 @@ class RSVR_Hand play
 			if (lastEdge < clamp(Cv(mo, 'rsvr_axe_edge', 0.5), -1.0, 1.0))
 				backswing = true;
 		}
-		if (isButt)
-		{
-			// 1.97 the butt strike. Not the axe's must-point-DOWN test: this blow drives
-			// forward and up. And two hands is NOT the gate -- two hands on a rifle is how
-			// you hold a rifle. What separates it is the butt LEADING: the gun pivots about
-			// the front hand, so the stock outruns the muzzle. Walking moves both ends alike
-			// (and the body frame has already cancelled it) and raising the gun moves both;
-			// only the pivot does this.
-			// 2.0.3y (owner item 33): A SHOVE COUNTS TOO. The butt had to outrun the muzzle by 1.3x (rsvr_butt_lead,
-			// no menu row), so only a pivot struck and a straight shove -- both ends moving alike -- missed about half
-			// the time, by a hair either way. Now the blow only must not be MUZZLE-led (the muzzle more than BUTT_LEAD
-			// times the butt's speed): a pivot and a straight shove both strike; swinging the barrel round does not.
-			// Walking still moves nothing (the body frame), and raising the gun still fails the forward test.
-			double fwd = speed > 0 ? vel.x / speed : 0;
-			backswing = !RSVR_VRHand.Steadied(mo)
-				|| fwd < clamp(Cv(mo, 'rsvr_butt_fwd', 0.5), 0.0, 1.0)
-				|| velIn.Length() > speed * BUTT_LEAD;
-		}
-
 		// 2.0.2 (owner r3 item 38): the sword cuts only on a deliberate swing (SWORD_ARC, SWORD_COOL above)
 		bool fast = power >= 1 && !backswing;
 		if (k == SWORD)
@@ -1220,28 +1160,11 @@ class RSVR_Hand play
 			}
 			else
 				Sweep(mo, k, prevIn, prevOut, bin, bout, power);
-			Vector3 sd = bout - prevOut;
-			double sl = sd.Length();
-			if (sl > 0)
-				sd /= sl;
-			if (isButt && sl > 0)
-			{
-				// r4: the reach ahead of the stock (BUTT_REACH above)
-				Sweep(mo, k, prevOut, prevOut + sd * BUTT_REACH, bout, bout + sd * BUTT_REACH, power, BUTT_PAD);
-			}
-			// 2.0.3y (owner, BUGS_1.0 item 13: "punch, jab, hook, uppercut, whip, pistol whip, gun butt-shove all
-			// activate switches"): the pistol whip and the butt strike work a switch or door they hit, once a swing,
-			// as a Use press on that line (RSQ_Fists.LineUse: the line's special decides, never its texture). The gun
-			// itself (hand to striking end), then on along the blow: a fist's reach for the whip, the butt's reach
-			// for the butt. "Punch Switches Open" (rsq_punch_use) switches it off with the punches.
-			if ((isButt || k == PISTOL || k == REVOLVER) && !usedLine && sl > 0)
-				usedLine = RSQ_Fists.LineUse(mo, fH, prevOut, bout, isButt ? BUTT_REACH : WHIP_USE, isButt ? "butt strike" : off ? "off-hand pistol whip" : "pistol whip");
 		}
 		else if (++calmTics > 2)
 		{
 			swingTics = 0;
 			struck.Clear();
-			usedLine = false;
 		}
 		WallCheck(mo, bout, power);
 
@@ -1427,27 +1350,6 @@ class RSVR_Hand play
 			double il = into.Length();
 			ldSawCut = (p - fH).Length();
 			Launch(mo, 'SawDamageHorizontal', p, il > 0 ? into / il : dir, off ? 1 : 0);
-		}
-		else
-		{
-			// 1.97 the pistol whip: BD22's own punch, which is what this pack's fists
-			// already land (zscript/rsq/fists.zs), so its gore decides the result.
-			if (k == PISTOL || k == REVOLVER)
-			{
-				Launch(mo, mo.CountInv('PowerStrength') > 0 ? 'MeleeStrike1Berserked' : 'MeleeStrikeNormal', p, dir);
-				if (power >= 2.0)
-					Launch(mo, 'MeleeStrikeNormal', p, dir);
-			}
-			else
-			{
-				// 1.97 the butt strike: BD22's own kick, which is what a stock to the face is
-				// and what the gun bash already lands.
-				Launch(mo, mo.CountInv('PowerStrength') > 0 ? 'SuperKickAttack' : 'KickAttack', p, dir);
-			}
-			if (RSVR_MeleeYield.Logs(mo))	// 2.0.4u: this pack's own (RSQ Melee not loaded)
-				Console.Printf("RSVR melee t%d: this pack's own %s (%s hand, %s) hit %s, power %.2f", mo.Level.maptime,
-					k == PISTOL || k == REVOLVER ? "pistol whip" : "butt strike", off ? "off" : "main",
-					(off ? mo.player.OffhandWeapon : mo.player.ReadyWeapon).GetClassName(), t.GetClassName(), power);
 		}
 		if (!off)
 			Buzz(mo);	// the engine buzzes the WEAPON hand only; the off axe goes without

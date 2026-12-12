@@ -68,6 +68,11 @@ class RSQ_Flick : EventHandler
 	int btnAge[MAXPLAYERS][2];		// tics the press has waited for that hand
 	bool rdyPrev[MAXPLAYERS][2];	// that hand's gun was in its ready loop at the last WorldTick
 	int autoWatch[MAXPLAYERS];		// tics a hand reload starting on the main gun still finishes by itself
+	// 2026-12-12 code read: the snap-turn rule (WorldTick)
+	const SNAP_DEG = 10.0;			// a body yaw step this big in a tic is a turn
+	const TURN_LAG = 2;				// tics after it the hands may still be the frame drawn before it
+	double lastYaw[MAXPLAYERS];
+	int turnTo[MAXPLAYERS];
 
 	// the hand-held things that are not guns: they have no magazine to reload
 	static bool IsGun(Weapon w)
@@ -142,6 +147,18 @@ class RSQ_Flick : EventHandler
 			let p = mo.player;
 			bool alive = p.playerstate == PST_LIVE && mo.health > 0;
 			Button(mo, n, alive);
+			// 2026-12-12 code read: A SNAP TURN IS NO GESTURE (owner: the snap-turn fix on everything that reads hand motion;
+			// RSQ Melee's rule, /home/claude/proof/snapfire). The engine writes the controllers only when it renders, so for
+			// up to TURN_LAG tics after the body's yaw jumps the hands can still be the frame drawn before it: the gun's
+			// direction is then the old one against the new view. A snap turns the view and the gun together, so where
+			// the gun points against the view does not change: through the turn the off-screen test keeps its last
+			// answer, and the flick's history starts again (its elevation is not the yaw's, but a stale-then-fresh pair
+			// must never make a drop).
+			bool turning = abs(Actor.DeltaAngle(lastYaw[n], mo.angle)) >= SNAP_DEG;
+			lastYaw[n] = mo.angle;
+			if (turning)
+				turnTo[n] = level.maptime + TURN_LAG;
+			turning = level.maptime <= turnTo[n];
 			// 2.0.5n (owner 11-24: "Only switch off dual"): Dual Reload Gesture (rsq_flick) switches off the gesture for a gun
 			// in each hand only. A lone SSG, a lone rifle's launcher and a main gun beside a series item keep theirs
 			bool base = RSVR_VRHand.InVR(mo) && alive && mo.CountInv('IsPlayingAsPurist') == 0;
@@ -180,12 +197,18 @@ class RSQ_Flick : EventHandler
 				if (hotd)
 				{
 					// 2.0.5e: the gate (GATE_LAYER) does the rest, next tic, ahead of the gun
-					offScr[n][h] = OffScreen(mo, d, offScr[n][h]);
+					if (!turning)	// 2026-12-12: held through a snap turn (above)
+						offScr[n][h] = OffScreen(mo, d, offScr[n][h]);
 					count[n][h] = 0;
 					armed[n][h] = false;
 					continue;
 				}
 				offScr[n][h] = false;
+				if (turning)
+				{
+					count[n][h] = 0;	// 2026-12-12: the flick's reading starts again after a snap turn (above)
+					continue;
+				}
 				double e = asin(clamp(d.z, -1, 1));
 				head[n][h] = (head[n][h] + 1) % HIST;
 				el[n][h][head[n][h]] = e;
