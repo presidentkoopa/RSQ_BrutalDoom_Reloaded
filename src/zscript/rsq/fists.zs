@@ -165,7 +165,9 @@ class RSQ_FistHand play
 	int head, count;
 	bool ready;
 	double peak;			// forward reach at the last blow
-	int handIdx;			// 0 main, 1 off (set by RSQ_Fists)
+	int handIdx;			// 0 main, 1 off (set by RSQ_Fists); the off hand also follows the gun hand (gx, gy, gz)
+	double gx, gy, gz;		// 2026-12-12 code read: the gun hand in the body frame, read by the off hand
+	bool gHave;
 
 	void Tick(PlayerPawn mo, Vector3 hand, bool on)
 	{
@@ -173,6 +175,7 @@ class RSQ_FistHand play
 		{
 			count = 0;
 			ready = false;
+			gHave = false;
 			return;
 		}
 		let cv = CVar.FindCVar('vr_vunits_per_meter');
@@ -199,7 +202,18 @@ class RSQ_FistHand play
 		}
 		int prev = head;
 		head = (head + 1) % HIST;
-		fx[head] = lf; fy[head] = ll; fz[head] = lu;
+		fx[head] = lf; fy[head] = ll; fz[head] = lu;	// this hand's sample
+		// 2026-12-12 code read: the gun hand's step this tic, in the same body frame (the off hand only)
+		Vector3 gv = (0, 0, 0);
+		if (handIdx == 1)
+		{
+			Vector3 gd = RSVR_VRHand.HandPos(mo) - RSVR_HandSync.Body(mo);
+			double gf = gd.x * c + gd.y * s, gl = -gd.x * s + gd.y * c, gu = gd.z;
+			if (gHave)
+				gv = (gf - gx, gl - gy, gu - gz);
+			gx = gf; gy = gl; gz = gu;
+			gHave = true;
+		}
 		if (count < HIST)
 		{
 			count++;
@@ -231,8 +245,15 @@ class RSQ_FistHand play
 		if (lf - back < JAB_LEN * vu)
 			return;
 
+		// 2026-12-12 code read: a free off fist resting by the forend with no grip press (no steadying, so hands.zs
+		// still calls it a free fist) threw a punch -- MeleeStrikeNormal, Melee/Swing, PunchUse on a nearby switch, a
+		// LegenDoom fist record -- when the gun was swung fast with both hands. A blow of the off hand while the gun hand
+		// moves WITH it (at least half its speed along the blow) is the gun being swung, not a punch; a real punch moves
+		// the off hand away from the gun hand. (GNRC_Reloaded's port carried this patch first; it is upstream now.)
+		if (handIdx == 1 && RSQ_HandTable.Index(mo.player.ReadyWeapon) > 0 && gv dot v > 0.5 * speed * speed)
+			return;
 		ready = false;
-		peak = lf;
+		peak = lf;				// forward reach at this blow
 		Vector3 dir = (v.x * c - v.y * s, v.x * s + v.y * c, v.z) / speed;	// back to the world
 
 		Name sn = mo.CountInv('PowerStrength') > 0 ? 'MeleeStrike1Berserked' : 'MeleeStrikeNormal';

@@ -95,6 +95,46 @@ class RSQ_Dual : EventHandler
 	Weapon prevMain[MAXPLAYERS];
 	Weapon prevOff[MAXPLAYERS];
 	bool primed[MAXPLAYERS];	// had[] read once this level before any gift (a level start is no pickup)
+	Array<class<Actor> > gunCls, copyCls;	// 2026-12-12 code read: RSQ_DualTable's Gun(i) / Copy(i) as classes, looked up once (ReadOwned)
+
+	// 2026-12-12 code read (performance): WorldTick asked Owns() (a walk of the whole inventory, a few hundred BD22 tokens)
+	// about 20 times a tic -- each gun at the end of the tic, the pistol and each HasDual token at the start. Now ONE walk
+	// a tic, over the weapons only, fills had[] with the same answer Owns() gives (the gun or a subclass, not its copy);
+	// the start of the next tic reads that. A gun picked up between two tics is seen at the end of the tic after (one tic
+	// later than before), which only delays Pistol Start's / a HasDual token's copy by a tic (GrantBoth gives a picked-up
+	// gun's copy in the same tic anyway). had[] is read fresh at a level's first tic and at a respawn (primed).
+	void ReadOwned(PlayerPawn mo, int n)
+	{
+		int cnt = min(RSQ_DualTable.COUNT, MAXGUNS);
+		if (gunCls.Size() != cnt)
+		{
+			gunCls.Clear();
+			copyCls.Clear();
+			for (int i = 0; i < cnt; i++)
+			{
+				class<Actor> c = RSQ_DualTable.Gun(i);
+				class<Actor> cc = RSQ_DualTable.Copy(i);
+				gunCls.Push(c);
+				copyCls.Push(cc);
+			}
+		}
+		for (int i = 0; i < cnt; i++)
+			had[n][i] = false;
+		for (let it = mo.Inv; it; it = it.Inv)
+		{
+			if (!(it is 'Weapon'))
+				continue;
+			for (int i = 0; i < cnt; i++)
+			{
+				if (had[n][i])
+					continue;
+				class<Actor> gc = gunCls[i];
+				class<Actor> gcc = copyCls[i];
+				if (gc && it is gc && !(gcc && it is gcc))
+					had[n][i] = true;
+			}
+		}
+	}
 
 	static bool Logs(PlayerPawn mo) { return RSQ.PlayerInt(mo, 'rsq_switch_log', 0) > 0; }
 
@@ -397,10 +437,21 @@ class RSQ_Dual : EventHandler
 			let mo = players[n].mo;
 			let p = mo.player;
 			if (p.playerstate != PST_LIVE)
+			{
+				primed[n] = false;	// 2026-12-12 code read: had[] is read again when he lives (a respawn's inventory is new)
 				continue;
+			}
+
+			// 2.0.3y the off-hand rule (below): had[] read before any gift on a level's first tic. 2026-12-12 code read:
+			// here, before Pistol Start, which now reads had[] (ReadOwned) instead of walking the inventory itself
+			if (!primed[n])
+			{
+				ReadOwned(mo, n);
+				primed[n] = true;
+			}
 
 			// Pistol Start
-			if (RSQ.PlayerInt(mo, 'rsq_dual_start', 1) != 0 && Owns(mo, 0))
+			if (RSQ.PlayerInt(mo, 'rsq_dual_start', 1) != 0 && had[n][0])
 				GiveCopy(mo, 0);
 			// BD22's own "second one picked up" tokens count too
 			static const Name hasDual[] = { 'HasDualPistol', 'None', 'HasDualSMG', 'HasDualMP40', 'HasDualRifle', 'HasDualPlasma' };
@@ -409,17 +460,11 @@ class RSQ_Dual : EventHandler
 				if (hasDual[i] == 'None')
 					continue;
 				class<Inventory> tc = hasDual[i];
-				if (tc && mo.CountInv(tc) > 0 && Owns(mo, i))
+				if (tc && mo.CountInv(tc) > 0 && had[n][i])
 					GiveCopy(mo, i);
 			}
 
 			// 2.0.3y the off-hand rule (above)
-			if (!primed[n])
-			{
-				for (int i = 0; i < RSQ_DualTable.COUNT; i++)
-					had[n][i] = Owns(mo, i);
-				primed[n] = true;
-			}
 			GrantBoth(mo, n);
 			Silvergun(mo, n);
 			Hands(mo);
@@ -451,8 +496,7 @@ class RSQ_Dual : EventHandler
 				Toggle(mo);
 			}
 
-			for (int i = 0; i < RSQ_DualTable.COUNT; i++)
-				had[n][i] = Owns(mo, i);
+			ReadOwned(mo, n);	// 2026-12-12 code read: the tic's one inventory walk (was Owns() for each gun)
 		}
 	}
 
