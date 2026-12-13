@@ -451,6 +451,7 @@ class RSVR_Hand play
 	const STILL_UNITS = 0.5;	// a blade point that moved less than this (about 1.5 cm) did not move: a stale frame
 	const TURN_LAG = 2;			// tics the turn takes through the two events to reach the pose
 	const TURN_WAIT = 35;		// how long a stale pose's late frame is waited for
+	const FRAME_TOL = 3.0;		// 2026-12-12 code read: degrees the hands' frame turn may miss vr_snapTurn by (TurnSteps)
 	const RISE = 0.15;			// of the blade's speed that may be upward before it is a backswing (about 9 degrees)
 
 	// rsvr_melee_swing scales how hard you have to swing; rsvr_melee_up is how much of the
@@ -507,6 +508,13 @@ class RSVR_Hand play
 	bool turnStale;		// a snap's last lag tic found the blade unmoved: its late frame is still to come
 	Vector3 turnRel;
 	int turnTo, turnLagTo;
+	int turnOwed;		// 2026-12-12 code read: turns stepped but not yet arrived (a snap, then RSQ Wheel handing it back: Tick)
+	// 2026-12-12 code read (TurnSteps): the last Tick's body yaw of the sample, the pawn's LIVE yaw, its tic and stamp, and
+	// both hands' frame yaw (the pose's F) with whether they were read
+	double markByaw, markLive, markHY0, markHY1;
+	int markAt, markStamp;
+	bool markHY;
+	int turnHow;		// what the last step was read from (TurnSteps: 1 the sample's body yaw, 2 the live yaw, 3 the hands' frame)
 	Actor lockTarget;	// the monster painted while a throw is readied
 	int lockSeen;		// 2.0.3e: the last tic the tagged monster was in sight
 	Actor lockRing;
@@ -901,6 +909,87 @@ class RSVR_Hand play
 		struck.Clear();
 	}
 
+	// 2026-12-12 code read (combined rig round 3, lo 22; Tick's snap-turn rule): EVERY YAW STEP, EITHER WAY, INCLUDING ONE
+	// UNDONE IN ITS OWN TIC. The sample's body yaw (pByaw) is the pawn's angle when RSQ_PoseHandler's event is processed,
+	// at the start of a tic: a snap lands after it, and RSQ Wheel's hand-back (wr_TurnBack, ordered last) undoes the snap
+	// before the next one -- so with the ring up no sample ever showed a step, while QuestZDoom's frames drawn in between
+	// still turned the hands by the snap and back. Read three ways, the most steps any of them saw:
+	//   1. the samples' body yaw, as before (a step between two samples);
+	//   2. the pawn's LIVE yaw at the last Tick, between that tic's sample and this one: a step each side of it (the snap
+	//      before it, the hand-back after it: two steps, two hand arrivals). Without the Wheel the snap is one step and the
+	//      next sample already carries it, so 1 and 2 agree;
+	//   3. no yaw at all (a hand-back that ran before this handler hides the snap from every pawn read): both hands' frame
+	//      yaw (the pose's F) and both hands' places round the body turning by vr_snapTurn (within FRAME_TOL) in one sample
+	//      -- the tracking space turning, which no arm does -- counted only when no turn is already owed (the arrival of a
+	//      turn already counted turns the hands the same way).
+	void TurnMark(PlayerPawn mo)
+	{
+		markByaw = pByaw;
+		markLive = mo.angle;
+		markAt = mo.Level.maptime;
+		markStamp = pStamp;
+		let m = RSQ_PoseHandler.Of(mo, RSQ_Pose.MAIN);
+		let o = RSQ_PoseHandler.Of(mo, RSQ_Pose.OFF);
+		markHY = m && o && m.count > 0 && o.count > 0 && m.stamp[0] == pStamp && o.stamp[0] == pStamp;
+		if (markHY)
+		{
+			markHY0 = atan2(m.F.y, m.F.x);
+			markHY1 = atan2(o.F.y, o.F.x);
+		}
+	}
+
+	int TurnSteps(PlayerPawn mo, bool pending)
+	{
+		int now = mo.Level.maptime;
+		int steps = 0;
+		turnHow = 0;
+		if (abs(Actor.DeltaAngle(prevByaw, pByaw)) >= SNAP_DEG * max(1, pStamp - prevStamp))
+		{
+			steps = 1;
+			turnHow = 1;
+		}
+		bool chain = markAt == now - 1 && pStamp == markStamp + 1;
+		if (chain)
+		{
+			int c = (abs(Actor.DeltaAngle(markByaw, markLive)) >= SNAP_DEG ? 1 : 0)
+				+ (abs(Actor.DeltaAngle(markLive, pByaw)) >= SNAP_DEG ? 1 : 0);
+			if (c > steps)
+			{
+				steps = c;
+				turnHow = 2;
+			}
+		}
+		if (steps > 0 || pending || !chain || !markHY)
+			return steps;
+		let cv = CVar.FindCVar('vr_snapTurn');
+		double snap = cv ? cv.GetFloat() : 45.0;
+		if (snap <= SNAP_DEG)
+			return 0;
+		let m = RSQ_PoseHandler.Of(mo, RSQ_Pose.MAIN);
+		let o = RSQ_PoseHandler.Of(mo, RSQ_Pose.OFF);
+		if (!m || !o || m.count < 2 || o.count < 2 || m.stamp[0] != pStamp || o.stamp[0] != pStamp
+			|| m.stamp[1] != markStamp || o.stamp[1] != markStamp)
+			return 0;
+		double d0 = Actor.DeltaAngle(markHY0, atan2(m.F.y, m.F.x));
+		double d1 = Actor.DeltaAngle(markHY1, atan2(o.F.y, o.F.x));
+		if (abs(abs(d0) - snap) > FRAME_TOL || abs(d1 - d0) > FRAME_TOL)
+			return 0;
+		if (!Orbit(m, d0) || !Orbit(o, d0))
+			return 0;
+		turnHow = 3;
+		return 1;
+	}
+
+	// the hand's place round the body (its last two samples) turned by d degrees, within FRAME_TOL
+	static bool Orbit(RSQ_Pose ph, double d)
+	{
+		Vector3 a = ph.pos[1] - ph.bod[1];
+		Vector3 b = ph.pos[0] - ph.bod[0];
+		if (a.xy.Length() < 4 || b.xy.Length() < 4)
+			return false;
+		return abs(Actor.DeltaAngle(VectorAngle(a.x, a.y), VectorAngle(b.x, b.y)) - d) <= FRAME_TOL;
+	}
+
 	//------------------------------------------------------------------
 	void Tick(PlayerPawn mo)
 	{
@@ -955,6 +1044,7 @@ class RSVR_Hand play
 			prevRelIn = BodyFrame(mo, bin);
 			prevStamp = pStamp;
 			prevByaw = pByaw;
+			TurnMark(mo);
 			havePrev = true;
 			return;
 		}
@@ -972,17 +1062,38 @@ class RSVR_Hand play
 		// more on the first later tic it does move (the late frame arriving), within TURN_WAIT tics.
 		Vector3 relNow = BodyFrame(mo, bout);
 		bool reseed = false;
-		if (abs(Actor.DeltaAngle(prevByaw, pByaw)) >= SNAP_DEG * max(1, pStamp - prevStamp))
+		// 2026-12-12 code read (series combined rig check: RSQ Wheel's Hold Still hands a snap back the next tic, a second
+		// yaw step the other way, and RSQ Melee read the late second arrival as a punch): every yaw step OWES one arrival,
+		// either way round. A step inside another's lag or wait adds to the debt; a lag tic the blade moved pays one; the
+		// lag's last tic leaves the rest owed (and one if the blade did not move on it, as before); then each later tic it
+		// moves pays one and re-seeds, within TURN_WAIT. RSQ Melee club.zs carries the same lines.
+		bool movedNow = (relNow - prevRel).Length() >= STILL_UNITS;
+		// 2026-12-12 code read (combined rig round 3, lo 22: BD22 VR axe + RSQ Wheel open, 20/40 snaps at 90 and 72 Hz an
+		// AxeAttack on the dummy the tic after the Wheel's hand-back, and no re-seed logged): the step was read only off the
+		// sample's body yaw, and RSQ_PoseHandler takes that in NetworkProcess, at the START of a tic -- before the snap
+		// reaches the pawn and after the Wheel (wr_TurnBack, ordered last) handed the last one back. A snap the Wheel hands
+		// back in its own tic is never in any sample: every byaw read the same, while the frame drawn in between turned the
+		// hands. TurnSteps counts the steps between the samples too (the live yaw at the last Tick: each side of it a step),
+		// and, read by no yaw at all (a hand-back ordered before this handler), the hands' own frame turning by a snap.
+		bool pending = mo.Level.maptime <= turnLagTo || (turnStale && mo.Level.maptime <= turnTo);
+		int steps = TurnSteps(mo, pending);
+		TurnMark(mo);
+		if (steps > 0)
 		{
+			turnOwed = min((pending ? turnOwed : 0) + steps, 3);
 			turnLagTo = mo.Level.maptime + TURN_LAG;
 			turnStale = false;
 			reseed = true;
 		}
 		else if (mo.Level.maptime <= turnLagTo)
 		{
+			if (movedNow && turnOwed > 0)
+				turnOwed--;
 			if (mo.Level.maptime == turnLagTo)
 			{
-				turnStale = (relNow - prevRel).Length() < STILL_UNITS;
+				if (!movedNow)
+					turnOwed = max(turnOwed, 1);
+				turnStale = turnOwed > 0;
 				turnRel = relNow;
 				turnTo = mo.Level.maptime + TURN_WAIT;
 			}
@@ -991,10 +1102,18 @@ class RSVR_Hand play
 		else if (turnStale)
 		{
 			if (mo.Level.maptime > turnTo)
-				turnStale = false;
-			else if ((relNow - turnRel).Length() >= STILL_UNITS)
 			{
 				turnStale = false;
+				turnOwed = 0;
+			}
+			else if ((relNow - turnRel).Length() >= STILL_UNITS)
+			{
+				turnRel = relNow;
+				if (--turnOwed <= 0)
+				{
+					turnStale = false;
+					turnOwed = 0;
+				}
 				reseed = true;
 			}
 		}
@@ -1002,7 +1121,12 @@ class RSVR_Hand play
 		if (reseed)
 		{
 			if (RSQ.PlayerInt(mo, 'rsvr_melee_log', 0) > 0)
-				Console.Printf("RSVR melee t%d: %s hand re-seeded on a snap turn%s", mo.Level.maptime, off ? "off" : "main", turnStale ? ", pose stale" : "");
+			{
+				String how = "";
+				if (steps > 0 && turnHow == 2) how = String.Format(" (%d steps, live yaw)", steps);
+				else if (steps > 0 && turnHow == 3) how = " (hands' frame turned)";
+				Console.Printf("RSVR melee t%d: %s hand re-seeded on a snap turn%s%s", mo.Level.maptime, off ? "off" : "main", turnStale ? ", pose stale" : "", how);
+			}
 			prevIn = bin; prevH = fH;
 			prevOut = bout;
 			prevPos = mo.pos;
@@ -1305,6 +1429,14 @@ class RSVR_Hand play
 
 	void Strike(PlayerPawn mo, int k, Actor t, Vector3 at, Vector3 dir, double power, Vector3 edge)
 	{
+		// 3.0.5.4 (owner 2026-12-12, "any blow launches a barrel"): a blade that meets a barrel hands it to RSQ Melee's
+		// launch (to the gaze target), asked by name; without RSQ Melee, or with its Any Blow row off, BD22's hit as before.
+		if (t && !t.bIsMonster && !t.player && t.bShootable && t.health > 0)
+		{
+			let ml = RSVR_Lookup.Find("RSQML_Service").Next();
+			if (ml && ml.GetInt("barrel.struck", "axe", mo.PlayerNumber() * 2 + (off ? 1 : 0), 0, t) == 1)
+				return;
+		}
 		// start BD22's attack just inside the body, at the height the blade met it
 		double rx = at.x - t.pos.x;
 		double ry = at.y - t.pos.y;
