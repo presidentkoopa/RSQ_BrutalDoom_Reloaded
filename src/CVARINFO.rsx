@@ -17,7 +17,7 @@ nosave bool sv_rsq_true_bullets = true;
 // "Pump Shotgun Spread: Stock / Enhanced" (owner's label, 2026-10-27 20:02). Stock = BD22's Shot_Gun spread;
 // Enhanced = Dakka's shotgun pattern, 3 deg across x 2.5 deg up/down, same pellets and damage
 // (actors/Weapons/Shotgun.dec). Server: it decides where shots go.
-nosave int rsq_pump_spread = 0;
+nosave int rsq_pump_spread = 1;
 
 // "Hand Skin Tone" (owner, 2026-10-27 20:05): 0 = the FBX hands as drawn, 1..17 = tools/handtones.py's tones
 // (zscript/rsq/handtone.zs). Local: your own hands.
@@ -35,6 +35,6 @@ nosave float sv_rsq_round_speed = 80.0;
 nosave float sv_rsq_twohand_spread = 0.5;
 // Shotguns too: off = a shotgun's pellet pattern stays BD22's when two-handed (a pattern is the choke, not
 // the shooter's wobble: the shotgun stays a shotgun); on = it tightens like everything else.
-nosave bool sv_rsq_twohand_shotguns = false;
+nosave bool sv_rsq_twohand_shotguns = true;
 nosave float sv_rsq_tb_spacing = 12.0;	// 2.0.6i True Bullets dot spacing (12 = as before)
 nosave int sv_rsq_tb_maxdots = 600;	// 2.0.6i True Bullets dot limit (600 = as before)

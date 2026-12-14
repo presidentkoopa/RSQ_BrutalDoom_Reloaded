@@ -7,10 +7,10 @@ user bool rsq_dual_smg = true;
 user bool rsq_dual_mp40 = true;
 user bool rsq_dual_rifle = true;
 user bool rsq_dual_plasma = true;
-user bool rsq_dual_shotgun = false;
-user bool rsq_dual_ssg = false;
-user bool rsq_dual_asg = false;
-user bool rsq_dual_railgun = false;
+user bool rsq_dual_shotgun = true;
+user bool rsq_dual_ssg = true;
+user bool rsq_dual_asg = true;
+user bool rsq_dual_railgun = true;
 user bool rsq_dual_moonlight = true;	// 2026-10-27 (owner): the Revolver (Moonlight), RSQ_Off_BrutalRevolver
 user bool rsq_dual_axe = true;		// 2.0.2 / 2.0.3i: an axe in each hand (RSQ_Off_BrutalAxe); 2.0.3y: one axe picked up gives both (dual.zs); off = one hand at a time
 user bool rsq_dual_minigun = true;	// 2.0.5e (owner 2026-11-22: "The BD chaingun can be dual-wielded"): RSQ_Off_Minigun (DECORATE.rsqdualmg)

@@ -7,4 +7,4 @@ user bool rsq_vox_armor = true;
 user bool rsq_vox_keys = true;
 user bool rsq_vox_powerups = true;
 user bool rsq_vox_decorations = true;
-user bool rsq_vox_casings = false;
+user bool rsq_vox_casings = true;

@@ -2,7 +2,7 @@
 
 // How hard a swing has to be before the blade cuts. 1.0 is the shipped feel; higher asks for a
 // harder swing, lower cuts on less. Multiplies the per-weapon threshold.
-user float rsvr_melee_swing = 1.0;
+user float rsvr_melee_swing = 3;
 // (2026-12-12: rsvr_melee_down, the pistol whip's must-swing-down share, went with the whip to RSQ Melee: rsvr/yield.zs)
 user int rsvr_melee_log = 0;	// 2026-12-12: 1 logs each snap turn that re-seeded the axe / sword / chainsaw reading (rsvr/melee.zs Tick)
 
@@ -12,7 +12,7 @@ user int rsvr_melee_log = 0;	// 2026-12-12: 1 logs each snap turn that re-seeded
 // so to throw on the grip either bind the grip to one of the engine's user buttons and set this
 // to it (BT_USER1 2097152, BT_USER2 4194304, BT_USER3 8388608, BT_USER4 16777216), or put the
 // grip's raw key codes in rsvr_axe_keys below. 0 = never hold, so the throw is off.
-user int rsvr_axe_hold = 32;
+user int rsvr_axe_hold = 16;
 // Raw key codes that also ready the throw, space separated, read the way rsr_grip_keys is.
 // Empty by default. Turn on Print each reload step (rsr_debug) and press your grip to read its
 // code, then put it here.
