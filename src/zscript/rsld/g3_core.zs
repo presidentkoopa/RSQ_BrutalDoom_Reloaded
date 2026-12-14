@@ -311,7 +311,7 @@ class RSLD_G3Reg : Thinker
 		int k = glowOn.Find(p);
 		if (k >= glowOn.Size())
 		{
-			p.A_AttachLight('rsld_illum_idle', DynamicLight.PulseLight, c, s1, s2, 0, (0, 0, p.Height * 0.5), interval);
+			RSVR_FakeLights.Attach(p, 'rsld_illum_idle', DynamicLight.PulseLight, c, s1, s2, 0, (0, 0, p.Height * 0.5), interval);
 			glowOn.Push(p); glowTic.Push(level.maptime);
 			if (RSLD.Debug()) Console.Printf("RSLD %d Illuminating: idle glow on", level.maptime);
 			return;
@@ -375,7 +375,7 @@ class RSLD_G3Reg : Thinker
 		for (int i = glowOn.Size() - 1; i >= 0; i--)
 			if (!glowOn[i] || glowTic[i] < level.maptime - 1)
 			{
-				if (glowOn[i]) glowOn[i].A_RemoveLight('rsld_illum_idle');
+				if (glowOn[i]) RSVR_FakeLights.Remove(glowOn[i], 'rsld_illum_idle');
 				if (RSLD.Debug()) Console.Printf("RSLD %d Illuminating: idle glow off", level.maptime);
 				glowOn.Delete(i); glowTic.Delete(i);
 			}

@@ -464,11 +464,11 @@ class RSLD_Fx_Illuminating : RSLD_G3Fx
 	{
 		let m = r.m;
 		if (r.kind == RSLD_G3.K_PLASMA)
-			m.A_AttachLight('rsld_illum', DynamicLight.PointLight, Col("pl"), int(RSLD_G3.N("Illuminating", "pl_size")), 0);
+			RSVR_FakeLights.Attach(m, 'rsld_illum', DynamicLight.PointLight, Col("pl"), int(RSLD_G3.N("Illuminating", "pl_size")), 0);
 		else if (r.kind == RSLD_G3.K_BFG)
-			m.A_AttachLight('rsld_illum', DynamicLight.PointLight, Col("bfg"), int(RSLD_G3.N("Illuminating", "bfg_size")), 0);
+			RSVR_FakeLights.Attach(m, 'rsld_illum', DynamicLight.PointLight, Col("bfg"), int(RSLD_G3.N("Illuminating", "bfg_size")), 0);
 		else
-			m.A_AttachLight('rsld_illum', DynamicLight.FlickerLight, Col("rk"), int(RSLD_G3.N("Illuminating", "rk_size")), int(RSLD_G3.N("Illuminating", "rk_size2")), 0, (0, 0, 0), RSLD_G3.N("Illuminating", "rk_chance"));
+			RSVR_FakeLights.Attach(m, 'rsld_illum', DynamicLight.FlickerLight, Col("rk"), int(RSLD_G3.N("Illuminating", "rk_size")), int(RSLD_G3.N("Illuminating", "rk_size2")), 0, (0, 0, 0), RSLD_G3.N("Illuminating", "rk_chance"));
 		RSLD_G3.Log(r, "lit");
 	}
 	override void WhileHeld(RSLD_Held c)
