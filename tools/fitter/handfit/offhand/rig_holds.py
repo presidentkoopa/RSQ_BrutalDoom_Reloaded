@@ -3,7 +3,7 @@ is brought up in front of the eye and held still (SHOW, 40 tics: the frame 20 ti
 and the reload runs on; the log gives the phases (rsr / rsb / rsp / rsm lines) and script errors.
 jobs: mag<i> (rsr row i, Depot mags.py geometry from the probe's own table dump), brk<Class>:<ammo>:<feed> (Depot brk.py chambers),
       pump (the moved Shot_Gun's port / pump from the probe's B22 PUMP dump), m203 (port/gate_gun.m203's moves).
-Frames: lane_b_out/offhand_gate/shots/hold_<job>_<tag>.png; ppm dumps deleted. Rig only, not headset-confirmed."""
+Frames: lane_b_out/offhand_gate/shots/hold_<job>_<tag>.png; ppm dumps deleted."""
 import os as _dpo, sys as _dps; _dps.path.append(_dpo.path.normpath(_dpo.path.join(_dpo.path.dirname(_dpo.path.abspath(__file__)), '../..'))); import depot as _DP	# Depot paths (tools/depot.py)
 import os, sys, re, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

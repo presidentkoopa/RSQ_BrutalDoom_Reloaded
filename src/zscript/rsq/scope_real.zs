@@ -19,10 +19,12 @@
 //   gated on an eye being within 12 cm behind the eyepiece, to spend that render only while
 //   sighting. The owner asked for the picture at all times, so the swap is now on for as long
 //   as a scoped gun is the ready weapon in VR, and off (zero cost) the moment it is not.
-//   2.0 scope-toggle (owner 01:55, "for performance"): ALT FIRE turns it off and on again
-//   (scopeOff below); on whenever the gun is selected. The
-//   magnification still follows the eye nearer the bore line (FovFor), so it is 3x from
-//   wherever the lens is seen. Cost on the rig: HANDOFF "scope-3x".
+//   2.0 scope-toggle (owner 01:55, "for performance"): ALT FIRE turned it off and on again.
+//   2026-12-14 (owner's playtest, notes 18: "should cycle 1x -> 2x -> 3x, not on/off at 3x"): ALT FIRE
+//   now steps the ZOOM, 1x -> 2x -> 3x -> 1x (zoomSel below), with a click and a buzz in the gun hand.
+//   Zoom Steps (rsq_scope_steps) 1 adds an Off step after 3x, which is the old performance toggle.
+//   The magnification still follows the eye nearer the bore line (FovFor), so each step is that
+//   power from wherever the lens is seen. Cost on the rig: HANDOFF "scope-3x".
 //
 // ONE EYE, ON PURPOSE
 //   RenderViewpoint is called from the camera-texture loop with mainview and toscreen both
@@ -62,6 +64,15 @@ class RSQ_ScopeReal : EventHandler
 	// this String by the implicit conversion -- which also means the two spellings can
 	// never drift apart.
 	const TEXNAME = "RSQSCOPE";
+	// The sharp copy (512x512, ANIMDEFS.rsq), the default since 2026-12-14 (owner: "the scope texturing is bad"):
+	// Scope Picture, rsq_scope_sharp (1 Sharp, 0 Standard: the 256 above). Eight characters, as TEXNAME.
+	const TEXNAME_SHARP = "RSQSCOPH";
+	String texNow;		// the camera texture the glass wears now ("" none): a change of setting re-applies the skin
+	private static String TexFor(PlayerInfo p)
+	{
+		let cv = CVar.GetCVar('rsq_scope_sharp', p);
+		return (!cv || cv.GetInt() != 0) ? TEXNAME_SHARP : TEXNAME;
+	}
 
 	// The eye distance FovFor uses when neither eye is behind the glass (the lens seen from in
 	// front or edge-on): about where an eye sits at the eyepiece (rig: 8 cm). ALONG_MAX caps it
@@ -72,17 +83,65 @@ class RSQ_ScopeReal : EventHandler
 	// camera's right. Set from the rig (HANDOFF scope-3x: level picture with the hand rolled 30).
 	const ROLL_SIGN = 1.0;
 
-	// 2.0 scope-toggle: alt fire turns the live scope off and on (RSQ_ScopeTable.AltToggle).
-	// Off = the glass's own skin and the camera texture drawn nowhere, so the engine renders
-	// nothing extra (the cost is zero, rig: HANDOFF scope-toggle). ON whenever a scoped gun is
-	// selected; the state is kept for as long as that gun stays the ready weapon.
-	bool scopeOff;
+	// ZOOM STEPS (2026-12-14, notes 18). Alt fire on a gun with RSQ_ScopeTable.AltToggle steps that gun's zoom:
+	// 1x -> 2x -> ... -> RSQ_ScopeTable.Mag (3x) -> 1x, or with Zoom Steps 1 (rsq_scope_steps) -> Off -> 1x.
+	// Per gun (table index), kept while the gun is put away and across levels: 0 not chosen yet (the first select
+	// takes it from the gun's Scope cvar: Scope = its full power, Dot = 1x), 1..Mag the power, ZOOM_OFF the
+	// live picture off (the glass's own skin, the camera texture drawn nowhere: no extra render at all, rig:
+	// HANDOFF scope-toggle). Off never outlives the gun being put away: it is selected with its scope on.
+	const ZOOM_OFF = -1;
+	int zoomSel[3];		// RSQ_ScopeTable indices 0..2 (0 unused)
 	bool altWas;		// alt fire held last tic (our own copy: player.oldbuttons is already this
 						// tic's by the time WorldTick runs, so it never shows the press; rig)
-	const SND_ON = "ads/in";		// BD22's own aim sounds, the ones its zoom played
-	const SND_OFF = "ads/out";
+	const SND_STEP = "rsq/scope/click";	// SNDINFO.rsq: BD22's MagClick, a small dry click
+	const SND_OFF = "ads/out";			// BD22's own aim-out sound, for the Off step
+
+	// the gun's zoom now (1..Mag, or ZOOM_OFF), choosing its first one if it has none yet
+	private int ZoomNow(PlayerPawn mo, int i)
+	{
+		if (i <= 0 || i >= zoomSel.Size())
+			return 1;
+		int top = max(1, int(RSQ_ScopeTable.Mag(i) + 0.5));
+		if (zoomSel[i] == 0 || zoomSel[i] > top)
+		{
+			let cv = CVar.GetCVar(RSQ_ScopeTable.ModeCVar(i), mo.player);
+			zoomSel[i] = (cv && cv.GetInt() == 1) ? top : 1;
+		}
+		return zoomSel[i];
+	}
+
+	// one alt-fire press: the next step
+	private int ZoomNext(PlayerPawn mo, int i)
+	{
+		int top = max(1, int(RSQ_ScopeTable.Mag(i) + 0.5));
+		int z = ZoomNow(mo, i);
+		let cv = CVar.GetCVar('rsq_scope_steps', mo.player);
+		bool withOff = cv && cv.GetInt() == 1;
+		if (z == ZOOM_OFF)
+			z = 1;
+		else if (z < top)
+			z++;
+		else
+			z = withOff ? ZOOM_OFF : 1;
+		zoomSel[i] = z;
+		return z;
+	}
+
+	// THE RETICLE (2026-12-14, notes 17). XM21.md3 surface 11 wears a crosshair (scope_reticle.png, MODELDEF.rsr).
+	// It is glued to the glass, as the picture is, so its centre is always the picture's centre, the bore. In DOT
+	// mode the collimated red dot (rsq/hands.zs) is the sight and moves with the eye, so there the crosshair is
+	// taken off (rsr_clear.png) or the two would disagree whenever the eye is off the axis.
+	const RETICLE_PATH = "models/bd/XM21/";
+	bool reticleOff;	// the swap to clear is on lastWeapon's reticle surface
+	int reticleSurface;
 
 	RSQ_ScopeCam cam;
+	// WHAT THE SCOPE SHOWS, FOR OTHER MODS (2026-12-14, owner's playtest: "in the scope itself all we see is the laser
+	// dot ... the laser and sniper rifle need to play well together"). Set at the end of every tic: up while the live
+	// picture is on the held gun's glass, and the field across the lens it was rendered at. RSQ_ScopeService answers
+	// them by name; RSQ Laser Sight asks it and draws its dot as a small point (no bloom, no light) while it is up.
+	transient bool liveUp;
+	transient double liveFov;
 	int lastIndex;			// the gun the swap is currently applied to, 0 = none
 	int lastSurface;
 	Weapon lastWeapon;
@@ -225,7 +284,7 @@ class RSQ_ScopeReal : EventHandler
 		//   skin     'None'  stores a null texture id, which the same function treats as "fall
 		//                    through to the MODELDEF SurfaceSkin". That is the way back.
 		w.A_ChangeModel('None', 0, "", 'None', surface, "",
-			on ? Name(TEXNAME) : Name("None"), CMDL_USESURFACESKIN);
+			on ? Name(texNow != "" ? texNow : TEXNAME) : Name("None"), CMDL_USESURFACESKIN);
 	}
 
 	private void ClearSkin()
@@ -235,9 +294,27 @@ class RSQ_ScopeReal : EventHandler
 		skinOn = false;
 	}
 
+	// The reticle surface: hide = clear skin (DOT mode), else back to the MODELDEF SurfaceSkin. Same call shape as
+	// SetSkin, with the model folder as the skin path so the png is found the way MODELDEF finds it (LoadSkin).
+	private void SetReticle(Weapon w, int surface, bool hide)
+	{
+		if (!w || surface < 0)
+			return;
+		w.A_ChangeModel('None', 0, "", 'None', surface, RETICLE_PATH,
+			hide ? Name("rsr_clear.png") : Name("None"), CMDL_USESURFACESKIN);
+	}
+
+	private void ShowReticle()
+	{
+		if (reticleOff && lastWeapon)
+			SetReticle(lastWeapon, reticleSurface, false);
+		reticleOff = false;
+	}
+
 	private void Shutdown()
 	{
 		ClearSkin();
+		ShowReticle();
 		if (cam)
 			cam.Destroy();
 		cam = null;
@@ -252,14 +329,21 @@ class RSQ_ScopeReal : EventHandler
 		// the camera was an actor of the old level and the swap was on the old level's weapon
 		cam = null;
 		skinOn = false;
+		reticleOff = false;
 		lastWeapon = null;
 		lastIndex = 0;
 		lastSurface = -1;
-		scopeOff = false;
+		for (int k = 0; k < zoomSel.Size(); k++)
+		{
+			if (zoomSel[k] == ZOOM_OFF)
+				zoomSel[k] = 0;		// a new level: selected with its scope on, at its first step
+		}
 	}
 
 	override void WorldTick()
 	{
+		liveUp = false;
+		liveFov = 0;
 		// Driven by the headset, writes render state on one machine, and spawns an actor:
 		// none of that is a thing to switch on in a netgame. Same gate the hand poses use.
 		if (multiplayer)
@@ -289,35 +373,50 @@ class RSQ_ScopeReal : EventHandler
 		// about which mode a gun is in. A cvar that does not exist yet reads as dot.
 		// 1.99x r6: BOTH modes render the view down the bore; they differ in magnification.
 		// 2.0: REAL is the default (CVARINFO.rsq rsq_scope2_*), and either mode is always on.
-		//   1 REAL  the scope's own magnification (RSQ_ScopeTable.Mag, 3x).
-		//   0 DOT   1x, with the collimated red dot over it (rsq/hands.zs). The glass cannot
+		//   1 REAL  the crosshair on the glass; first selected at the scope's full power (RSQ_ScopeTable.Mag, 3x).
+		//   0 DOT   the collimated red dot (rsq/hands.zs) and no crosshair; first selected at 1x. The glass cannot
 		//           simply be made clear for this: behind the ocular is the inside of the tube
 		//           and the objective's own cap, never the world. A 1x picture through the
 		//           glass IS the see-through lens, at the same one-extra-render cost.
+		// 2026-12-14: either way alt fire then steps the power (ZoomNext), on guns with AltToggle.
 		let cv = CVar.GetCVar(RSQ_ScopeTable.ModeCVar(i), mo.player);
-		double mag = (cv && cv.GetInt() == 1) ? RSQ_ScopeTable.Mag(i) : 1.0;
+		bool dotMode = !cv || cv.GetInt() != 1;
+		int rsurf = RSQ_ScopeTable.ReticleSurface(i);
 
 		// the gun changed under us: take the swap off the one that had it
 		if (w != lastWeapon || i != lastIndex)
 		{
 			ClearSkin();
+			ShowReticle();
 			lastWeapon = w;
 			lastIndex = i;
 			lastSurface = surface;
-			scopeOff = false;		// a scoped gun is always selected with its scope on
+			reticleSurface = rsurf;
+			if (i < zoomSel.Size() && zoomSel[i] == ZOOM_OFF)
+				zoomSel[i] = 0;		// a scoped gun is always selected with its scope on
+			// set outright, not only on a change: after a load the weapon's saved modelData may hold either
+			reticleOff = dotMode && rsurf >= 0;
+			SetReticle(w, rsurf, reticleOff);
+		}
+		else if ((dotMode && rsurf >= 0) != reticleOff)
+		{
+			reticleOff = dotMode && rsurf >= 0;		// the Scope option changed while held
+			SetReticle(w, rsurf, reticleOff);
 		}
 
-		// Alt fire toggles, on the press (the button's rising edge, so holding it does nothing more).
+		// Alt fire steps the zoom, on the press (the button's rising edge, so holding it does nothing more).
 		// Read off the button and not off a state, so it works whatever state the gun is in.
 		bool alt = (mo.player.cmd.buttons & BT_ALTATTACK) != 0;
 		bool press = alt && !altWas;
 		altWas = alt;
+		int zoom = ZoomNow(mo, i);
 		if (RSQ_ScopeTable.AltToggle(i) && press)
 		{
-			scopeOff = !scopeOff;
-			mo.A_StartSound(scopeOff ? SND_OFF : SND_ON, CHAN_AUTO, CHANF_LOCAL);
+			zoom = ZoomNext(mo, i);
+			mo.A_StartSound(zoom == ZOOM_OFF ? SND_OFF : SND_STEP, CHAN_AUTO, CHANF_LOCAL, 0.7);
+			RSVR_Hand.Buzz(mo);		// the gun hand (through RSQ Accessibility's Rumble Backup when it is on)
 		}
-		if (scopeOff)
+		if (zoom == ZOOM_OFF)
 		{
 			ClearSkin();		// plain glass; RSQSCOPE drawn nowhere -> not rendered
 			return;
@@ -371,14 +470,54 @@ class RSQ_ScopeReal : EventHandler
 		double glassRoll = (up.Length() > 0) ? atan2(up dot r0, up dot u0) : 0;
 		cam.roll = 180 + ROLL_SIGN * glassRoll;
 
-		double fov = FovFor(RSQ_ScopeTable.Radius(i), eyeAlong, mag);
-		TexMan.SetCameraToTexture(cam, TEXNAME, fov);
+		double fov = FovFor(RSQ_ScopeTable.Radius(i), eyeAlong, zoom);		// the zoom step: 1x, 2x or 3x
+		// Scope Picture (rsq_scope_sharp): which camera texture. Changed while the skin is on, the glass is re-skinned.
+		String want = TexFor(mo.player);
+		if (skinOn && want != texNow) ClearSkin();
+		texNow = want;
+		TexMan.SetCameraToTexture(cam, texNow, fov);
 
 		if (!skinOn)
 		{
 			SetSkin(w, surface, true);
 			skinOn = true;
 		}
+		liveUp = true;
+		liveFov = fov;
+	}
+}
+
+// THE SCOPE BY NAME (2026-12-14). Any mod may ask; nothing here needs it asked.
+//   GetInt("scope.up", "", hand)       1 while the live scope picture is on that hand's gun (0 main, 1 off: only the main
+//                                      hand's ready weapon is ever scoped), else 0. Off at the Off zoom step (Zoom Steps
+//                                      1), out of VR, in a netgame, and on any gun without a scope.
+//   GetDouble("scope.fov", "", hand)   the field across the lens, degrees, the picture was rendered at this tic: it follows
+//                                      the alt-fire zoom step (Ruger, eye at the eyepiece: about 20 at 1x, 10 at 2x, 7 at
+//                                      3x); 0 when not up.
+// Read by RSQ Laser Sight (its Laser in Scope row): its dot shrinks to a point sized to this field, without its bloom or
+// its light, so the target shows through the glass instead of a red blob three times its size.
+class RSQ_ScopeService : Service
+{
+	override int GetInt(String request, String stringArg, int intArg, double doubleArg, Object objectArg, Name nameArg)
+	{
+		if (request ~== "scope.up")
+		{
+			if ((intArg & 1) != 0) return 0;
+			let r = RSQ_ScopeReal(EventHandler.Find("RSQ_ScopeReal"));
+			return (r && r.liveUp) ? 1 : 0;
+		}
+		return -1;
+	}
+
+	override double GetDouble(String request, String stringArg, int intArg, double doubleArg, Object objectArg, Name nameArg)
+	{
+		if (request ~== "scope.fov")
+		{
+			if ((intArg & 1) != 0) return 0;
+			let r = RSQ_ScopeReal(EventHandler.Find("RSQ_ScopeReal"));
+			return (r && r.liveUp) ? r.liveFov : 0;
+		}
+		return 0;
 	}
 }
 

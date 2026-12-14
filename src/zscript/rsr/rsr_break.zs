@@ -1000,6 +1000,9 @@ class RSB_State play
 			Vector3 b, t;
 			[b, t] = RoundInHand();
 			DropRound(mo, (b + t) / 2, RSB_Guns.Loader(gun) ? 1 : 0);
+			if (pair)
+				DropRound(mo, (b + t) / 2, 0);	// 3.0.5.4: the second shell of a carried pair falls too
+			pair = false;
 			SetHand(mo, RSB.FREE);
 		}
 		SetPhase(mo, RSB.CLOSING);
@@ -1316,8 +1319,12 @@ class RSB_Handler : EventHandler
 	{
 		if (layer >= RSB.LAYER_FIRST && layer <= RSB.LAYER_LAST || layer == RSB.HANDROUND || layer == RSB.HANDROUND2)
 			return true;
+		// code read 2026-12-14: only the free hand's layer can still be ours; every other layer left here by a handler
+		// lookup, once per layer per drawn frame (RSQ_Hands.ModifyBobLayer3D asks for each layer it places)
+		if (layer != RSQ_Layers.FREEHAND)
+			return false;
 		let s = StateOfUi(owner);
-		return layer == RSQ_Layers.FREEHAND && s && s.phase != RSB.IDLE && TestDraw();
+		return s && s.phase != RSB.IDLE && TestDraw();
 	}
 
 	clearscope static bool TestDraw()

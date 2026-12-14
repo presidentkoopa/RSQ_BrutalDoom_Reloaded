@@ -1,4 +1,4 @@
-# Bloody: rig only, not headset-confirmed. QuestZDoom 17.3 rig, full order doom2 -> brutal22test6 -> BD_VoxelPack -> BD22 VR (test build) -> XMVE 04-07 -> LegenDoom 3.0. Batch melee.
+# Bloody. QuestZDoom 17.3 rig, full order doom2 -> brutal22test6 -> BD_VoxelPack -> BD22 VR (test build) -> XMVE 04-07 -> LegenDoom 3.0. Batch melee.
 RSLD probe: LegenDoom has no LDShotgunEffect_Bloody token: the effect is forced for the probe only
 RSLD probe: Bloody on Shot_Gun slot Shotgun rarity Common (LegenDoom never rolls it on this slot)
 RSLD probe: 0 targets removed

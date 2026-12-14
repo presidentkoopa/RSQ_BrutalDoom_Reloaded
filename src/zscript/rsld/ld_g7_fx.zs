@@ -120,7 +120,7 @@ class RSLD_G7 play
 		s.target = mo;
 		s.angle = a;
 		s.pitch = p;
-		s.Vel3DFromAngle(RSQ_FistHand.REACH, a, p);
+		s.Vel3DFromAngle(RSQ_Fists.REACH, a, p);
 		RSQ_Fists.Record(s, hand, mps);
 		mo.A_StartSound("Melee/Swing", CHAN_AUTO, CHANF_OVERLAP);
 		RSLD.Log(String.Format("G7 probe: a test punch (%s) from the %s hand at %.1f m/s", sn, RSLD.HandName(hand), mps));

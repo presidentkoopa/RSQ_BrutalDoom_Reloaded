@@ -2,7 +2,7 @@
 
 <h1 align="center"><img src="renders/readme/title_3043.gif" alt="BD22 VR Reloaded"></h1>
 
-<p align="center"><b>Brutal Doom v22 in VR. Version 3.0.5.3.</b></p>
+<p align="center"><b>Brutal Doom v22 in VR. Version 3.0.5.4.</b></p>
 
 Project conceptualized, directed and coordinated by **PresidentKoopa**. All coding done by
 agentic **Claude**.
@@ -25,10 +25,13 @@ rate of fire. Now you hold them.
 Everything is in the [pk3/](pk3/) folder. Load, in this order:
 
 ```
-doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  03_BD22_VR-Reloaded_3.0.5.3.pk3
+doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  1.2_BD22_VR-Reloaded_3.0.5.4.pk3
 ```
 
 - **Doom 2, not Freedoom.** The voxel pack names Doom 2's own sprites.
+- **Use the `02_BD22_VoxelPack.pk3` from this folder,** not the voxel pack from anywhere else. It is changed so that
+  the Voxels page decides what is drawn as a voxel; the original draws every voxel all the time. It goes with
+  `1.2_BD22_VR-Reloaded_3.0.5.4.pk3`: the older 3.0.5.3 file shows no voxels with it.
 - **LegenDoom 3.0** goes right after doom2. Nothing else is needed for it, and the old `LD_BD22VR_Patch.pk3` must not
   be loaded.
 - **XMVE** (files 04 to 07) is the optional monster expansion, loaded after the weapons in number order.
@@ -38,7 +41,7 @@ doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  03_BD22_VR-Relo
   ([With the rest of the Series](#with-the-rest-of-the-series)).
 - **On REMA** (guns in the world, in RS Avatar's hands): add `03r_BD22_VR-Reloaded_3.0.5.3_REMA.pk3` right after the
   weapons, and RS Avatar last. REMA only. See [REMA.md](REMA.md).
-- **Build it yourself:** `python build.py` zips `src/` into `BD22_VR-Reloaded_<VERSION>.pk3` (VERSION says 3.0.5.3;
+- **Build it yourself:** `python build.py` zips `src/` into `BD22_VR-Reloaded_<VERSION>.pk3` (VERSION says 3.0.5.4;
   the models go in LZMA, about 40 MB).
 
 <p align="center"><img src="renders/readme/divider.png" alt=""></p>
@@ -161,6 +164,9 @@ finds LegenDoom by itself and switches its LegenDoom mode on.
 
 The **Ruger** and the **Railgun** have a real 3x picture in the lens, and both are zeroed at 30 metres. Alt fire
 turns the scope off and on, which saves the Quest a second view of the world.
+The picture is 512 pixels across by default (Options: Scope Picture, Sharp; Standard is the old 256). With RSQ Laser
+Sight loaded, its dot shows in the lens as a small point with no glow (its Laser in Scope row), not a red blob over the
+target.
 
 <a name="a-gun-in-each-hand"></a><img src="renders/readme/h3_a-gun-in-each-hand.gif" alt="A gun in each hand">
 
@@ -180,8 +186,9 @@ turns the scope off and on, which saves the Quest a second view of the world.
   monster first and the axe homes on it. You can carry ten.
 - **The Dragonslayer** needs a real swing, and two hands double its damage.
 - **The chainsaw** cuts whatever it touches while you hold the trigger.
-- **Real punches** with either fist, and a **pistol whip** with any pistol or revolver.
-- **Lift doors by hand:** take hold of a door and raise it. Past 40% it opens the rest of the way.
+- **Punches, pistol whips and butt strikes are RSQ Melee's:** load it and swing a fist or a gun. Without it this pack
+  swings only the axe, the Dragonslayer and the chainsaw.
+- **Lift doors by hand** with RSQ Melee loaded (the door lift is Melee's since 2026-12-12): take hold of a door and raise it. Past 40% it opens the rest of the way.
 
 
 
@@ -214,7 +221,7 @@ under `src/zscript/`, each family with its own prefix so nothing collides with B
 |---|---|---|
 | `rsq/` | 10,040 in 39 files | The hands (`hands.zs`, the biggest at 1,436), dual wield (`dual.zs`, `dualtable.zs`), True Bullets (`playerrounds.zs`, `shotfx.zs`, the Dakka dots ported to ZScript), Ballistics, the muzzle and Two-Hand Spread, the Reload Gesture and its gate (`flick.zs`), live scopes, rocket lock-on, casings, skin tones, Instant Switch |
 | `rsr/` | 8,182 in 9 files | Reloading by hand: magazines and the off hand (`vreload.zs`), break-open guns (`rsr_break.zs`), the pump and its shell port (`rsr_pump.zs`), the under-barrel launcher (`rsr_m203.zs`), revolvers, and the capture zones that guide a magazine home (`rsr_assist.zs`) |
-| `rsvr/` | 3,427 in 5 files | Melee (`melee.zs`, 2,066 lines: the axe, the Dragonslayer, the chainsaw, punches, pistol whips), the axe pool (carry ten, throw from either hand), lifting doors by hand |
+| `rsvr/` | 3,427 in 5 files | Melee (`melee.zs`: the axe, the Dragonslayer, the chainsaw; punches and pistol whips are RSQ Melee's), the axe pool (carry ten, throw from either hand) |
 | `rsld/` | 12,128 in 36 files | LegenDoom mode: 178 effects on Brutal Doom's guns, one file per group, the drops, the re-rolls and the Boss kiosk |
 | `rsg/`, `nosniper/` | 880 | The grenade (pins, teeth, cooking, shooting it out of the air) and the stand-ins for the six switched-off guns |
 
@@ -237,7 +244,7 @@ The rest of the repo:
 **Legendary Economy** at the top, then hands and skin tone, the HUD (Brutal Doom's status bar or the **VR Row**: each
 hand's ammo on its side, the face between health and armour), and blocks for **Reloading** (VR Reloading, the Reload
 Gesture, what grabs the ammo, where a magazine comes from), **Combat** (True Bullets and its two sliders, Ballistics,
-throwing, punching, Instant Switch), **Weapons**, **Bullets**, **Grenades** and **Casings**. Under it are
+throwing, Instant Switch), **Weapons**, **Bullets**, **Grenades** and **Casings**. Under it are
 **Dual Wield**, **Voxels** and **Test and Debug** (fine-tuning sliders and the debug switches). With LegenDoom loaded
 there is a **LEGENDOOM x BD22 VR** page too.
 
@@ -262,7 +269,8 @@ Everything else described on this page is on. The pack binds no keys.
 - **The under-barrel launcher only unlatches while you two-hand the gun,** and the latch is always the off trigger.
 - **Scopes and Hand Skin Tone are single player only.**
 - **The Voxels page's Casings row overrides Casing Models.**
-- **Your fists punch when you swing them.** The trigger does not throw a canned punch in VR.
+- **Your fists punch when you swing them, with RSQ Melee loaded.** The trigger does not throw a canned punch in VR
+  (No Trigger Punch).
 - **With LegenDoom loaded,** Brutal Doom's own Dual Pistols weapon is put away. Hold a pistol in each hand instead.
 
 <p align="center"><img src="renders/readme/divider.png" alt=""></p>
@@ -295,6 +303,8 @@ Weapon models: **br_vr** by ajantaju (Brutal Doom VR Weapons, BD v21), made from
 - Brutal Doom: Sergeant Mark IV
 - Minigun magazine (2.0.5e): Brutal Doom's voxel ammo box (BD_VoxelPack, `Voxels/Ammo/AMMOA.kvx`), made into an MD3
   by the RSQ UBQ Series (WoS_Reloaded `tools/ammobox_md3.py`), placed as GNRC Reloaded places it
+- Sniper rifle pickup voxel (2026-12-14): Brutal Doom 22's own pickup sprite (WM14B0) extruded into a KVX by this pack
+  (`tools/voxpickups/gen_sprite_kvx.py`, the series' `kvx.py`), as BD_VoxelPack has none for it
 - QuestZDoom: Team Beef
 - Shot tracers, impact sparks and their sprites (DPUF, shipped as RSDP): **Dakka** by ijon
   (https://github.com/0dot0repeating/dakka, WTFPL), ported to ZScript

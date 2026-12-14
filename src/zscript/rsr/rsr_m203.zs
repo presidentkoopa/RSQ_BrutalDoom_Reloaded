@@ -553,6 +553,13 @@ class RSM_State play
 			if (home)
 			{
 				let ac = roundNade > 0 ? RSM.NadeAmmo() : RSM.AmmoClass();	// 2.0.5d: a grenade from the grenade spot is one of RSQ Grenade's
+				if (ac && mo.CountInv(ac) <= 0)
+				{
+					// 3.0.5.4: the last round went elsewhere while this one was in the hand: nothing to load
+					hand = RSM.EMPTY;
+					Log(mo, "round home, but none left: not loaded");
+					break;
+				}
 				if (ac)
 					mo.TakeInventory(ac, 1);
 				roundIn = true;

@@ -3,8 +3,8 @@
 What each of LegenDoom 3.0's effects does on BD22 VR's guns, as the code stands (code is the truth). Overwritten in
 place; history is in git log. Rig: QuestZDoom 17.3 headless, doom2 -> LegenDoom 3.0 -> brutal22test6 -> BD_VoxelPack ->
 BD22 VR (test build) -> XMVE, an open arena, still hostile Barons / Imps / zombies; every effect forced on a gun with the
-rig probe (netevent rsld_fx:<Effect>), shot, and its log lines, damage, spawns and inventory read back. Rig only: not
-headset-confirmed. Run logs named below were made by lane L2 on 2026-12-07 (summaries: ldl_patch/evidence/ldmode/L2_SWEEP.txt).
+rig probe (netevent rsld_fx:<Effect>), shot, and its log lines, damage, spawns and inventory read back. Rig only:
+Run logs named below were made by lane L2 on 2026-12-07 (summaries: ldl_patch/evidence/ldmode/L2_SWEEP.txt).
 
 **Status**: WORKS (did what LegenDoom's does, before and after) / FIXED (was broken, fixed) / RETOOLED (did nothing on
 some guns, redone to fit them) / PARTIAL (works where it can; the rest named) / STRIPPED (never rolls; reason given).

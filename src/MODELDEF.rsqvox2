@@ -1,0 +1,17 @@
+// 2026-12-14 (owner's playtest: "No voxel pickup for the sniper rifle"). Voxels BD_VoxelPack has none for, made by this
+// pack (tools/voxpickups/gen_sprite_kvx.py: the pickup sprite extruded, as the pack's own small guns are) and shipped in
+// it (models/rsqvox/). Written by hand, NOT by voxaddon/gen_vox.py (that one writes MODELDEF.rsqvox from the voxel
+// pack's VOXELDEF): the same holder (RSV_Weapons), so Voxel Options' Weapons row shows or hides them with the rest.
+// Their sprites are in the category table by zscript/rsq/voxextra.zs, for the same reason.
+
+// BD22's Sniper, PuristSniper and SniperSpawner lie as WM14 B (sprites/WEAPONS/XM21/WM14b0.png, 66 x 20). The voxel is
+// 66 x 4 x 20, one voxel a sprite pixel, so Scale 1 draws it the sprite's own size; pivot at its feet.
+Model RSV_Weapons
+{
+	Path "models/rsqvox"
+	Model 0 "WM14B.kvx"
+	Skin 0 "rsqvox/wm14b.png"
+	Scale 1 1 1
+	AngleOffset 90
+	FrameIndex WM14 B 0 0
+}

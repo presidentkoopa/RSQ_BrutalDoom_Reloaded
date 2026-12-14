@@ -13,12 +13,14 @@ class RSQ_RocketLock : EventHandler
 	const CONE = 10.0;
 	const RANGE = 4096.0;
 	const PAINT_TICS = 4;
+	const STEP = 512.0;		// 2026-12-12 code read: the search walks the barrel's line in slabs this long
 
 	Array<Actor> locks[MAXPLAYERS];
 	Array<Actor> marks[MAXPLAYERS];
 	Array<Actor> salvo[MAXPLAYERS];
 	bool altPrev[MAXPLAYERS];
 	int lastPaint[MAXPLAYERS];
+	int lastSearch[MAXPLAYERS];	// 2026-12-12 code read: the tic of the last search (lock or not)
 	int firedAt[MAXPLAYERS];		// the tic a salvo rocket's Fire was started (0: none waiting)
 	Actor aimed[MAXPLAYERS];		// the lock that rocket goes to
 
@@ -156,6 +158,14 @@ class RSQ_RocketLock : EventHandler
 	{
 		if (locks[n].Size() >= MAXLOCK || Level.maptime - lastPaint[n] < PAINT_TICS)
 			return;
+		// 2026-12-12 code read (performance): lastPaint only held the search back after a LOCK, so while alt fire was held
+		// with nothing in the cone (sweeping the room for a target) the 8192 x 8192 blockmap box below, corpses, gibs and
+		// debris included, was walked every tic. Now the search itself runs every PAINT_TICS -- the rate locks already
+		// come at -- and at once on the press (alt was up last tic), so a lock on what the barrel is on when the button
+		// goes down is as quick as before and a sweep finds its target at most PAINT_TICS - 1 tics later.
+		if (altPrev[n] && Level.maptime - lastSearch[n] < PAINT_TICS)
+			return;
+		lastSearch[n] = Level.maptime;
 		Vector3 from, aim;
 		[from, aim] = Aim(mo);
 		Actor best = null;
@@ -167,36 +177,64 @@ class RSQ_RocketLock : EventHandler
 		String nearWhat = "";
 		// (performance, 2026-11-27) nearWhat is only ever printed by the log below, and building it cost a String.Format and
 		// a CheckSight for every monster nearer the line than the last one; it is built only when that log can print
-		bool logs = Logs(mo.player) && Level.maptime % 10 == 0;
-		let it = BlockThingsIterator.CreateFromPos(from.x, from.y, from.z - RANGE, RANGE * 2.0, RANGE, false);
-		while (it.Next())
+		bool logs = Logs(mo.player) && Level.maptime % 12 < PAINT_TICS;	// (one search in every PAINT_TICS tics: about one log in 12)
+		// 2026-12-12 code read (performance): the box is now the CONE's, not 4096 units all round the player. The line is
+		// walked in slabs STEP long; a slab's box holds every point of the cone in it (half the slab, plus the cone's
+		// width at the slab's far end), and a thing is taken only in the slab its centre lies in, so none is seen twice.
+		// At the default 10 degrees that is under a quarter of the old box's area. A wide cone (rsa_rl_lock_cone up to
+		// 45) whose slabs would add up to more than the old box walks the old box, as before. Lock rules are unchanged.
+		double tc = tan(cone);
+		int slabs = int(ceil(RANGE / STEP));
+		double area = 0;
+		for (int i = 0; i < slabs; i++)
 		{
-			Actor t = it.thing;
-			if (!t || t == mo || t.player || !t.bIsMonster || !t.bShootable || t.bFriendly || t.bDormant || t.health <= 0)
-				continue;
-			if (locks[n].Find(t) < locks[n].Size())
-				continue;	// three DIFFERENT enemies
-			Vector3 to = t.pos + (0, 0, t.height * 0.5) - from;
-			double dist = to.Length();
-			if (dist < 1 || dist > RANGE)
-				continue;
-			double ang = acos(clamp((to / dist) dot aim, -1, 1));
-			seen++;
-			if (ang < nearAng)
+			double a1 = min(RANGE, (i + 1) * STEP);
+			double r = (a1 - i * STEP) * 0.5 + a1 * tc;
+			area += r * r;
+		}
+		if (area >= RANGE * RANGE)
+			slabs = 1;
+		for (int i = 0; i < slabs; i++)
+		{
+			double a0 = slabs == 1 ? -RANGE : i * STEP;
+			double a1 = slabs == 1 ? RANGE : min(RANGE, (i + 1) * STEP);
+			Vector3 mid = from;
+			if (slabs > 1)
+				mid = from + aim * ((a0 + a1) * 0.5);
+			double rad = slabs == 1 ? RANGE : (a1 - a0) * 0.5 + a1 * tc;
+			let it = BlockThingsIterator.CreateFromPos(mid.x, mid.y, mid.z - rad, rad * 2.0, rad, false);
+			while (it.Next())
 			{
-				nearAng = ang;
-				if (logs)
-					nearWhat = String.Format("%s %.0f units sight %d", t.GetClassName(), dist, mo.CheckSight(t, SF_IGNOREVISIBILITY));
+				Actor t = it.thing;
+				if (!t || t == mo || t.player || !t.bIsMonster || !t.bShootable || t.bFriendly || t.bDormant || t.health <= 0)
+					continue;
+				if (locks[n].Find(t) < locks[n].Size())
+					continue;	// three DIFFERENT enemies
+				Vector3 to = t.pos + (0, 0, t.height * 0.5) - from;
+				double along = to dot aim;
+				if (along < a0 || along >= a1)
+					continue;	// behind the barrel, or another slab's
+				double dist = to.Length();
+				if (dist < 1 || dist > RANGE)
+					continue;
+				double ang = acos(clamp((to / dist) dot aim, -1, 1));
+				seen++;
+				if (ang < nearAng)
+				{
+					nearAng = ang;
+					if (logs)
+						nearWhat = String.Format("%s %.0f units sight %d", t.GetClassName(), dist, mo.CheckSight(t, SF_IGNOREVISIBILITY));
+				}
+				if (ang >= bestAng || !mo.CheckSight(t, SF_IGNOREVISIBILITY))
+					continue;
+				bestAng = ang;
+				best = t;
 			}
-			if (ang >= bestAng || !mo.CheckSight(t, SF_IGNOREVISIBILITY))
-				continue;
-			bestAng = ang;
-			best = t;
 		}
 		if (!best)
 		{
 			if (logs)
-				Console.Printf("RSQ rlock t%d: holding, nothing within %.0f deg: %d monsters in range, nearest %.0f deg off (%s)", Level.maptime, cone, seen, nearAng, nearWhat);
+				Console.Printf("RSQ rlock t%d: holding, nothing within %.0f deg: %d monsters searched, nearest %.0f deg off (%s)", Level.maptime, cone, seen, nearAng, nearWhat);
 			return;
 		}
 		lastPaint[n] = Level.maptime;

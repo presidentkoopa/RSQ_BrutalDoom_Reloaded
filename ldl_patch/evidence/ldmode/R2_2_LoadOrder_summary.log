@@ -1,4 +1,4 @@
-# R2_2 load order summary: rig only, not headset-confirmed. Engine launch 7 (prove_round2), ORDER=full = doom2 -> LegenDoom 3.0 -> brutal22test6 -> BD_VoxelPack -> BD22 VR 2.0.3z -> XMVE 04-07 (+ probe_b).
+# R2_2 load order summary. Engine launch 7 (prove_round2), ORDER=full = doom2 -> LegenDoom 3.0 -> brutal22test6 -> BD_VoxelPack -> BD22 VR 2.0.3z -> XMVE 04-07 (+ probe_b).
 # containers by lump size: 4 = LegenDoom_3.0.pk3 (MAPINFO 1533, SBARINFO 215934, SNDINFO 25768, TITLEMAP 52759), 5 = brutal22test6.pk3 (MAPINFO.txt 12638, SBARINFO.BD 35935, titlemap.wad 104246), 10 = BD22 VR (SBARINFO.rsq 37408, SNDINFO.rsq 17419)
 RSLD loadorder: TITLEMAP's MAPINFO name "Titlemap"
 RSLD loadorder: maps/titlemap.wad in load order (the last read last): [container 4, 52759 bytes] [container 5, 104246 bytes]

@@ -16,6 +16,13 @@ class RSQ_BashFX : Actor
 	override void PostBeginPlay()
 	{
 		Super.PostBeginPlay();
+		// code read 2026-12-14: no player behind it (gone since the hit): nothing to ask, nothing to draw
+		let pm = PlayerPawn(target);
+		if (!pm || !pm.player)
+		{
+			Destroy();
+			return;
+		}
 		// 2.0.3d (owner 21:53, "add option for melee hit flash on off"): Off draws nothing
 		if (RSQ.PlayerInt(PlayerPawn(target), 'rsq_bash_flash', 1) == 0)
 		{

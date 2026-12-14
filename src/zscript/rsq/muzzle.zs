@@ -146,6 +146,17 @@ class RSQ_Muzzle : EventHandler
 	// slide, execution, use). They are not shots and keep BD22's start and line.
 	static bool NotAShot(Name n)
 	{
+		// code read 2026-12-14: kept per class (RSQ_Ballistics.notShotCls), see RSQ_Ballistics.IsMelee
+		let h = RSQ_Ballistics.Get();
+		if (h && h.notShotCls.CheckKey(n))
+			return h.notShotCls.Get(n) == 1;
+		bool r = NotAShotUncached(n);
+		if (h)
+			h.notShotCls.Insert(n, r ? 1 : 2);
+		return r;
+	}
+	static bool NotAShotUncached(Name n)
+	{
 		String s = n;
 		s = s.MakeLower();
 		static const String words[] = { "case", "casing", "clip", "ammospawn", "flashlight", "alerter", "taunter", "shakeyourass", "distantfiresound", "attack", "links" };

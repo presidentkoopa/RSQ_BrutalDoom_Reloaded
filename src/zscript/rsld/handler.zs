@@ -604,10 +604,23 @@ class RSLD_Handler : EventHandler
 	static bool Helper(Actor a)
 	{
 		if (!a) return false;
-		for (class<Actor> c = a.GetClass(); c && c != "Actor"; c = (class<Actor>)(c.GetParentClass()))
-			if (NotAShot(c.GetClassName())) return true;
+		// 3.0.5.4: the name test (up to 17 searches per ancestor) is answered once per class; the damage test stays live
+		let h = RSLD_Handler(EventHandler.Find("RSLD_Handler"));
+		Name cn = a.GetClassName();
+		int v = h ? h.helperCls.GetIfExists(cn) : 0;
+		if (!v)
+		{
+			v = 2;
+			for (class<Actor> c = a.GetClass(); c && c != "Actor"; c = (class<Actor>)(c.GetParentClass()))
+				if (NotAShot(c.GetClassName())) { v = 1; break; }
+			if (h) h.helperCls.Insert(cn, v);
+		}
+		if (v == 1) return true;
 		return a.GetMissileDamage(0, 1) <= 0;
 	}
+
+	// 3.0.5.4: per-class answers of Helper's and IsStrike's name tests (1 yes, 2 no); rebuilt after a load
+	transient Map<Name, int> helperCls, strikeCls;
 
 	static bool IsStrike(Actor a)
 	{
@@ -617,6 +630,17 @@ class RSLD_Handler : EventHandler
 		double rm;
 		[rh, rm] = RSQ_Fists.Lookup(a);
 		if (rh >= 0) return true;
+		let h = RSLD_Handler(EventHandler.Find("RSLD_Handler"));
+		Name cn = a.GetClassName();
+		int v = h ? h.strikeCls.GetIfExists(cn) : 0;
+		if (v) return v == 1;
+		bool r = StrikeClass(a);
+		if (h) h.strikeCls.Insert(cn, r ? 1 : 2);
+		return r;
+	}
+
+	static bool StrikeClass(Actor a)
+	{
 		for (class<Actor> c = a.GetClass(); c; c = (class<Actor>)(c.GetParentClass()))
 		{
 			Name n = c.GetClassName();

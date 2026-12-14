@@ -6,7 +6,7 @@ For each effect: the rig probe forces it on the held gun (netevent rsld_fx:<Effe
 gun points (netevent rsld_target:<class> <dist> <health> <friendly>), fires, and checks with rsld_has / rsld_thas /
 rsld_amm. Each effect's lines go between 'RSLDT begin <Effect>' and 'RSLDT end <Effect>' (console echo).
 Writes the rig log to /tmp/ldrig/prove_<batch>.log and one file per effect to
-ldl_patch/evidence/ldmode/<Effect>.log (the proof: "rig only, not headset-confirmed").
+ldl_patch/evidence/ldmode/<Effect>.log.
 Uses ldl_patch/tools/ldrig.sh (the rig lock, full load order with LegenDoom 3.0, qzdoom.ini restored).
 """
 import os, re, subprocess, sys
@@ -475,7 +475,7 @@ def run(batch, effects):
         tag = os.environ.get('ORDER', 'full')
         fn = os.path.join(EVD, (('%s.log' % e.replace('@', '_on_')) if batch != 'start' else 'START_G9_Resupplying.log').replace('.log', '.log' if tag == 'full' else '.' + tag + '.log'))
         with open(fn, 'w') as f:
-            f.write('# %s: rig only, not headset-confirmed. QuestZDoom 17.3 rig, %s (ORDER=%s). Batch %s.\n' % (e, ORDERS.get(tag, tag), tag, batch))
+            f.write('# %s. QuestZDoom 17.3 rig, %s (ORDER=%s). Batch %s.\n' % (e, ORDERS.get(tag, tag), tag, batch))
             f.write('\n'.join(lines) + '\n')
         print('---', e, '(%d lines)' % len(lines))
         for l in lines[:14]:

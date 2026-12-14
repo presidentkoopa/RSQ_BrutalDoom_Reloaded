@@ -76,21 +76,15 @@ MELEE
   GUN BASH          your kick key, with a gun in your hands, bashes with the gun instead of
                     kicking. Brutal Doom's own kick damage; the boot is simply not drawn.
                     Pick its impact effect and its colour in the menu.
-  PISTOL WHIP       swing a pistol or a revolver and it hits what it passes through.
-  BUTT STRIKE       drive the stock forward with both hands on it. All eight stocked guns:
-                    Rifle, Shotgun, SSG, Assault Shotgun, MP40, SMG, Machinegun, MG42.
-                    OFF by default -- two hands on a rifle is also how you aim one, so this is
-                    the one most likely to go off when you did not mean it. Turn it on and judge.
-  FISTS             a real punch with either hand, and punching a switch works it.
   AXE / DRAGONSLAYER  swing them; two hands and the edge leading bite harder.
+  CHAINSAW          hold the trigger and the running bar cuts whatever it touches.
 
 It reads your arm, not your body. Walking, strafing and turning move the gun and are subtracted;
-only the swing counts.
+only the swing counts. A snap turn swings nothing.
 
-WITH RSQ MELEE LOADED (2.0.4w): the pistol whip, the butt strike and the fists' VR punch are RSQ
-Melee's, ported there with the same numbers, and their rows are in RSQ Melee's options; this pack's
-own stand down (its rows say "without RSQ Melee"). Without RSQ Melee they are this pack's, as before.
-The axe, the Dragonslayer and the chainsaw stay here.
+PUNCHES, THE PISTOL WHIP AND THE BUTT STRIKE ARE RSQ MELEE'S (since 2026-12-12): load RSQ Melee and
+swing a fist or a gun; their rows are in RSQ Melee's options. Without it, this pack's fists and guns
+strike nothing when swung (its own copies, kept for play without RSQ Melee until now, are gone).
 
 Out of VR, or with these turned off, Brutal Doom's own melee is untouched.
 
@@ -134,7 +128,7 @@ than Brutal Doom does on PC; this pack holds them to PC's rate. Want the pistol 
 That's "Pistol Semi Auto".)
 
 
-LEGENDOOM MODE (in progress, rig only, not headset-confirmed)
+LEGENDOOM MODE (in progress)
 --------------------------------------------------------------
 With LegenDoom 3.0 loaded, BD22 VR switches on an LD mode (it finds LegenDoom by name; without LegenDoom
 nothing changes). LegenDoom's legendary monsters drop legendary BD22 VR guns, and the legendary power works on

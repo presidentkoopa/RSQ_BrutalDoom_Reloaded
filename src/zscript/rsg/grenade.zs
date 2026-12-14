@@ -70,11 +70,19 @@ class RSG_Handler : EventHandler
 		let a = e.Thing;
 		if (!a || !a.bMissile) return;
 		if (IsNade(a)) { nades.Push(a); nadeTic.Push(a.Level.maptime); nadeBoost.Push(1.0); nadeId.Push(++nadeSerial); nadeLX.Push(a.pos.x); nadeLY.Push(a.pos.y); nadeLZ.Push(a.pos.z); }
-		else { missiles.Push(a); missLX.Push(a.pos.x); missLY.Push(a.pos.y); missLZ.Push(a.pos.z); }
+		// code read 2026-12-14: a missile is only followed while a grenade is out. Every missile in the game (Brutal
+		// Doom's gore and tracers too) was listed and walked twice a tic with nothing to shoot.
+		else if (nades.Size()) { missiles.Push(a); missLX.Push(a.pos.x); missLY.Push(a.pos.y); missLZ.Push(a.pos.z); }
 	}
 
 	void ShotTick()
 	{
+		if (nades.Size() == 0)
+		{
+			if (missiles.Size())
+				ForgetMissiles();
+			return;
+		}
 		double w = WorldScale();
 		double want = 1.0;
 		if (w < 0.9999 && CvOn('rsg_slowmo_fast', false) && CvOn('rsqsm_slow_own', true))
@@ -130,6 +138,7 @@ class RSG_Handler : EventHandler
 			if (!missiles[m] || missiles[m].bDestroyed || !missiles[m].bMissile) { missiles.Delete(m); missLX.Delete(m); missLY.Delete(m); missLZ.Delete(m); }
 	}
 
+	void ForgetMissiles() { missiles.Clear(); missLX.Clear(); missLY.Clear(); missLZ.Clear(); }
 	void DropNade(int i) { nades.Delete(i); nadeTic.Delete(i); nadeBoost.Delete(i); nadeId.Delete(i); nadeLX.Delete(i); nadeLY.Delete(i); nadeLZ.Delete(i); }
 	void SetNadeLast(int i, Vector3 p) { nadeLX[i] = p.x; nadeLY[i] = p.y; nadeLZ[i] = p.z; }
 

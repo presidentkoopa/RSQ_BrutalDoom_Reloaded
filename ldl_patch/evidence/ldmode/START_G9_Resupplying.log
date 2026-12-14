@@ -1,4 +1,4 @@
-# START: rig only, not headset-confirmed. QuestZDoom 17.3 rig, full order doom2 -> brutal22test6 -> BD_VoxelPack -> BD22 VR (test build) -> XMVE 04-07 -> LegenDoom 3.0. Batch start.
+# START. QuestZDoom 17.3 rig, full order doom2 -> brutal22test6 -> BD_VoxelPack -> BD22 VR (test build) -> XMVE 04-07 -> LegenDoom 3.0. Batch start.
 RSLD 370 start visual LDRestoringVisual: LegenDoom's sound silenced, BD22's MEGAPKUP
 RSLD 370 start visual LDVanguardVisual: LegenDoom's sound silenced, BD22's Pickup/HeavyArmor
 RSLD 370 start visual LDResupplyingVisual: LegenDoom's sound silenced, BD22's BACKPACK

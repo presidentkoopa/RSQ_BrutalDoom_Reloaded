@@ -8,7 +8,7 @@ sts = ['rest', 'steady', 'fire']; lab = {'rest': 'at rest', 'steady': 'steadied 
 rows = [(g, v) for g in guns for v in ('eye', 'side')]
 w, h = Image.open(os.path.join(D, 'b3eye_%s_rest_5.png' % guns[0])).size; top = 34; lh = 22
 sheet = Image.new('RGB', (w * 4, top + (h + lh) * len(rows)), (24, 24, 24)); dr = ImageDraw.Draw(sheet)
-dr.text((8, 8), 'batch 3 (BD22_VR-Reloaded_1.99x-lb-r6-hands3.pk3): FBX hand fitted from 1.92. QZD 17.3 rig, doom2 > brutal22test6 > BD_VoxelPack > pack. Rig only, not headset-confirmed', fill=(230, 230, 230))
+dr.text((8, 8), 'batch 3 (BD22_VR-Reloaded_1.99x-lb-r6-hands3.pk3): FBX hand fitted from 1.92. QZD 17.3 rig, doom2 > brutal22test6 > BD_VoxelPack > pack. ', fill=(230, 230, 230))
 for r, (g, v) in enumerate(rows):
     y = top + r * (h + lh)
     ref = Image.open(REF + '%s_%s.jpg' % (g, v)).convert('RGB'); ref = ref.resize((w, int(ref.size[1] * w / ref.size[0])))

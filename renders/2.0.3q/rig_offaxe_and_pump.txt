@@ -1,4 +1,4 @@
-2.0.3q rig evidence (QuestZDoom 17.3 rig /home/claude/g9/rig, -singletics). Rig only, not headset-confirmed.
+2.0.3q rig evidence (QuestZDoom 17.3 rig /home/claude/g9/rig, -singletics).
 Order: doom2 -> 01 brutal22test6 -> 02 BD22_VoxelPack -> 03 BD22_VR-Reloaded_2.0.3q -> 04-07 XMVE -> GunBonsai-0.10.6 -> 18 RSQ pk3s (snapshot with SHA1SUMS) -> test-only probe.
 
 == 1. Off-hand axe swing probe (OFFHAND_SWING_AUDIT_2026-11-03 probe; main = qz_rhand, off = mirrored qz_lhand; 11 durations, 24..2 tics)

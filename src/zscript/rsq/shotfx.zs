@@ -29,6 +29,14 @@
 // sv_rsq_true_bullets (default On) is a server cvar: the sparks are real (bouncing) actors and use playsim random
 // numbers (stream rsqdk), so every machine must make the same choice.
 
+// 2026-12-12 code read: THE DOTS ARE ENGINE PARTICLES NOW (owner: "make them cheap"; they were the pack's largest spawn
+// source, one Actor per 12 units of every shot's flight). Each dot was this Actor: spawned, linked into its sector, and run
+// through a scripted state every tic for its six tics. A particle (LevelLocals.SpawnParticle, RSQ_ShotFX.PutDot) is flown,
+// faded, shrunk and removed by the engine itself: no actor, no script per tic. The look is the actor's as it really drew:
+// its Spawn state's action never ran (the first state of Spawn runs its action only with NoDelay), so every dot showed at
+// the default Scale 0.5 / Alpha 0.5 additive, bright, then 0.1 smaller and 0.1 fainter a tic until gone; a0 changed nothing.
+// This class stays only so a game saved with dots in flight still loads (an actor in a save is written by its class name);
+// nothing spawns it now, and one restored from a save fades out as before.
 class RSQ_DakkaDot : Actor
 {
 	Default
@@ -40,18 +48,12 @@ class RSQ_DakkaDot : Actor
 		Scale 0.5;
 	}
 
-	double a0;	// Dakka's alphaScalar, 0..1
-
-	override void OnDestroy()
-	{
-		RSQ_ShotFX.Count(-1, 0);
-		Super.OnDestroy();
-	}
+	double a0;	// (kept for the save: it never changed the look)
 
 	States
 	{
 	Spawn:
-		RSDP A 1 Bright { A_SetScale(0.4 + a0 * 0.1); A_SetRenderStyle(0.4 + a0 * 0.1, STYLE_Add); }
+		RSDP A 1 Bright;
 	Fade:
 		RSDP A 1 Bright { A_SetScale(scale.x - 0.1); A_FadeOut(0.1); if (scale.x <= 0) Destroy(); }
 		Loop;
@@ -143,9 +145,12 @@ class RSQ_DakkaLine : Thinker
 
 	override void Tick()
 	{
+		// code read 2026-12-14: the handler and the cap once a tic, not once a dot
+		let h = RSQ_ShotFX.Get();
+		int cap = RSQ_ShotFX.Cap();
 		while (step < dist)
 		{
-			RSQ_ShotFX.PutDot(from + dir * step, tic / SPEED, RSQ_ShotFX.Cap());
+			RSQ_ShotFX.PutDot(from + dir * step, tic / SPEED, cap, h);
 			step += gap;
 			tic += gap;
 			if (tic >= SPEED)
@@ -163,10 +168,16 @@ class RSQ_ShotFX : EventHandler
 	const MAX_DOTS = 600;
 	const MAX_SPARKS = 96;
 
-	int dots, sparks;
+	int dots, sparks;	// (dots: unused since the dots are particles; dotN / dotAt count them)
+	// 2026-12-12 code read: the dots are particles (RSQ_DakkaDot above), which tell nobody when they go, so the cap counts
+	// them by the tic they were made: every dot lives DOT_LIFE tics, so the live ones are those of the last DOT_LIFE tics
+	const DOT_LIFE = 6;
+	int dotN[8], dotAt[8];
+	transient TextureID dotTex;
+	transient bool dotTexSet;
 
-	// 2.0.6i (owner 12-05): two sliders, both defaulting to exactly what came before. The dots stay the same actors;
-	// these only change how many are drawn. Server settings: the dots are playsim actors, every machine must agree.
+	// 2.0.6i (owner 12-05): two sliders, both defaulting to exactly what came before; they only change how many dots are
+	// drawn. Server settings (they were playsim actors then; since 2026-12-12 they are particles, PutDot).
 	static double Gap()	// units between a tracer's dots: 12 (Dakka's own) to 48
 	{
 		let cv = CVar.FindCVar('sv_rsq_tb_spacing');
@@ -209,17 +220,55 @@ class RSQ_ShotFX : EventHandler
 		h.sparks = max(0, h.sparks + s);
 	}
 
-	static void PutDot(Vector3 at, double a, int cap = MAX_DOTS)
+	static void PutDot(Vector3 at, double a, int cap = MAX_DOTS, RSQ_ShotFX h = null)
 	{
-		let h = Get();
-		if (!h || h.dots >= cap)
+		if (!h)
+			h = Get();
+		if (!h)
 			return;
-		let d = RSQ_DakkaDot(Actor.Spawn('RSQ_DakkaDot', at));
-		if (!d)
+		// the live dots: those made in the last DOT_LIFE tics (slot by tic, a slot of an older tic is empty)
+		int now = level.maptime;
+		int slot = now % 8;
+		if (h.dotAt[slot] != now)
+		{
+			h.dotAt[slot] = now;
+			h.dotN[slot] = 0;
+		}
+		int live = 0;
+		for (int k = 0; k < 8; k++)
+			if (now - h.dotAt[k] < DOT_LIFE)
+				live += h.dotN[k];
+		if (live >= cap)
 			return;
-		d.a0 = clamp(a, 0.0, 1.0);
-		h.dots++;
+		if (!h.dotTexSet)
+		{
+			h.dotTex = TexMan.CheckForTexture("RSDPA0", TexMan.Type_Sprite);
+			h.dotTexSet = true;
+		}
+		// 2026-12-12 code read: a particle, not an actor (RSQ_DakkaDot above). The dot as it drew: additive, bright, alpha
+		// 0.5 and 0.1 fainter a tic; RSDP A (5x5) at scale 0.5 and 0.1 smaller a tic, gone after its fifth step. A textured
+		// particle is a square 2 x size x 2.5/7 / sqrt(pixelstretch) wide (hw_sprites.cpp ProcessParticle), so size DOT_SIZE
+		// draws it 2.5 units wide, the sprite's 5 x 0.5.
+		FSpawnParticleParams p;
+		p.color1 = 0xFFFFFFFF;
+		p.texture = h.dotTex;
+		p.style = STYLE_Add;
+		p.flags = SPF_FULLBRIGHT;
+		p.lifetime = DOT_LIFE;
+		p.size = DOT_SIZE;
+		p.sizestep = -DOT_SIZE / 5.0;
+		p.pos = at;
+		p.vel = (0, 0, 0);
+		p.accel = (0, 0, 0);
+		p.startalpha = 0.5;
+		p.fadestep = 0.1;
+		p.startroll = 0;
+		p.rollvel = 0;
+		p.rollacc = 0;
+		level.SpawnParticle(p);
+		h.dotN[slot]++;
 	}
+	const DOT_SIZE = 3.83;	// 2.5 / (2 x 2.5 / 7 / sqrt(1.2))
 
 	// The round's own stretch this tic (playerrounds.zs, Bullet mode): Dakka's dots at the round's speed.
 	// The round only exists with True Bullets On, and this IS how it looks (owner, 20:09:
@@ -233,9 +282,10 @@ class RSQ_ShotFX : EventHandler
 		Vector3 u = d / len;
 		double s = carry, g = Gap();
 		int cap = Cap();
+		let h = Get();
 		while (s < len)
 		{
-			PutDot(a + u * s, s / max(speed, 1.0), cap);
+			PutDot(a + u * s, s / max(speed, 1.0), cap, h);
 			s += g;
 		}
 		carry = s - len;

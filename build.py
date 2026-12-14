@@ -1,7 +1,7 @@
 """Zip src/ into BD22_VR-Reloaded_<version>.pk3 (load after brutal22test6.pk3).
 
 The version comes from the VERSION file next to this script (3.0.4.3 now; the release
-copy in pk3/ is renamed 03_BD22_VR-Reloaded_<version>.pk3). Pass a version on the command
+copy in pk3/ is renamed 1.2_BD22_VR-Reloaded_<version>.pk3). Pass a version on the command
 line to override it for one build: python build.py 3.0.4.3-test
 """
 import os, sys, zipfile

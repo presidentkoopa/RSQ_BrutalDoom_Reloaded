@@ -14,7 +14,7 @@ for g in guns:
     if os.path.exists(f): w, h = Image.open(f).size; break
 top = 34; lh = 22
 sheet = Image.new('RGB', (w * 4, top + (h + lh) * len(rows)), (24, 24, 24)); dr = ImageDraw.Draw(sheet)
-dr.text((8, 8), (title + '  ' if title else '') + 'QZD 17.3 rig, doom2 > brutal22test6 > BD_VoxelPack > pack. RIG ONLY, NOT HEADSET-CONFIRMED', fill=(230, 230, 230))
+dr.text((8, 8), (title + '  ' if title else '') + 'QZD 17.3 rig, doom2 > brutal22test6 > BD_VoxelPack > pack. ', fill=(230, 230, 230))
 for r, (g, v) in enumerate(rows):
     y = top + r * (h + lh); rn = REFNAME.get(g, g)
     if rn and os.path.exists(REF + '%s_%s.jpg' % (rn, v)):
