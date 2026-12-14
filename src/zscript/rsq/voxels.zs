@@ -157,7 +157,7 @@ class RSQ_Voxels : EventHandler
 
 	// with its category off, a thing is watched for 10 seconds for a frame with no sprite (the
 	// first GAPLEARN of each class; one that shows none settles the class)
-	void GapWatch(Actor a)
+	void WatchForGap(Actor a)
 	{
 		Name cn = a.GetClassName();
 		int v = gap.CheckKey(cn) ? gap.Get(cn) : 0;
@@ -215,7 +215,7 @@ class RSQ_Voxels : EventHandler
 			if (changed & bit)
 				a.A_ChangeModel('None');
 			if (!casing)
-				GapWatch(a);
+				WatchForGap(a);
 		}
 		return true;
 	}

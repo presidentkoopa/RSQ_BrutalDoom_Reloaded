@@ -14,7 +14,7 @@ built pk3 is in [pk3/](pk3/); [VERSION](VERSION) is the source's number.
 Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5.4.pk3` (3.0.5.3 stays beside it). Builds marked
 *rig only* were tested on the development rig. Nothing in this changelog has been confirmed in the owner's headset yet.
 
-- **3.0.5.4, code-read fixes, batch 1** (12-14; *not run yet*). Cheaper every tic, and three small bugs.
+- **3.0.5.4, code-read fixes, batch 1** (12-14; *rig: compiles and plays MAP01 with no script errors, shots fired; the grenade and axe paths were not exercised*). Cheaper every tic, and three small bugs.
   - **The grenade** follows other missiles only while a grenade is out (it listed every missile in the game, always).
   - **Is this missile a shot?** is answered once per class, not by searching the class name up to five times a spawn.
   - **Tracer dots** look their handler and cap up once a tic, not once a dot.
@@ -23,8 +23,9 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   - **A seeking axe** is no longer steered after it has hit.
   - **A monster stunned twice by axe criticals** could never flinch again; the second stun now restarts the first.
   - **The melee hit flash** no longer assumes its player still exists.
-- **3.0.5.4, voxels rebuild** (12-14; *not run: written from a read of the code and of QuestZDoom's source, not compiled,
-  not on the rig*). `pk3/1.2_BD22_VR-Reloaded_3.0.5.4.pk3` and `pk3/02_BD22_VoxelPack.pk3`, which now go together.
+- **3.0.5.4, voxels rebuild** (12-14; *rig only: QuestZDoom 17.3, MAP01. The Weapons and Ammo rows were seen switching voxel and sprite, the barrel
+  kept its voxel with Decorations off (it has frames with no sprite), and the voxel pack's 4 voxeldef errors are gone.
+  Dropped pickups, saves and hub returns were not exercised*). `pk3/1.2_BD22_VR-Reloaded_3.0.5.4.pk3` and `pk3/02_BD22_VoxelPack.pk3`, which now go together.
   **The Voxels page switches voxels off.** Until now a row set to Off still drew the voxel, so the whole voxel pack was
   drawn all the time whatever the page said.
   - **Why:** QuestZDoom draws any file in a `Voxels/` folder that is named like a sprite frame as that sprite's voxel,
