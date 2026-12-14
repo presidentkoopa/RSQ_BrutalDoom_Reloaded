@@ -43,7 +43,14 @@ OptionValue "RSR_Pouch"
 OptionValue "RSQ_ScopeMode"
 {
 	0, "Dot"
-	1, "3x"
+	1, "Scope"
+}
+
+// 2026-12-14: alt fire's zoom steps (rsq_scope_steps, zscript/rsq/scope_real.zs)
+OptionValue "RSQ_ScopeSteps"
+{
+	0, "1x 2x 3x"
+	1, "1x 2x 3x Off"
 }
 
 OptionValue "RSQ_ScopeSharp"
@@ -131,10 +138,12 @@ OptionMenu "RSQ_Options"
 	Option "Silvergun For Pistol", "rsq_moonlight_pistol", "OnOff"
 	// tip: You start with a Silvergun in each hand.
 	Option "Two Silverguns", "rsq_moonlight_two", "OnOff"
-	// tip: The sniper rifle's sight: a dot or the 3x scope.
+	// tip: The sniper rifle's sight: a red dot (starts at 1x) or the scope's crosshair (starts at 3x). Alt fire steps the zoom.
 	Option "Sniper Scope", "rsq_scope2_sniper", "RSQ_ScopeMode"
-	// tip: The railgun's sight: a dot or the 3x scope.
+	// tip: The railgun's sight: a red dot (starts at 1x) or the scope (starts at 3x). Alt fire steps the zoom.
 	Option "Railgun Scope", "rsq_scope2_railgun", "RSQ_ScopeMode"
+	// tip: What alt fire steps a scope through: 1x, 2x, 3x and round again, or with Off after 3x (no scope picture, lighter on the Quest).
+	Option "Scope Zoom Steps", "rsq_scope_steps", "RSQ_ScopeSteps"
 	// tip: How sharp the picture in a scope is: Sharp (512) or Standard (256, a little lighter on the Quest).
 	Option "Scope Picture", "rsq_scope_sharp", "RSQ_ScopeSharp"
 	// tip: The pump shotgun's pellet spread: Brutal Doom's own or tighter.

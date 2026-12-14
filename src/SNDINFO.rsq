@@ -256,3 +256,7 @@ rsb/impact/pipe4             sounds/rsb/impact_pipe/pipe_hit4.ogg
 rsb/impact/pipe5             sounds/rsb/impact_pipe/pipe_hit5.ogg
 rsb/impact/pipe6             sounds/rsb/impact_pipe/pipe_hit6.ogg
 $random rsb/impact/pipe { rsb/impact/pipe1 rsb/impact/pipe2 rsb/impact/pipe3 rsb/impact/pipe4 rsb/impact/pipe5 rsb/impact/pipe6 }
+
+// 2026-12-14: a zoom step on a scoped gun (alt fire, zscript/rsq/scope_real.zs): BD22's own MagClick (its weapons/lowammo),
+// a small dry click, under its own name so a step never reads as the low-ammo cue if that one is changed.
+rsq/scope/click MagClick

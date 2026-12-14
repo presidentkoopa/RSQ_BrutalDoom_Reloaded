@@ -11814,7 +11814,7 @@ Model PuristSniper
 	SurfaceSkin 0 4 "mini14.png"
 	SurfaceSkin 0 5 "mini14.png"
 	SurfaceSkin 0 6 "mini14.png"
-	SurfaceSkin 0 7 "leupold_vx1.png"
+	SurfaceSkin 0 7 "mini14.png"	// 2026-12-14: the rings are UV-mapped on the gun atlas, not the scope's (leupold_vx1 smeared them dark)
 	SurfaceSkin 0 8 "mini14.png"
 	SurfaceSkin 0 9 "mini14.png"
 	// The lens wears its own glass tile, not the gun atlas: both scope lenses were
@@ -11822,6 +11822,7 @@ Model PuristSniper
 	// render a camera texture through them, which means they no longer sample the
 	// authored skin at all. scope_real.zs swaps this for the camera texture when REAL.
 	SurfaceSkin 0 10 "scope_glass.png"
+	SurfaceSkin 0 11 "scope_reticle.png"	// 2026-12-14: crosshair + field stop over the glass (tools/scope3x/xm21_eyepiece.py)
 	Scale -10.4850 10.4850 10.4850
 	Offset -4.310 -51.099 0.0
 	ZOffset -4.224
@@ -11927,7 +11928,7 @@ Model PuristSniper
 	SurfaceSkin 0 4 "mini14.png"
 	SurfaceSkin 0 5 "rsr_clear.png"
 	SurfaceSkin 0 6 "mini14.png"
-	SurfaceSkin 0 7 "leupold_vx1.png"
+	SurfaceSkin 0 7 "mini14.png"	// 2026-12-14: the rings are UV-mapped on the gun atlas, not the scope's (leupold_vx1 smeared them dark)
 	SurfaceSkin 0 8 "mini14.png"
 	SurfaceSkin 0 9 "mini14.png"
 	// The lens wears its own glass tile, not the gun atlas: both scope lenses were
@@ -11935,6 +11936,7 @@ Model PuristSniper
 	// render a camera texture through them, which means they no longer sample the
 	// authored skin at all. scope_real.zs swaps this for the camera texture when REAL.
 	SurfaceSkin 0 10 "scope_glass.png"
+	SurfaceSkin 0 11 "scope_reticle.png"	// 2026-12-14: crosshair + field stop over the glass (tools/scope3x/xm21_eyepiece.py)
 	Scale -10.4850 10.4850 10.4850
 	Offset -4.310 -51.099 0.0
 	ZOffset -4.224
@@ -11956,7 +11958,7 @@ Model PuristSniper
 	SurfaceSkin 0 4 "mini14.png"
 	SurfaceSkin 0 5 "mini14.png"
 	SurfaceSkin 0 6 "mini14.png"
-	SurfaceSkin 0 7 "leupold_vx1.png"
+	SurfaceSkin 0 7 "mini14.png"	// 2026-12-14: the rings are UV-mapped on the gun atlas, not the scope's (leupold_vx1 smeared them dark)
 	SurfaceSkin 0 8 "mini14.png"
 	SurfaceSkin 0 9 "mini14.png"
 	// The lens wears its own glass tile, not the gun atlas: both scope lenses were
@@ -11964,6 +11966,7 @@ Model PuristSniper
 	// render a camera texture through them, which means they no longer sample the
 	// authored skin at all. scope_real.zs swaps this for the camera texture when REAL.
 	SurfaceSkin 0 10 "scope_glass.png"
+	SurfaceSkin 0 11 "scope_reticle.png"	// 2026-12-14: crosshair + field stop over the glass (tools/scope3x/xm21_eyepiece.py)
 	Scale -10.4850 10.4850 10.4850
 	Offset -4.310 -51.099 0.0
 	ZOffset -4.224

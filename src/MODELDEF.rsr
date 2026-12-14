@@ -4,6 +4,11 @@
 // SurfaceSkin for index 10 -- the blocks that hide the scope must hide the glass too or
 // a disc of lens floats beside the dropped magazine. THIS FILE IS GENERATED: gen_rsr.py
 // has to learn the scope surface, or the next regenerate drops these lines again.
+// 2026-12-14 (playtest notes 17): XM21.md3 rebuilt by tools/scope3x/xm21_eyepiece.py: surface 10 is a clean,
+// centred glass disc and NEW surface 11 "ScopeReticle" (scope_reticle.png, crosshair + field stop) sits in front
+// of it, so every XM21 block lists SurfaceSkin 0 11 too (rsr_clear.png where the glass is hidden). Surface 7
+// (scope_rings) now wears mini14.png: its UVs are on the gun atlas, and leupold_vx1.png smeared the rings dark.
+// gen_rsr.py has to learn both, as above.
 
 // RS real VR reload (zscript/rsr/vreload.zs, team/reload/tools/gen_rsr.py): BD22/Rifle.
 // The gun's own model and frames; pieces shown or hidden by a clear skin (HUD models
@@ -1087,7 +1092,7 @@ Model Sniper
 	SurfaceSkin 0 4 "mini14.png"
 	SurfaceSkin 0 5 "mini14.png"
 	SurfaceSkin 0 6 "mini14.png"
-	SurfaceSkin 0 7 "leupold_vx1.png"
+	SurfaceSkin 0 7 "mini14.png"	// 2026-12-14: the rings are UV-mapped on the gun atlas, not the scope's (leupold_vx1 smeared them dark)
 	SurfaceSkin 0 8 "mini14.png"
 	SurfaceSkin 0 9 "mini14.png"
 	// The lens wears its own glass tile, not the gun atlas: both scope lenses were
@@ -1095,6 +1100,7 @@ Model Sniper
 	// render a camera texture through them, which means they no longer sample the
 	// authored skin at all. scope_real.zs swaps this for the camera texture when REAL.
 	SurfaceSkin 0 10 "scope_glass.png"
+	SurfaceSkin 0 11 "scope_reticle.png"	// 2026-12-14: crosshair + field stop over the glass (tools/scope3x/xm21_eyepiece.py)
 	Scale -10.4850 10.4850 10.4850
 	Offset -4.310 -51.099 0.0
 	ZOffset -4.224
@@ -1201,7 +1207,7 @@ Model Sniper
 	SurfaceSkin 0 4 "mini14.png"
 	SurfaceSkin 0 5 "rsr_clear.png"
 	SurfaceSkin 0 6 "mini14.png"
-	SurfaceSkin 0 7 "leupold_vx1.png"
+	SurfaceSkin 0 7 "mini14.png"	// 2026-12-14: the rings are UV-mapped on the gun atlas, not the scope's (leupold_vx1 smeared them dark)
 	SurfaceSkin 0 8 "mini14.png"
 	SurfaceSkin 0 9 "mini14.png"
 	// The lens wears its own glass tile, not the gun atlas: both scope lenses were
@@ -1209,6 +1215,7 @@ Model Sniper
 	// render a camera texture through them, which means they no longer sample the
 	// authored skin at all. scope_real.zs swaps this for the camera texture when REAL.
 	SurfaceSkin 0 10 "scope_glass.png"
+	SurfaceSkin 0 11 "scope_reticle.png"	// 2026-12-14: crosshair + field stop over the glass (tools/scope3x/xm21_eyepiece.py)
 	Scale -10.4850 10.4850 10.4850
 	Offset -4.310 -51.099 0.0
 	ZOffset -4.224
@@ -1231,7 +1238,7 @@ Model Sniper
 	SurfaceSkin 0 4 "mini14.png"
 	SurfaceSkin 0 5 "mini14.png"
 	SurfaceSkin 0 6 "mini14.png"
-	SurfaceSkin 0 7 "leupold_vx1.png"
+	SurfaceSkin 0 7 "mini14.png"	// 2026-12-14: the rings are UV-mapped on the gun atlas, not the scope's (leupold_vx1 smeared them dark)
 	SurfaceSkin 0 8 "mini14.png"
 	SurfaceSkin 0 9 "mini14.png"
 	// The lens wears its own glass tile, not the gun atlas: both scope lenses were
@@ -1239,6 +1246,7 @@ Model Sniper
 	// render a camera texture through them, which means they no longer sample the
 	// authored skin at all. scope_real.zs swaps this for the camera texture when REAL.
 	SurfaceSkin 0 10 "scope_glass.png"
+	SurfaceSkin 0 11 "scope_reticle.png"	// 2026-12-14: crosshair + field stop over the glass (tools/scope3x/xm21_eyepiece.py)
 	Scale -10.4850 10.4850 10.4850
 	Offset -4.310 -51.099 0.0
 	ZOffset -4.224
@@ -1265,6 +1273,7 @@ Model RSR_GunParts
 	SurfaceSkin 0 8 "rsr_clear.png"
 	SurfaceSkin 0 9 "rsr_clear.png"
 	SurfaceSkin 0 10 "rsr_clear.png"
+	SurfaceSkin 0 11 "rsr_clear.png"
 	Scale -10.4850 10.4850 10.4850
 	Offset -4.310 -51.099 0.0
 	ZOffset -4.224
@@ -1291,6 +1300,7 @@ Model RSR_GunParts
 	SurfaceSkin 0 8 "rsr_clear.png"
 	SurfaceSkin 0 9 "rsr_clear.png"
 	SurfaceSkin 0 10 "rsr_clear.png"
+	SurfaceSkin 0 11 "rsr_clear.png"
 	Scale -10.4850 10.4850 10.4850
 	Offset -4.310 -51.099 0.0
 	ZOffset -4.224
@@ -1317,6 +1327,7 @@ Model RSR_GunParts
 	SurfaceSkin 0 8 "rsr_clear.png"
 	SurfaceSkin 0 9 "rsr_clear.png"
 	SurfaceSkin 0 10 "rsr_clear.png"
+	SurfaceSkin 0 11 "rsr_clear.png"
 	Scale -10.4850 10.4850 10.4850
 	Offset -4.310 -51.099 0.0
 	ZOffset -4.224
@@ -1343,6 +1354,7 @@ Model RSQ_Hands
 	SurfaceSkin 0 8 "rsr_clear.png"
 	SurfaceSkin 0 9 "rsr_clear.png"
 	SurfaceSkin 0 10 "rsr_clear.png"
+	SurfaceSkin 0 11 "rsr_clear.png"
 	Scale -10.4850 10.4850 10.4850
 	Offset -0.2816 -44.5467 0.0
 	ZOffset -6.3157
@@ -1366,6 +1378,7 @@ Model RSR_DroppedMag
 	SurfaceSkin 0 8 "rsr_clear.png"
 	SurfaceSkin 0 9 "rsr_clear.png"
 	SurfaceSkin 0 10 "rsr_clear.png"
+	SurfaceSkin 0 11 "rsr_clear.png"
 	Scale 3.6362 3.6362 3.6362
 	Offset -0.0084 -30.3444 0.0
 	ZOffset -5.4471

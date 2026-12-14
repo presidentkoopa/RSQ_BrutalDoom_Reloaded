@@ -4,7 +4,8 @@
 //   DOT   a collimated red dot over the view down the bore at 1x (1.99x r6: see-through).
 //   REAL  the view down the bore at 3x, rendered into the scope's own glass surface.
 // Both cost one extra scene render, every frame the gun is held with its scope on (2.0: on when
-// selected; alt fire toggles it off, at zero cost, and on again; scope_real.zs).
+// selected; scope_real.zs). 2026-12-14: alt fire steps the power 1x -> 2x -> 3x -> 1x (Zoom Steps
+// rsq_scope_steps 1 adds an Off step, the old zero-cost toggle), in either mode.
 //
 // THE DOT IS COLLIMATED, and that is the whole point of it. A reticle painted on the glass
 // has full parallax: move your head and the dot slides off what the gun is pointing at, which
@@ -28,17 +29,20 @@
 //
 // WHAT THE SCOPE IS MADE OF (2.0 scope-3x; the list for lifting it out as its own mod)
 //   zscript/rsq/scope.zs       RSQ_ScopeTable (ALL per-gun data: class, Lens, Axis, Up, Radius,
-//                              GlassSurface, Mag, AltToggle, ModeCVar), RSQ_Scope (eye, hand basis, dot),
+//                              GlassSurface, ReticleSurface, Mag, AltToggle, ModeCVar), RSQ_Scope (eye, hand basis, dot),
 //                              RSQ_ScopeLayers (reticle psprite id)
 //   zscript/rsq/scope_real.zs  RSQ_ScopeReal (EventHandler: camera + glass skin swap, always on
 //                              while a scoped gun is held), RSQ_ScopeCam (the camera actor)
 //   ANIMDEFS.rsq               cameratexture RSQSCOPE 256 256 fit 240 200
-//   CVARINFO.rsq               rsq_scope2_sniper, rsq_scope2_railgun (0 dot 1x, 1 real 3x)
-//   MENUDEF.rsq                OptionValue RSQ_ScopeMode + the two "... Scope" options
+//   CVARINFO.rsq               rsq_scope2_sniper, rsq_scope2_railgun (0 dot, starts 1x; 1 scope, starts 3x),
+//                              rsq_scope_steps (alt fire's zoom steps: 0 1x 2x 3x, 1 1x 2x 3x Off)
+//   MENUDEF.rsq                OptionValue RSQ_ScopeMode / RSQ_ScopeSteps + the "... Scope" and "Scope Zoom Steps" options
+//   SNDINFO.rsq                rsq/scope/click (a zoom step)
 //   MAPINFO.rsvr               AddEventHandlers "RSQ_ScopeReal"; ZSCRIPT.rsvr includes both files
 //   MODELDEF.rsq               the dot quad (RQRT A/B, models/rsq/rsq_dot.md3, RQRTA0/RQRTB0.png)
 //   MODELDEF.bd.txt/.rsr       per gun: SurfaceSkin on the glass ("scope_glass.png"), no whole Skin
-//   meshes                     RailGun.md3 surface 1, XM21.md3 surface 10 (glass, UV 0..1 disc)
+//   meshes                     RailGun.md3 surface 1, XM21.md3 surface 10 (glass, UV 0..1 disc) and 11 (crosshair,
+//                              scope_reticle.png; both rebuilt 2026-12-14 by tools/scope3x/xm21_eyepiece.py)
 //   each gun's AltFire state   must only swallow the press when AltToggle is on (Sniper.dec,
 //                              Railgun.dec: BD22's zoom is kept there as ZoomAltFire, unreachable)
 // Borrowed from the rest of the pack (a lifted copy must bring or replace these):
@@ -118,11 +122,14 @@ class RSQ_ScopeTable abstract
 	// (scope_real.zs FovFor), measured from the mesh: |d xyz / d uv| of the glass surface
 	// (least-squares fit over its vertices) x MODELDEF Scale x vr_weaponScale 1.02 / 2.
 	//   RailGun.md3 surface 1, frame 3: 3.063 / 2.991 md3 units per UV, Scale 1      -> 1.544
-	//   XM21.md3 surface 10:            0.234 / 0.234,                Scale 10.485 -> 1.251
+	//   XM21.md3 surface 10:            0.264 / 0.264,                Scale 10.485 -> 1.412
 	// Was 1.78 / 1.35 (the disc's outer bound): the picture came out about 2.8x, not 3x (rig).
+	// XM21 2026-12-14: 1.251 -> 1.412. The rebuilt glass (tools/scope3x/xm21_eyepiece.py) maps UV 0..1 across the
+	// visible aperture, r 0.132 md3 units, centred on the eyepiece; the old carve's 0.234 box was skewed by stray rim
+	// triangles and put the lens centre at u 0.40.
 	clearscope static double Radius(int i)
 	{
-		static const double v[] = { 0, 1.544, 1.251 };
+		static const double v[] = { 0, 1.544, 1.412 };
 		return i > 0 && i < v.Size() ? v[i] : 0;
 	}
 
@@ -138,13 +145,23 @@ class RSQ_ScopeTable abstract
 		return i > 0 && i < v.Size() ? v[i] : -1;
 	}
 
+	// The crosshair's own MD3 surface (-1 none): scope_real.zs clears it in DOT mode, where the collimated dot is the
+	// sight. XM21.md3 surface 11 "ScopeReticle" (scope_reticle.png, tools/scope3x/xm21_eyepiece.py). Its skin path is
+	// RSQ_ScopeReal.RETICLE_PATH, the XM21 folder: a second gun with a reticle needs that made per gun.
+	clearscope static int ReticleSurface(int i)
+	{
+		static const int v[] = { -1, -1, 11 };
+		return i > 0 && i < v.Size() ? v[i] : -1;
+	}
+
+	// The top zoom step (alt fire steps 1x, 2x .. this, scope_real.zs ZoomNext) and REAL mode's first power.
 	clearscope static double Mag(int i)
 	{
 		static const double v[] = { 0, 3.0, 3.0 };	// 1.99x r6: 3x (owner); see scope_real.zs FovFor
 		return i > 0 && i < v.Size() ? v[i] : 1.0;
 	}
 
-	// 2.0 scope-toggle: does alt fire toggle this gun's live scope on and off (RSQ_ScopeReal)?
+	// 2.0 scope-toggle: does alt fire work this gun's live scope (RSQ_ScopeReal)? 2026-12-14: it steps the zoom.
 	// The gun's own AltFire state must then only swallow the press (Sniper.dec, Railgun.dec).
 	clearscope static bool AltToggle(int i)
 	{

@@ -435,6 +435,7 @@ ACTOR Sniper : BrutalWeapon
 	// scope, for performance"). ALT FIRE TOGGLES THE LIVE SCOPE; the toggle itself is not here: it is
 	// read off the alt-fire button by RSQ_ScopeReal (zscript/rsq/scope_real.zs), the same for every
 	// gun in RSQ_ScopeTable. This state only swallows the press so BD22's zoom no longer runs.
+	// 2026-12-14 (playtest notes 18): the press now steps the scope's zoom 1x -> 2x -> 3x -> 1x (scope_real.zs).
 	//
 	// REPLACED: BD22's aim-down-sights zoom (A_ZoomFactor 6.0 on the whole view, crosshair 41,
 	// "ads/in", the X21A raise and the 2D SNIP overlay frames, then Ready2 / Fire2 while Zoomed).

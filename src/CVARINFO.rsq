@@ -30,6 +30,10 @@ user int rsq_scope2_railgun = 1;
 // 2026-12-14 (owner: "the scope texturing is bad"): Scope Picture, the camera texture the live scope renders into: 1 Sharp
 // (RSQSCOPH 512x512, the default) or 0 Standard (RSQSCOPE 256x256, as before). This machine only: nosave, as the series' settings.
 nosave int rsq_scope_sharp = 1;
+// 2026-12-14 (owner's playtest notes 18: "alt fire should cycle 1x -> 2x -> 3x"): Scope Zoom Steps, what alt fire on a scoped
+// gun steps through (zscript/rsq/scope_real.zs ZoomNext): 0 1x 2x 3x (the default), 1 1x 2x 3x Off (Off = no live picture, no
+// extra render: the old alt-fire toggle). This machine only: nosave, as rsq_scope_sharp.
+nosave int rsq_scope_steps = 0;
 
 // 1.97: roster
 nosave bool rsq_mg_replaces_mg42 = true;	// every MG42 spawn is the BD21 Machinegun
