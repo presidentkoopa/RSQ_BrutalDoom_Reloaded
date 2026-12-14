@@ -11,32 +11,9 @@ built pk3 is in [pk3/](pk3/); [VERSION](VERSION) is the source's number.
 
 ## Builds, 2.0.2a to now
 
-Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5.4.pk3`. Builds marked
+Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5.3.pk3`. Builds marked
 *rig only* were tested on the development rig. Nothing in this changelog has been confirmed in the owner's headset yet.
 
-- **What's new in 3.0.5.4** (12-14; ***not run:*** *written from a read of the code and of QuestZDoom's source; not
-  compiled, not on the rig, not in the headset*). **The Voxels page now switches voxels off.** Until now a row set to
-  Off still drew the voxel, so the whole voxel pack was drawn all the time whatever the page said.
-  - **Why:** QuestZDoom draws any file in a `Voxels/` folder that is named like a sprite frame as that sprite's voxel,
-    and reads the VOXELDEF of every loaded file. This pack's empty `Voxeldef.txt` was meant to replace the voxel pack's
-    and did not. So On drew this pack's copy of a voxel and Off drew the voxel pack's own.
-  - **`pk3/02_BD22_VoxelPack.pk3` is repacked:** the same 248 voxel files, moved from `Voxels/` to `models/bdvox/`, and
-    its two VOXELDEF files removed. Its actors and lights are untouched. `MODELDEF.rsqvox` reads the new folder. **The
-    02 and 03 files of this release go together:** with an older or original voxel pack nothing is switched (the console
-    says so), and with the old 03 the new 02 shows no voxels. The voxel pack's 4 voxeldef errors at startup are gone.
-  - **Spent casings** were always the voxel pack's voxels before; with Casings off (the default) they are now BD22's
-    sprite, or the real casing mesh if Casing Models is on.
-  - **A thing with no sprite keeps its voxel when its row is off.** The voxel pack's switches, candles and columns exist
-    only as voxels and would draw nothing.
-  - **A dropped or thrown pickup is a voxel again.** Its voxel was taken back when it was picked up and never returned.
-  - **Loading a save, or coming back to a hub map, follows the rows as they are now,** not as they were when it was left.
-  - **Changing a row only touches that row's things.** It used to strip the model from every thing in every row that was
-    off, including a model another part of this pack had put there.
-  - **A thing that shows its pickup sprite late** is now caught: it was only looked at for 2 tics after it appeared, and
-    only if it started blank. A kind of thing seen as a voxel before is watched for 10 seconds, a new kind for 1 second
-    (its first two).
-  - Not changed: placed and dropped voxels still spin alike (the voxel pack's dropped-only spin on the health bonus and
-    placed-only spin on the armor bonus are not kept), and monsters are still never given a voxel.
 - **REMA compat for 3.0.5.3** (12-07; *rig only*). `pk3/03r_BD22_VR-Reloaded_3.0.5.3_REMA.pk3`, made by the new
   `tools/rema/make_rema_compat.py`: on REMA the guns are drawn in the world in RS Avatar's hands, and these 8 scripts make
   shots, casings, scopes, the flamethrower tip and hand reloads follow the drawn gun. The release pk3 is unchanged. Load
