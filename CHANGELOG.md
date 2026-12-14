@@ -23,6 +23,11 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   - **A seeking axe** is no longer steered after it has hit.
   - **A monster stunned twice by axe criticals** could never flinch again; the second stun now restarts the first.
   - **The melee hit flash** no longer assumes its player still exists.
+  - **The break-open reload** no longer looks its handler up for every hand layer on every drawn frame.
+  - **Measured on the rig** (12-14, interpreter, MAP01, flat screen): all of this pack's per-tic handlers together cost
+    about 0.45 ms a tic standing still, before and after; while firing the rifle 0.51 -> 0.42 ms a tic, and the spawn
+    handlers 0.061 -> 0.051 ms a tic. The scripts are a small cost: the ammo counters and dual-wield walks are left as
+    they are.
 - **3.0.5.4, voxels rebuild** (12-14; *rig only: QuestZDoom 17.3, MAP01. The Weapons and Ammo rows were seen switching voxel and sprite, the barrel
   kept its voxel with Decorations off (it has frames with no sprite), and the voxel pack's 4 voxeldef errors are gone.
   Dropped pickups, saves and hub returns were not exercised*). `pk3/1.2_BD22_VR-Reloaded_3.0.5.4.pk3` and `pk3/02_BD22_VoxelPack.pk3`, which now go together.
