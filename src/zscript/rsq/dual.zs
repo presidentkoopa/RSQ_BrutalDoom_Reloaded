@@ -216,7 +216,8 @@ class RSQ_Dual : EventHandler
 
 	static Weapon EmptyHandOf(PlayerPawn mo, bool off)
 	{
-		let w = Have(mo, off ? 'RSQ_Hands' : 'Melee_Attacks');
+		// the main hand's: BD22's fists, or RSQ Melee's glove where it is the fists (fists.zs RSQ_Fists.MainFist)
+		let w = off ? Have(mo, 'RSQ_Hands') : RSQ_Fists.MainFist(mo);
 		if (!w && off)
 		{
 			mo.GiveInventory('RSQ_Hands', 1);

@@ -286,6 +286,12 @@ class RSLD_Handler : EventHandler
 			class<Weapon> m = (class<Weapon>)(RSLD.AC("BrutalRevolver"));
 			if (ml && ml.GetBool() && m) return m;
 		}
+		// 3.0.5.4: RSQ Melee's hands are the fists while it is loaded (rsq/fists.zs): a Fists legendary hands over its glove
+		if (s == 0 && RSQ_Fists.MeleeFists())
+		{
+			class<Weapon> g = (class<Weapon>)(RSLD.AC("RSQ_Glove"));
+			if (g) return g;
+		}
 		class<Weapon> c = RSLD_Data.Give[s];
 		return c;
 	}
@@ -671,10 +677,33 @@ class RSLD_Handler : EventHandler
 		[rh, mps] = RSQ_Fists.Lookup(a);
 		return rh >= 0 ? rh : HandOf(mo, a);
 	}
+	// the Fists slot's weapon: BD22's fists, or (3.0.5.4) RSQ Melee's glove where it is the fists (rsq/fists.zs MainFist;
+	// either glove: both are copies of BD22's fists, RSLD_Data.VariantList)
 	static Weapon FistsOf(PlayerPawn mo)
 	{
-		class<Inventory> c = RSLD.IC("Melee_Attacks");
+		let w = RSQ_Fists.MainFist(mo);
+		if (w) return w;
+		class<Inventory> c = RSLD.IC("RSQ_GloveOff");
 		return c ? Weapon(mo.FindInventory(c)) : null;
+	}
+
+	// 3.0.5.4 RSQ MELEE'S PUNCH (owner 2026-12-14: "melee needs to take over from bd22 and legendoompatch needs to be aware of
+	// it"). Melee's punch is no BD22 strike: its blow names the glove that threw it (RSQ_Glove, RSQ_GloveOff: the weapon is
+	// the inflictor) or, from any other fist (this pack's free off fist RSQ_Hands, BD22's fists), that hand's RSQ_GloveFist.
+	// Both carry the punch's record, asked by name (RSQML_Service "punch.hand"). Such a blow is a punch of that hand's fist:
+	// recorded as rsq/fists.zs records one (so IsStrike, StrikeHand and the fist effects' StrikeHit read it) with no swing
+	// speed (Melee's damage already grows with the swing: RSLD_G7.Swing would count it twice), and it is a melee pull of
+	// the Fists slot (FindShot). Its hand: 0 main, 1 off; -1 not a punch of Melee's.
+	static int MeleePunch(Actor a)
+	{
+		if (!a || a.bMISSILE) return -1;
+		string cn = a.GetClassName();
+		if (!(cn.Left(9) ~== "RSQ_Glove")) return -1;
+		let ml = RSVR_Lookup.Find("RSQML_Service").Next();
+		if (!ml) return -1;
+		int h = ml.GetInt("punch.hand", "", 0, 0, a);
+		if (h < 0) return -1;
+		return h > 0 ? RSLD.OFF : RSLD.MAIN;
 	}
 	// the weapon a hand holds for the LD mode: the off hand's free fist is the fists weapon (strike: any RSQ_Hands punch)
 	static Weapon HandWeapon(PlayerPawn mo, int hand, bool strike = false)
@@ -764,9 +793,23 @@ class RSLD_Handler : EventHandler
 	}
 
 	// the pull a damage event belongs to; a no-pull context (s.pull 0) of the main hand's effect otherwise
-	RSLD_Shot FindShot(PlayerPawn mo, Actor inflictor)
+	RSLD_Shot FindShot(PlayerPawn mo, Actor inflictor, Actor victim = null, int damage = 0)
 	{
 		int pn = mo.PlayerNumber();
+		// 3.0.5.4: RSQ Melee's punch (MeleePunch): a melee pull of that hand's fist, its effect handed a strike where the
+		// fist met the body (RSLD_GlovePunch). Asked before the tags: a glove is the inflictor of every punch it throws.
+		int gh = MeleePunch(inflictor);
+		if (gh >= 0)
+		{
+			RSQ_Fists.Record(inflictor, gh, 0);
+			let w = HandWeapon(mo, gh, true);
+			if (SlotOf(w) != 0) return null;	// fists with no legendary: nothing (never the main gun's)
+			int k = pn * 2 + gh;
+			bool fresh = !(lastPullTic[k] == level.maptime && cur[k] && cur[k].weapon == w);
+			let s = PullOf(mo, gh, w, true);
+			if (s && fresh) s.fx.OnMelee(s, RSLD_GlovePunch.At(mo, gh, inflictor, victim, damage));
+			return s;
+		}
 		if (inflictor && inflictor != mo)
 		{
 			let t = TagOf(inflictor);
@@ -821,7 +864,7 @@ class RSLD_Handler : EventHandler
 		if (!ldOn || inDamage) return damage;
 		if (inflictor) { string ic = inflictor.GetClassName(); if (ic.Left(2) == "LD" && !TagOf(inflictor)) return damage; }	// LegenDoom's own effect damage (not a projectile a pull fired: s.TagMissile)
 		if (inflictor && inflictor.bMISSILE && inflictor.target == mo && !IsStrike(inflictor) && Helper(inflictor) && !TagOf(inflictor)) return damage;	// RocketGlassBreaker's 1 (round 3: a blast a rider claimed is tagged: it counts)
-		let s = FindShot(mo, inflictor);
+		let s = FindShot(mo, inflictor, victim, damage);
 		if (!s || !s.fx) return damage;
 		hit.target = victim; hit.inflictor = inflictor; hit.damage = damage; hit.setDamage = -1; hit.flags = flags;
 		hit.damageType = type; hit.mult = 1.0; hit.killed = false;
@@ -895,7 +938,7 @@ class RSLD_Handler : EventHandler
 		if (!mo || !mo.player || !t || t == mo || !t.bIsMonster) return;
 		if (e.Inflictor) { string ic = e.Inflictor.GetClassName(); if (ic.Left(2) == "LD" && !TagOf(e.Inflictor)) return; }
 		if (e.Inflictor && e.Inflictor.bMISSILE && e.Inflictor.target == mo && !IsStrike(e.Inflictor) && Helper(e.Inflictor) && !TagOf(e.Inflictor)) return;
-		let s = FindShot(mo, e.Inflictor);
+		let s = FindShot(mo, e.Inflictor, t, e.Damage);
 		if (!s || !s.fx) return;
 		hit.target = t; hit.inflictor = e.Inflictor; hit.damage = e.Damage; hit.setDamage = -1; hit.flags = e.DamageFlags;
 		hit.damageType = e.DamageType; hit.mult = 1.0; hit.killed = t.health <= 0;
@@ -1789,8 +1832,11 @@ class RSLDP_Service : Service
 		let me = Me();
 		if (!me || !me.player) return weaponClass;
 		let h = RSQ_Hands(me.FindInventory("RSQ_Hands"));
-		if (!h || !h.freeFist || me.player.OffhandWeapon != h || !me.FindInventory(RSLD.IC("Melee_Attacks"))) return weaponClass;
-		return "Melee_Attacks";
+		if (!h || !h.freeFist || me.player.OffhandWeapon != h) return weaponClass;
+		let f = RSQ_Fists.MainFist(me);	// 3.0.5.4: BD22's fists, or RSQ Melee's glove where it is the fists
+		if (!f) return weaponClass;
+		string fn = f.GetClassName();
+		return fn;
 	}
 
 	clearscope string Answer(string request, string arg)

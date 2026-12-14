@@ -296,9 +296,7 @@ class RSG_Handler : EventHandler
 				// put it away first (the fists), then out of the inventory
 				if (p.PendingWeapon == WP_NOCHANGE)
 				{
-					Name fn = 'Melee_Attacks';
-					class<Inventory> fc = fn;
-					let f = fc ? Weapon(mo.FindInventory(fc)) : null;
+					let f = RSQ_Fists.MainFist(mo);	// BD22's fists, or RSQ Melee's glove where it is the fists
 					if (f)
 						p.PendingWeapon = f;
 					else
@@ -418,7 +416,11 @@ class RSG_State play
 		class<Inventory> am = (class<Inventory>)(Cls('GrenadeAmmo'));
 		if (w && w.GetClassName() == 'HandGrenades' && am && mo.CountInv(am) <= 0 && !armed
 			&& p.PendingWeapon == WP_NOCHANGE && RSVR_VRHand.InVR(mo))
-			mo.A_SelectWeapon('Melee_Attacks');	// out of grenades: the hand becomes a fist
+		{
+			let f = RSQ_Fists.MainFist(mo);	// out of grenades: the hand becomes a fist (RSQ Melee's glove where it is the fists)
+			if (f)
+				p.PendingWeapon = f;
+		}
 		Step(mo);
 		mo.SetInventory('RSG_RingHand', RSG_VR_On(mo) && (ringHeld || ringKept) ? 1 : 0);
 	}

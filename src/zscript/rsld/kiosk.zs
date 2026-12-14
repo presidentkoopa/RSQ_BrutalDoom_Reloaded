@@ -490,7 +490,7 @@ class RSLD_KioskGuns play
 	// "slot|Gun|copy|copy..." -- the gun first (the class shown, and whose record a purchase writes), then what counts as carrying it
 	static const string Types[] =
 	{
-		"0|Melee_Attacks",
+		"0|Melee_Attacks|RSQ_Glove|RSQ_GloveOff",	// 3.0.5.4: RSQ Melee's hands are the fists while it is loaded
 		"0|BrutalAxe",
 		"0|DSweap",
 		"1|Chain_Saw",
