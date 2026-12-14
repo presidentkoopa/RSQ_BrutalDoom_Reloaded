@@ -382,7 +382,7 @@ class RSG_State play
 	bool faceReady;		// ...and the teeth may take a pin (RSQ Grenade's far radius / trigger re-arm)
 	bool teethPin;		// this pin came out by the teeth (no ring in the off hand)
 	int gripPrevPresses;
-	int lateAt;			// a let-go whose pose came late: the tic it came (ONE STANDARD THROW reads it the tic after)
+	int lateAt;			// a let-go waiting to be read: the tic it came (ONE STANDARD THROW reads it a tic after, two when that pose came late)
 
 	static class<Actor> Cls(Name n) { class<Actor> c = n; return c; }
 
@@ -470,9 +470,16 @@ class RSG_State play
 			ringKept = false;
 		bool trig = (mo.player.cmd.buttons & BT_ATTACK) != 0;
 		bool trigUp = !trig && trigPrev;
-		// ONE STANDARD THROW: a let-go on a tic whose pose came late is read one tic on
-		if (lateAt > 0) { if (mo.Level.maptime > lateAt) { trigUp = true; lateAt = 0; } }
-		else if (trigUp && armed && !RSVR_Throw.Fresh(mo, 0)) { lateAt = mo.Level.maptime; trigUp = false; }
+		// ONE STANDARD THROW (2026-12-14 evening, THE BALL RULE): a let-go is read FOLLOW (1) tic on, so the hand AT the release
+		// is seen, or a tic more when that tic's pose came late (as RSVR_ThrowRelease does)
+		if (lateAt > 0)
+		{
+			int waited = mo.Level.maptime - lateAt;
+			if (waited < 0) { lateAt = 0; trigUp = false; }		// a new level restarted the clock: that let-go is gone
+			else if (waited >= RSVR_Throw.FOLLOW + RSVR_Throw.LATE_WAIT || (waited >= RSVR_Throw.FOLLOW && RSVR_Throw.Fresh(mo, 0))) { trigUp = true; lateAt = 0; }
+			else trigUp = false;
+		}
+		else if (trigUp && armed) { lateAt = mo.Level.maptime; trigUp = false; }
 		trigPrev = trig;
 		bool alt = (mo.player.cmd.buttons & BT_ALTATTACK) != 0;	// 2.0.3r: a gripped squeeze (see the top, 4.)
 
@@ -645,18 +652,19 @@ class RSG_State play
 			Console.Printf("RSG face t%d mouth %.2f m (reach %.2f) squeeze %s held %d/%d ready %d", mo.Level.maptime, dist, reach, by, faceTic, hold, faceReady);
 	}
 
-	// ONE STANDARD THROW (the RSQ series, owner 2026-12-07): the hand's reading is the series' one (RSVR_Throw.Read: the
-	// fastest 2-tic burst of the last 8 tics against the body, late poses skipped; it was this file's own 7-tic window
-	// with no "ahead" preference), the speed rule the series' one (the hand x 3 x 31/(30 + NADE_KG), at most 30 m/s, the
-	// run on top; it was clamp(hand x 3, 14, 42) map units a tic, so a 2.2 m/s toss left at 14 m/s), along 70% the arm and
-	// 30% where the hand points, no steeper than 40 degrees, falling at 0.35 of Doom's gravity; a monster within 12
-	// degrees turns its heading. Under MIN_MPS (needSwing): no throw, it cooks.
+	// ONE STANDARD THROW (the RSQ series, owner 2026-12-07): the hand's reading is the series' one (RSVR_Throw.Read, read a
+	// tic after the let-go: the hand's velocity AT the release, in full 3D, late poses skipped). THE BALL RULE (2026-12-14
+	// evening, RSQ Grenade's; owner: "do you not know what throwing a baseball is?"): along the arm's motion at the hand's
+	// own speed, scaled so it lands where a real ball from that release would (RSVR_Throw.BallMps, about 1.3 x at 0.35 of
+	// Doom's gravity) x 31/(30 + NADE_KG), at most 40 m/s, up to 75 degrees, the run on top; a monster a few degrees off
+	// pulls heading and arc onto it (RSVR_Throw.Assist). Under LOB_MPS (1.2 m/s, needSwing): no throw, it cooks. (Until
+	// then: the hand x 3 along 70% the arm and 30% where the hand points, at most 40 degrees, under 2.2 m/s it cooked.)
 	const NADE_KG = 0.4;
 	bool Throw(PlayerPawn mo, int cooked, bool needSwing)
 	{
 		double ms; Vector3 hv; bool ahead, fresh;
 		[ms, hv, ahead, fresh] = RSVR_Throw.Read(mo, 0);
-		if (needSwing && ms < RSVR_Throw.MIN_MPS)
+		if (needSwing && ms < RSVR_Throw.LOB_MPS)
 		{
 			RSVR_Throw.Log(mo, 0, "cooks", ms, 0);
 			return false;
@@ -666,8 +674,8 @@ class RSG_State play
 			return false;
 		Vector3 at = DrawnNade(mo);
 		Vector3 line = RSVR_Throw.Line(mo, 0, hv);
-		Vector3 v = RSVR_Throw.LaunchVel(mo, line, RSVR_Throw.LeaveMps(ms, NADE_KG), true);
-		v = RSVR_Throw.Bend(mo, v, at, RSVR_Throw.Cone(mo, at, line));
+		Vector3 v = RSVR_Throw.LaunchVel(mo, line, RSVR_Throw.BallMps(mo, ms, NADE_KG, RSVR_Throw.FALL_GRAVITY), true, RSVR_Throw.BALL_MAX_UP);
+		v = RSVR_Throw.Assist(mo, v, at, RSVR_Throw.FALL_GRAVITY);
 		let g = Actor.Spawn(gc, at, ALLOW_REPLACE);
 		if (!g)
 			return false;

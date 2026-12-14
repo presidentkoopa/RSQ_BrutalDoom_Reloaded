@@ -1645,7 +1645,7 @@ class RSVR_Hand play
 		}
 		else if (ms < RSVR_Throw.MIN_MPS)
 			return false;
-		// THE SPEED RULE: the hand x 3 x 31/(30 + AXE_KG), at most 30 m/s, along 70% the arm and 30% where the hand points,
+		// THE SPEED RULE: the hand x 3 x 31/(30 + AXE_KG), at most 30 m/s, along the arm's motion (RSVR_Throw.Line),
 		// no steeper than 40 degrees, the run on top, falling at 0.35 of Doom's gravity
 		Vector3 line = RSVR_Throw.Line(mo, HandIdx(), hv);
 		Vector3 lv = RSVR_Throw.LaunchVel(mo, line, RSVR_Throw.LeaveMps(ms, AXE_KG), true);
