@@ -438,6 +438,11 @@ class RSLD_Fx_Blaster : RSLD_G7Effect
 		balls.Push(m);
 		ballDmg.Push(int(Num(b ? "dmg_bers" : "dmg")));
 		if (balls.Size() > 32) { balls.Delete(0); ballDmg.Delete(0); }
+		// 3.0.5.4 (owner 2026-12-14: fist legendaries only on the main hand): the ball belongs to the fist that fired it.
+		// Untagged, its hit was handed to the hand nearest where it landed (handler.zs HandOf), often the other hand's gun.
+		let hh = RSLD.H();
+		let s = hh ? hh.PullOf(c.mo, c.hand, c.weapon, true) : null;
+		if (s && s.fx == self) { s.TagMissile(m); OnMissile(s, m); }
 		c.mo.A_StartSound("Plasma/Fire", CHAN_AUTO, CHANF_OVERLAP);
 		RSLD.Log(String.Format("Blaster: plasma ball from the %s fist (%d damage, speed %.0f), trigger held %d tics", RSLD.HandName(c.hand), ballDmg[ballDmg.Size() - 1], Num(b ? "speed_bers" : "speed"), hold[k]));
 	}

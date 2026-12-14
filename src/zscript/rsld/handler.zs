@@ -1755,14 +1755,29 @@ class RSLDP_Service : Service
 		return RSLD_Scale.Bonus(b.lgRar[i]);
 	}
 
+	// 3.0.5.4 (owner 2026-12-14: "legendary fist upgrades seem to only work on the mainhand?"): the off hand's free fist
+	// (RSQ_Hands on its closed hand, RSQ_Hands.OffFist) IS BD22's fists weapon there (Melee_Attacks, LegenDoom's Fists slot:
+	// HandWeapon), so a reader asking for each hand's weapon (Gun Bonsai VR's gauge row, RSQ Wheel) gets the fists' own
+	// legendary for it. Before, RSQ_Hands answered "" and the fist legendary showed on the main hand's fists only.
+	clearscope static string HandClass(string weaponClass)
+	{
+		if (!(weaponClass ~== "RSQ_Hands")) return weaponClass;
+		let me = Me();
+		if (!me || !me.player) return weaponClass;
+		let h = RSQ_Hands(me.FindInventory("RSQ_Hands"));
+		if (!h || !h.freeFist || me.player.OffhandWeapon != h || !me.FindInventory(RSLD.IC("Melee_Attacks"))) return weaponClass;
+		return "Melee_Attacks";
+	}
+
 	clearscope string Answer(string request, string arg)
 	{
+		arg = HandClass(arg);
 		if (request ~== "ld_prefix") return Mirrored(arg);
 		if (request ~== "ld_legend") return Legend(arg);
 		if (request ~== "ld_scale") { double v = Scale(arg); return v < 0 ? "" : String.Format("%.2f", v); }
 		return "";
 	}
-	clearscope double AnswerD(string request, string arg) { return (request ~== "ld_scale") ? max(0, Scale(arg)) : 0; }
+	clearscope double AnswerD(string request, string arg) { return (request ~== "ld_scale") ? max(0, Scale(HandClass(arg))) : 0; }
 	override double GetDouble(String request, string stringArg, int intArg, double doubleArg, Object objectArg, Name nameArg) { return AnswerD(request, stringArg); }
 	override double GetDoubleUI(String request, string stringArg, int intArg, double doubleArg, Object objectArg, Name nameArg) { return AnswerD(request, stringArg); }
 	override double GetDoubleData(String request, string stringArg, int intArg, double doubleArg, Object objectArg, Name nameArg) { return AnswerD(request, stringArg); }

@@ -379,6 +379,7 @@ class RSLD_Fx_Burst : RSLD_G5Effect
 		a.angle = strikeAng[c.pn];
 		a.pitch = strikePit[c.pn];
 		a.Vel3DFromAngle(strikeSpd[c.pn], a.angle, a.pitch);
+		RSQ_Fists.Record(a, c.hand, 0);	// 3.0.5.4: the burst's punch is this fist's (handler.zs StrikeHand), not the nearest hand's
 		c.mo.A_StartSound("Melee/Swing", CHAN_AUTO, CHANF_OVERLAP);
 		h.n2--;
 		h.tic1 = level.maptime + Gap(3);
