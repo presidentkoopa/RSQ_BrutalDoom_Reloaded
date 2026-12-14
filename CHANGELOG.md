@@ -14,6 +14,29 @@ built pk3 is in [pk3/](pk3/); [VERSION](VERSION) is the source's number.
 Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5.4.pk3` (3.0.5.3 stays beside it). Builds marked
 *rig only* were tested on the development rig. Nothing in this changelog has been confirmed in the owner's headset yet.
 
+- **3.0.5.4, voxels rebuild** (12-14; *not run: written from a read of the code and of QuestZDoom's source, not compiled,
+  not on the rig*). `pk3/1.2_BD22_VR-Reloaded_3.0.5.4.pk3` and `pk3/02_BD22_VoxelPack.pk3`, which now go together.
+  **The Voxels page switches voxels off.** Until now a row set to Off still drew the voxel, so the whole voxel pack was
+  drawn all the time whatever the page said.
+  - **Why:** QuestZDoom draws any file in a `Voxels/` folder that is named like a sprite frame as that sprite's voxel,
+    and reads the VOXELDEF of every loaded file. This pack's empty `Voxeldef.txt` was meant to replace the voxel pack's
+    and did not. So On drew this pack's copy of a voxel and Off drew the voxel pack's own.
+  - **`02_BD22_VoxelPack.pk3` is repacked:** the same 248 voxel files, moved from `Voxels/` to `models/bdvox/`, and its
+    two VOXELDEF files removed. Its actors and lights are untouched. `MODELDEF.rsqvox` reads the new folder. With an
+    original voxel pack nothing is switched (the console says so); with the 3.0.5.3 pk3 the new 02 shows no voxels. The
+    voxel pack's 4 voxeldef errors at startup are gone.
+  - **A thing with no sprite keeps its voxel when its row is off.** The voxel pack's switches, candles and columns exist
+    only as voxels, and its barrel has more frames than Doom has barrel sprites; they would draw nothing, or flicker. A
+    thing is watched for 10 seconds after it appears (the first three of each kind); once a kind shows a frame with no
+    sprite, all of that kind stay voxels.
+  - **A dropped or thrown pickup is a voxel again.** Its voxel was taken back when it was picked up and never returned.
+  - **Loading a save, or coming back to a hub map, follows the rows as they are now,** not as they were when it was left.
+  - **Changing a row only touches that row's things.** It used to strip the model from every thing in every row that was
+    off, including a model another part of this pack had put there.
+  - **A thing that shows its pickup sprite late** is now caught: it was only looked at for 2 tics after it appeared, and
+    only if it started blank. A kind of thing seen as a voxel before is watched for 10 seconds, a new kind for 1 second
+    (its first two).
+  - Not changed: placed and dropped voxels still spin alike, and monsters are still never given a voxel.
 - **3.0.5.4** (12-12; *rig only*). `pk3/03_BD22_VR-Reloaded_3.0.5.4.pk3`, beside 3.0.5.3. The punch, butt strike and pistol whip
   are RSQ Melee's now (this pack's own are gone). Door lift moved to RSQ Melee. Snap turns no longer fire the axe, the
   Dragonslayer, the chainsaw or the reload gesture. Bullet-hit dots are engine particles (far cheaper). The throw is the
