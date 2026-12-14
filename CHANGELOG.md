@@ -14,6 +14,7 @@ built pk3 is in [pk3/](pk3/); [VERSION](VERSION) is the source's number.
 Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5.4.pk3` (3.0.5.3 stays beside it). Builds marked
 *rig only* were tested on the development rig. Nothing in this changelog has been confirmed in the owner's headset yet.
 
+- **3.0.5.4, LegenDoom shot tests once per class** (12-14; *rig: compiles and plays MAP01 with no script errors. NOT RUN with LegenDoom loaded: the rig has no LegenDoom pk3*). With LegenDoom on, "is this missile a helper?" and "is this a melee strike?" are answered once per class instead of by searching every ancestor's name on each missile and each hit. Same answers as before; the no-damage test and the VR punch record are still read live.
 - **3.0.5.4, code-read fixes, batch 2** (12-14; *rig: compiles and plays MAP01 with no script errors; the gun swap was run with Extra Weapons off: MP40 and Devastator became the SMG and the Rocket Launcher. The break-open and grenade-launcher lines need hands, so they were not run*). The rest of the ZScript is read (all of LegenDoom mode); three small fixes:
   - **Break-open guns:** snapping the gun shut with a pair of shells in the hand drops both (one fell, the other vanished).
   - **Grenade launcher:** a round pushed home when the last one has gone elsewhere is not loaded for free.
