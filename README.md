@@ -161,6 +161,9 @@ finds LegenDoom by itself and switches its LegenDoom mode on.
 
 The **Ruger** and the **Railgun** have a real 3x picture in the lens, and both are zeroed at 30 metres. Alt fire
 turns the scope off and on, which saves the Quest a second view of the world.
+The picture is 512 pixels across by default (Options: Scope Picture, Sharp; Standard is the old 256). With RSQ Laser
+Sight loaded, its dot shows in the lens as a small point with no glow (its Laser in Scope row), not a red blob over the
+target.
 
 <a name="a-gun-in-each-hand"></a><img src="renders/readme/h3_a-gun-in-each-hand.gif" alt="A gun in each hand">
 
@@ -297,6 +300,8 @@ Weapon models: **br_vr** by ajantaju (Brutal Doom VR Weapons, BD v21), made from
 - Brutal Doom: Sergeant Mark IV
 - Minigun magazine (2.0.5e): Brutal Doom's voxel ammo box (BD_VoxelPack, `Voxels/Ammo/AMMOA.kvx`), made into an MD3
   by the RSQ UBQ Series (WoS_Reloaded `tools/ammobox_md3.py`), placed as GNRC Reloaded places it
+- Sniper rifle pickup voxel (2026-12-14): Brutal Doom 22's own pickup sprite (WM14B0) extruded into a KVX by this pack
+  (`tools/voxpickups/gen_sprite_kvx.py`, the series' `kvx.py`), as BD_VoxelPack has none for it
 - QuestZDoom: Team Beef
 - Shot tracers, impact sparks and their sprites (DPUF, shipped as RSDP): **Dakka** by ijon
   (https://github.com/0dot0repeating/dakka, WTFPL), ported to ZScript

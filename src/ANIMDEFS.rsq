@@ -21,3 +21,9 @@
 // 240/200 = 1.2 = MAP pixelstretch makes the ratio 1, so the 0..1 UV disc shows the world at the same
 // scale across and up. The texture is still 256x256 pixels; fit only sets the ratio and display size.
 cameratexture RSQSCOPE 256 256 fit 240 200
+// 2026-12-14 (owner's playtest: "the scope texturing is bad"): a SHARP copy, 512x512, the default (rsq_scope_sharp).
+// The lens at the eyepiece subtends about 17 degrees (the Ruger's 2.4 cm glass, 8 cm from the eye), some 340 pixels on a
+// Quest 2/3 or a PC headset at ~20 pixels a degree: the 256 picture was blown up 1.3x and more, so it showed soft and
+// blocky. 512 is finer than the lens can show. Its cost is pixel fill only, 0.26 megapixels against the eye buffers'
+// several: the scene is still rendered once (one extra viewpoint either way). Scope Picture: Standard keeps the 256.
+cameratexture RSQSCOPH 512 512 fit 240 200

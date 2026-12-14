@@ -27,6 +27,9 @@ user float rsq_offscreen_deg = 60;	// 2.0.5e: Off-Screen Angle, degrees under wh
 // scope at 1x on top of the new default. New names start at the new default on every ini.
 user int rsq_scope2_sniper = 1;
 user int rsq_scope2_railgun = 1;
+// 2026-12-14 (owner: "the scope texturing is bad"): Scope Picture, the camera texture the live scope renders into: 1 Sharp
+// (RSQSCOPH 512x512, the default) or 0 Standard (RSQSCOPE 256x256, as before). This machine only: nosave, as the series' settings.
+nosave int rsq_scope_sharp = 1;
 
 // 1.97: roster
 nosave bool rsq_mg_replaces_mg42 = false;	// every MG42 spawn is the BD21 Machinegun

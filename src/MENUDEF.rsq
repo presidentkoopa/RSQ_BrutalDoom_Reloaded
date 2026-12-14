@@ -46,6 +46,12 @@ OptionValue "RSQ_ScopeMode"
 	1, "3x"
 }
 
+OptionValue "RSQ_ScopeSharp"
+{
+	0, "Standard"
+	1, "Sharp"
+}
+
 OptionValue "RSR_ShellCredit"
 {
 	1, "1"
@@ -61,9 +67,9 @@ OptionMenu "RSQ_Options"
 	Option "Legendary Economy", "rsq_ld_economy", "OnOff"
 	// tip: Shows your VR hands on the controllers.
 	Option "VR Hands", "rsq_hands", "OnOff"
-	// tip: Recolours the VR hands.
+	// tip: Recolors the VR hands.
 	Option "Hand Skin Tone", "rsq_hand_tone", "RSQ_HandTone"
-	// tip: Brutal Doom's status bar, or the VR Row: each hand's ammo on its side, the face between health and armour.
+	// tip: Brutal Doom's status bar, or the VR Row: each hand's ammo on its side, the face between health and armor.
 	Option "HUD Type", "bd_sbartype", "HUDType"
 	// tip: Shows the magazine and the reserve on the HUD, or the reserve only.
 	Option "HUD Ammo", "rsq_hud_ammo", "RSQ_HudAmmo"
@@ -129,6 +135,8 @@ OptionMenu "RSQ_Options"
 	Option "Sniper Scope", "rsq_scope2_sniper", "RSQ_ScopeMode"
 	// tip: The railgun's sight: a dot or the 3x scope.
 	Option "Railgun Scope", "rsq_scope2_railgun", "RSQ_ScopeMode"
+	// tip: How sharp the picture in a scope is: Sharp (512) or Standard (256, a little lighter on the Quest).
+	Option "Scope Picture", "rsq_scope_sharp", "RSQ_ScopeSharp"
 	// tip: The pump shotgun's pellet spread: Brutal Doom's own or tighter.
 	Option "Pump Spread", "rsq_pump_spread", "RSQ_PumpSpread"
 	// tip: Firing kicks the gun in your hand.
@@ -179,13 +187,13 @@ OptionMenu "RSR_Debug"
 	Slider "Two-Hand Spread", "sv_rsq_twohand_spread", 0.0, 1.0, 0.05, 2
 	StaticText " "
 	StaticText "Grenades", 1
-	// tip: How close to your mouth the grenade must be to pull the pin (metres).
+	// tip: How close to your mouth the grenade must be to pull the pin (meters).
 	Slider "Mouth Reach (m)", "rsg_mouth_r", 0.05, 0.30, 0.01, 2
-	// tip: How far the grenade must leave your mouth before the teeth can pull again (metres).
+	// tip: How far the grenade must leave your mouth before the teeth can pull again (meters).
 	Slider "Teeth Rearm (m)", "rsg_face_far", 0.30, 1.50, 0.01, 2
 	// tip: How long the grenade must stay at your mouth (tics).
 	Slider "Teeth Hold (tics)", "rsg_face_hold", 2, 40, 1, 0
-	// tip: How close a shot must pass to set off a thrown grenade (metres).
+	// tip: How close a shot must pass to set off a thrown grenade (meters).
 	Slider "Shot Reach (m)", "rsg_shot_r", 0.10, 0.35, 0.01, 2
 	// tip: How far a grenade's speed in slow motion goes towards real speed.
 	Slider "Slow Motion Speed", "rsg_slowmo_speed", 0.0, 1.0, 0.05, 2

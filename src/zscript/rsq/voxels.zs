@@ -28,6 +28,7 @@ class RSQ_Voxels : EventHandler
 		Array<Name> names;
 		Array<int> cats;
 		RSQ_VoxTable.Sprites(names, cats);
+		RSQ_VoxExtra.Sprites(names, cats);	// this pack's own pickup voxels (MODELDEF.rsqvox2; 2026-12-14, the sniper rifle)
 		for (int i = 0; i < names.Size(); i++)
 		{
 			int s = Actor.GetSpriteIndex(names[i]);

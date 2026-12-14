@@ -62,6 +62,15 @@ class RSQ_ScopeReal : EventHandler
 	// this String by the implicit conversion -- which also means the two spellings can
 	// never drift apart.
 	const TEXNAME = "RSQSCOPE";
+	// The sharp copy (512x512, ANIMDEFS.rsq), the default since 2026-12-14 (owner: "the scope texturing is bad"):
+	// Scope Picture, rsq_scope_sharp (1 Sharp, 0 Standard: the 256 above). Eight characters, as TEXNAME.
+	const TEXNAME_SHARP = "RSQSCOPH";
+	String texNow;		// the camera texture the glass wears now ("" none): a change of setting re-applies the skin
+	private static String TexFor(PlayerInfo p)
+	{
+		let cv = CVar.GetCVar('rsq_scope_sharp', p);
+		return (!cv || cv.GetInt() != 0) ? TEXNAME_SHARP : TEXNAME;
+	}
 
 	// The eye distance FovFor uses when neither eye is behind the glass (the lens seen from in
 	// front or edge-on): about where an eye sits at the eyepiece (rig: 8 cm). ALONG_MAX caps it
@@ -83,6 +92,12 @@ class RSQ_ScopeReal : EventHandler
 	const SND_OFF = "ads/out";
 
 	RSQ_ScopeCam cam;
+	// WHAT THE SCOPE SHOWS, FOR OTHER MODS (2026-12-14, owner's playtest: "in the scope itself all we see is the laser
+	// dot ... the laser and sniper rifle need to play well together"). Set at the end of every tic: up while the live
+	// picture is on the held gun's glass, and the field across the lens it was rendered at. RSQ_ScopeService answers
+	// them by name; RSQ Laser Sight asks it and draws its dot as a small point (no bloom, no light) while it is up.
+	transient bool liveUp;
+	transient double liveFov;
 	int lastIndex;			// the gun the swap is currently applied to, 0 = none
 	int lastSurface;
 	Weapon lastWeapon;
@@ -225,7 +240,7 @@ class RSQ_ScopeReal : EventHandler
 		//   skin     'None'  stores a null texture id, which the same function treats as "fall
 		//                    through to the MODELDEF SurfaceSkin". That is the way back.
 		w.A_ChangeModel('None', 0, "", 'None', surface, "",
-			on ? Name(TEXNAME) : Name("None"), CMDL_USESURFACESKIN);
+			on ? Name(texNow != "" ? texNow : TEXNAME) : Name("None"), CMDL_USESURFACESKIN);
 	}
 
 	private void ClearSkin()
@@ -260,6 +275,8 @@ class RSQ_ScopeReal : EventHandler
 
 	override void WorldTick()
 	{
+		liveUp = false;
+		liveFov = 0;
 		// Driven by the headset, writes render state on one machine, and spawns an actor:
 		// none of that is a thing to switch on in a netgame. Same gate the hand poses use.
 		if (multiplayer)
@@ -372,13 +389,52 @@ class RSQ_ScopeReal : EventHandler
 		cam.roll = 180 + ROLL_SIGN * glassRoll;
 
 		double fov = FovFor(RSQ_ScopeTable.Radius(i), eyeAlong, mag);
-		TexMan.SetCameraToTexture(cam, TEXNAME, fov);
+		// Scope Picture (rsq_scope_sharp): which camera texture. Changed while the skin is on, the glass is re-skinned.
+		String want = TexFor(mo.player);
+		if (skinOn && want != texNow) ClearSkin();
+		texNow = want;
+		TexMan.SetCameraToTexture(cam, texNow, fov);
 
 		if (!skinOn)
 		{
 			SetSkin(w, surface, true);
 			skinOn = true;
 		}
+		liveUp = true;
+		liveFov = fov;
+	}
+}
+
+// THE SCOPE BY NAME (2026-12-14). Any mod may ask; nothing here needs it asked.
+//   GetInt("scope.up", "", hand)       1 while the live scope picture is on that hand's gun (0 main, 1 off: only the main
+//                                      hand's ready weapon is ever scoped), else 0. Off with the scope toggled off by alt
+//                                      fire, out of VR, in a netgame, and on any gun without a scope.
+//   GetDouble("scope.fov", "", hand)   the field across the lens, degrees, the picture was rendered at this tic (about 8
+//                                      at 3x REAL, about 17 at 1x DOT with the eye at the eyepiece); 0 when not up.
+// Read by RSQ Laser Sight (its Laser in Scope row): its dot shrinks to a point sized to this field, without its bloom or
+// its light, so the target shows through the glass instead of a red blob three times its size.
+class RSQ_ScopeService : Service
+{
+	override int GetInt(String request, String stringArg, int intArg, double doubleArg, Object objectArg, Name nameArg)
+	{
+		if (request ~== "scope.up")
+		{
+			if ((intArg & 1) != 0) return 0;
+			let r = RSQ_ScopeReal(EventHandler.Find("RSQ_ScopeReal"));
+			return (r && r.liveUp) ? 1 : 0;
+		}
+		return -1;
+	}
+
+	override double GetDouble(String request, String stringArg, int intArg, double doubleArg, Object objectArg, Name nameArg)
+	{
+		if (request ~== "scope.fov")
+		{
+			if ((intArg & 1) != 0) return 0;
+			let r = RSQ_ScopeReal(EventHandler.Find("RSQ_ScopeReal"));
+			return (r && r.liveUp) ? r.liveFov : 0;
+		}
+		return 0;
 	}
 }
 
