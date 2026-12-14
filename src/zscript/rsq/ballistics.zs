@@ -88,7 +88,23 @@ class RSQ_Ballistics : EventHandler
 
 	// BD22's melee hits are short invisible projectiles: punches, kicks (KickAttack and
 	// everything from it), the axe and sword strikes, a thrown axe
+	// code read 2026-12-14: asked up to five times for every missile a player spawns (here, recoil.zs, flash.zs,
+	// muzzle.zs), each time lowercasing the class name and searching it for 12 words. The answer is the class's, so it
+	// is kept per class: 1 melee, 2 not. notShot is RSQ_Muzzle.NotAShot's, kept the same way.
+	transient Map<Name, int> meleeCls;
+	transient Map<Name, int> notShotCls;
 	static bool IsMelee(Actor a)
+	{
+		let h = Get();
+		Name key = a.GetClassName();
+		if (h && h.meleeCls.CheckKey(key))
+			return h.meleeCls.Get(key) == 1;
+		bool r = IsMeleeUncached(a);
+		if (h)
+			h.meleeCls.Insert(key, r ? 1 : 2);
+		return r;
+	}
+	static bool IsMeleeUncached(Actor a)
 	{
 		Name kn = 'KickAttack';
 		class<Actor> kick = kn;

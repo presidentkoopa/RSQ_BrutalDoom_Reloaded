@@ -77,6 +77,7 @@ class RSVR_AxePool : EventHandler
 	const BLINK = 70;	// red from 2 s
 	Array<RSVR_ThrownAxe> axes;
 	int nextId;
+	Array<RSVR_AxeStun> stuns;	// code read 2026-12-14: the stuns running, so a monster is only held by one
 
 	static RSVR_AxePool Get() { return RSVR_AxePool(EventHandler.Find('RSVR_AxePool')); }
 	static bool Logs(PlayerPawn mo) { return RSQ.PlayerInt(mo, 'rsq_switch_log', 0) > 0; }
@@ -499,7 +500,29 @@ class RSVR_AxeStun : Thinker
 
 	static void Start(Actor m)
 	{
+		// code read 2026-12-14: a monster stunned again while stunned starts its 50 tics over on the SAME stun. A second
+		// stun saved NOPAIN as already on (the first had set it) and left the monster unable to flinch for good, and
+		// the first one's end let it move while the second still ran.
+		let h = RSVR_AxePool.Get();
+		if (h)
+		{
+			for (int i = h.stuns.Size() - 1; i >= 0; i--)
+			{
+				if (!h.stuns[i] || !h.stuns[i].m)
+				{
+					h.stuns.Delete(i);
+					continue;
+				}
+				if (h.stuns[i].m == m)
+				{
+					h.stuns[i].left = 50;
+					return;
+				}
+			}
+		}
 		let s = new('RSVR_AxeStun');
+		if (h)
+			h.stuns.Push(s);
 		s.m = m;
 		s.left = 50;
 		s.noPain = m.bNOPAIN;

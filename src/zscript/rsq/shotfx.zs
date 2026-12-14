@@ -145,9 +145,12 @@ class RSQ_DakkaLine : Thinker
 
 	override void Tick()
 	{
+		// code read 2026-12-14: the handler and the cap once a tic, not once a dot
+		let h = RSQ_ShotFX.Get();
+		int cap = RSQ_ShotFX.Cap();
 		while (step < dist)
 		{
-			RSQ_ShotFX.PutDot(from + dir * step, tic / SPEED, RSQ_ShotFX.Cap());
+			RSQ_ShotFX.PutDot(from + dir * step, tic / SPEED, cap, h);
 			step += gap;
 			tic += gap;
 			if (tic >= SPEED)
@@ -217,9 +220,10 @@ class RSQ_ShotFX : EventHandler
 		h.sparks = max(0, h.sparks + s);
 	}
 
-	static void PutDot(Vector3 at, double a, int cap = MAX_DOTS)
+	static void PutDot(Vector3 at, double a, int cap = MAX_DOTS, RSQ_ShotFX h = null)
 	{
-		let h = Get();
+		if (!h)
+			h = Get();
 		if (!h)
 			return;
 		// the live dots: those made in the last DOT_LIFE tics (slot by tic, a slot of an older tic is empty)
@@ -278,9 +282,10 @@ class RSQ_ShotFX : EventHandler
 		Vector3 u = d / len;
 		double s = carry, g = Gap();
 		int cap = Cap();
+		let h = Get();
 		while (s < len)
 		{
-			PutDot(a + u * s, s / max(speed, 1.0), cap);
+			PutDot(a + u * s, s / max(speed, 1.0), cap, h);
 			s += g;
 		}
 		carry = s - len;

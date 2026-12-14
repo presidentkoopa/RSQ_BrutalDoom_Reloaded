@@ -198,9 +198,12 @@ class RSQ_HandTone : EventHandler
 			Parse();
 		let cv = CVar.GetCVar('rsq_hand_tone', pl);
 		int tone = cv ? clamp(cv.GetInt(), 0, TONES - 1) : 0;
-		for (let it = pl.mo.Inv; it; it = it.Inv)
-			if (HasFbx(it))
-				Wear(it, tone);
+		// code read 2026-12-14: what is drawn is toned every tic (the layers below); the whole inventory only every
+		// 8th tic. It was walked every tic, with a name search for each item.
+		if ((level.maptime & 7) == 0)
+			for (let it = pl.mo.Inv; it; it = it.Inv)
+				if (HasFbx(it))
+					Wear(it, tone);
 		for (let p = pl.psprites; p; p = p.Next)
 			if (HasFbx(p.Caller))
 				Wear(p.Caller, tone);

@@ -1590,7 +1590,9 @@ class RSVR_Hand play
 			if (!keep)
 				Unlock();
 		}
-		if (!lockTarget)
+		// code read 2026-12-14: with nothing locked the search (every thing in range, a sight line for each candidate)
+		// ran every tic the axe was held; every 4th tic now, as the rocket lock paces its own (rlock.zs)
+		if (!lockTarget && (mo.Level.maptime & 3) == 0)
 		{
 			Actor best = null;
 			double bestAng = cone;
@@ -1795,7 +1797,9 @@ class RSVR_AxeSeek : Thinker
 			Destroy();
 			return;
 		}
-		if (!tgt || tgt.health <= 0 || axe.bouncecount != bounces || axe.Level.maptime > endTic || spd <= 0)
+		// code read 2026-12-14: an axe that has hit (no longer a missile) is steered no more, as RSQ_RocketSeek stops
+		// on its rocket's Death state. Its velocity was set every tic until the axe was removed.
+		if (!tgt || tgt.health <= 0 || axe.bouncecount != bounces || axe.Level.maptime > endTic || spd <= 0 || !axe.bMISSILE)
 		{
 			axe.bNoGravity = false;
 			Destroy();
