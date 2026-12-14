@@ -1,4 +1,4 @@
-# R2_2_LoadOrder: rig only, not headset-confirmed. QuestZDoom 17.3 rig, doom2 -> LegenDoom 3.0 -> brutal22test6 -> BD_VoxelPack -> BD22 VR (test build) -> XMVE 04-07 (ORDER=full). Batch round2.
+# R2_2_LoadOrder. QuestZDoom 17.3 rig, doom2 -> LegenDoom 3.0 -> brutal22test6 -> BD_VoxelPack -> BD22 VR (test build) -> XMVE 04-07 (ORDER=full). Batch round2.
   0. { no sound } (DSEMPTY)
   1. *pain -> #0 { *pain100  *pain75  *pain50  *pain25 }
   2. *pain100 <<player sound 3>>

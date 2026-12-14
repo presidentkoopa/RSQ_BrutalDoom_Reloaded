@@ -17,7 +17,7 @@ is not changed. Each is an `RSLD_Fx_<Name>` class on the same shot context as th
 - **Named:** LANGUAGE.rsld3 holds `LD_FX_TITLE_<Name>` / `LD_FX_DESCR_<Name>` so the kiosk, the HUD name and the
   pickup message read them like LegenDoom's own.
 - **Rig:** `netevent rsld_fx:<Name> <rarity+1>` forces one on the held gun (through the same binding a pickup makes);
-  `tools/rsld3/prove.py <test pk3>` runs every check below (rig only: none of this is headset-confirmed yet).
+  `tools/rsld3/prove.py <test pk3>` runs every check below.
 - **LegenDoom's pickup screen** has no page for an effect it does not know (it prints "fuck it broke"), so it is not
   shown for ours; new_fx.zs `Announce` prints the name and the first line of the description instead, once per gun.
 

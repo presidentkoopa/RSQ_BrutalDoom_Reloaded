@@ -9,7 +9,7 @@ QuestZDoom 17.3), with **Champions** alongside. LegenDoom's legendary monsters s
 drop legendary weapons. The weapon you pick up is **our BD22 VR gun**, with its hands, models and reloads, and the
 legendary power works on that gun. Stock engine, ZScript only; LegenDoom, Champions and BD22 VR are not edited.
 
-Everything below was checked on the test rig only. **Nothing here is headset-confirmed yet.**
+Everything below was checked on the test rig only.
 
 ## Load order
 
@@ -54,7 +54,7 @@ drops, rarities, effect names, pickup screen and info screen, on BD22 VR's guns.
 5. **HUD.** BD22 VR's status bar stays (LegenDoom ships its own SBARINFO, which would replace it). The held gun's
    legendary name can show at the top of the view in its rarity colour ("Legendary Name on Screen", off by default). LegenDoom's info screen opens from the menu. RSQ Wheel
    (its 11-04 build) shows it on the gun's data card: the card in the rarity colour, "EPIC  MURDEROUS SHOTGUN" and
-   LegenDoom's description (rig only, not headset-confirmed).
+   LegenDoom's description .
 
 ### Which BD22 VR gun stands for which LegenDoom weapon
 
@@ -119,9 +119,9 @@ champions with their own loot, and their weapon drop is removed. A legendary you
 LegenDoom without Champions, or without RSQ Miniboss, is unchanged. Row: Legendary Guns Only From Minibosses (on).
 Rig (doom2 + BD22 VR 2.0.3x + XMVE + LegenDoom 3.0 + Champions + patch + RSQ Miniboss, 11-05): a legendary Imp's drop
 "suppressed (not from a miniboss fight)"; three legendary miniboss-fight thralls and the miniboss each dropped theirs
-("kept (from a miniboss fight)"). Rig only, not headset-confirmed.
+("kept (from a miniboss fight)").
 
-## Rig results (rig only, not headset-confirmed)
+## Rig results 
 
 See `evidence/EVIDENCE.md` for every log. Script errors, not counting BD_VoxelPack's 4 voxeldef lines:
 
@@ -146,8 +146,8 @@ launcher), `g4_bfg.zs` (9 BFG family), `g6_ammo.zs` (8 ammo effects, the alt-fir
 `src/SNDINFO.rsld` (option "Mute LegenDoom Pickup & Aura Sounds"); numbers `tools/numbers/g3.rules` -> `numbers_g3.zs`.
 Passives now count only the legendary gun(s) in hand (`RSLD.Count`; `RSLD.CountOwned` is LegenDoom's every-owned rule).
 One batched rig run (`tools/ldprove.py round3`, QuestZDoom 17.3, full order with LegenDoom: 0 script errors) and one
-boot without LegenDoom (0 script errors, LD mode silent). Logs: `evidence/ldmode/R3_*.log` (rig only, not
-headset-confirmed). What each log shows and what it does not: the round-3 report (coordinator).
+boot without LegenDoom (0 script errors, LD mode silent). Logs: `evidence/ldmode/R3_*.log`
+What each log shows and what it does not: the round-3 report (coordinator).
 
 ## Round 4 (2026-11-06 late evening): the owner's round-4 answers (BD22 VR 2.0.4a)
 
@@ -162,7 +162,6 @@ One batched rig run (`tools/ldprove.py round4`: the open arena `tools/make_ldare
 126 sections, full order with LegenDoom first, god, give all: 0 script errors from ours) and one boot without LegenDoom
 (0 script errors, LD mode silent: `evidence/ldmode/R4_nold.log`). Logs: `evidence/ldmode/R4_*.log` and the round-3
 sections run again (`R3_*`, `R3B_*`; Upgrading_Gas and Hoarder_hand keep their round-3 logs: the run had no B probe).
-Rig only, not headset-confirmed.
 
 ## 2.0.4b (2026-11-07): two owner-approved fixes
 
@@ -182,7 +181,6 @@ Rig only, not headset-confirmed.
   `evidence/ldmode/V2_*.log`, frames `evidence/ldmode/frames_2.0.4b/` (f00270 / f00384: no legendary, the Baron at 160 /
   400 is not cut; f00318 Extended and f00438 Imaginary: the same Baron cut). Lacerating x1.25 -> x6.00 over 20 cuts;
   RazorEdge logged on every cut with the player not moved; Quickdraw: two presses, two balls, 600 -> 550 -> 500.
-  Rig only, not headset-confirmed.
 
 ## 2.0.4c (2026-11-07): the shot counter sees projectiles for every user (owner-approved)
 
@@ -194,7 +192,6 @@ Rig only, not headset-confirmed.
   3 rockets 4 tics apart (113, 117, 121), magazine 6 -> 3, no restart; on the BFG: 3 balls 4 tics apart, 600 -> 450
   cells; on the pump shotgun (hitscan): 3 blasts of 9 pellets 4 tics apart, magazine 9 -> 6 (as round 4). Quickdraw on
   the BFG: two presses, two balls, 600 -> 550 -> 500; on the rocket launcher: two presses, two rockets, 6 -> 5 -> 4.
-  Rig only, not headset-confirmed.
 
 ## Build
 

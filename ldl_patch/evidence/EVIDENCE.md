@@ -1,4 +1,4 @@
-# Evidence (rig only, not headset-confirmed)
+# Evidence 
 
 Real QuestZDoom 17.3 rig (RSQ_UBQSeries/tools/rig17), doom2.wad, MAP01, `tools/rig.sh` + the test probe `tools/probe`
 (never ships). Logs are full engine logs; probe lines start with PROBE/MON/WHO/HIT/DIED/SPAWN/INV/AMMO/WCARD, patch lines

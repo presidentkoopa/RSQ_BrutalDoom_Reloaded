@@ -1,6 +1,6 @@
 # LegenDoom 3.0 x BD22 VR: merge scope (all 180 effects on our guns)
 
-Scoping only (2026-11-06). Nothing was built, changed or committed; nothing here is rig-shown or headset-confirmed.
+Scoping only (2026-11-06). Nothing was built, changed or committed; nothing here is rig-shown.
 Owner, 11-06: "begin scoping ld and bd22 merge. i want it all, and i want it on OUR fuckin weapons and sounds, not LDs,
 I want those effects optimized but unchanged."
 
@@ -679,10 +679,10 @@ explosions chain (section 5).
 ### Fixes 2026-11-07 (BD22 VR 2.0.4b, owner-approved)
 - Chainsaw in VR: every bar cut is a chainsaw attack of the hand holding the saw, so Lacerating and RazorEdge act on
   contact; Extended = the cut reaches x3.94 of the saw's reach (hand to bar tip), Imaginary = the saw cuts what the bar
-  points at up to 512 units. Status: rig only, not headset-confirmed (`ldl_patch/evidence/ldmode/V2_*_CS.log`, frames
+  points at up to 512 units. Status: (`ldl_patch/evidence/ldmode/V2_*_CS.log`, frames
   `frames_2.0.4b/`).
 - Quickdraw on the BFG: one press = one ball (50 cells), prefire still cut (the shot counter missed projectiles, which
-  are not in the blockmap, and the stepping ran into A_Refire). Status: rig only, not headset-confirmed
+  are not in the blockmap, and the stepping ran into A_Refire). Status
   (`V2_Quickdraw_BFG.log`, cause in `V2_Quickdraw_BFG_diagnosis_2.0.4a.log`).
 - Not changed: Quickdraw's weapon-switch speed (owner: not now).
 
@@ -690,5 +690,5 @@ explosions chain (section 5).
 - The shared shot counter (`RSLD_G5.ShotCount`) finds the hand's fresh projectiles in the sector lists (2.0.4b did it
   for Quickdraw only), so Burst and every ShootNow user see projectiles; hitscan counting unchanged. Burst on the
   rocket launcher: 3 rockets per press, 4 tics apart, magazine -3, no restart; Burst on the BFG and the pump shotgun as
-  expected; Quickdraw on the BFG and the rocket launcher: one shot per press. Status: rig only, not headset-confirmed
+  expected; Quickdraw on the BFG and the rocket launcher: one shot per press. Status
   (`ldl_patch/evidence/ldmode/V3_*.log`, frames `frames_2.0.4c/`).

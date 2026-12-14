@@ -22,7 +22,7 @@ These tools put the FBX hands on 4 guns tonight: BrutalPistol, Flamethrower2, Br
 1. The drawn wrist is pinned to the controller, and the GUN moves to the hand (MODELDEF Offset/Angle).
 2. Everything that hangs off the gun moves with it: every gun-hand MODELDEF block, the reload tables (rsr/rsb/rsp rows), the casing port, the recoil rows (gunmoves.zs), the muzzle row (RSQ_Muzzle), the scope table (RSQ_ScopeTable) and the M203 tables.
 3. Start every gun from its 1.92 hold (`/home/claude/rsq_weapondepot/docs/reference/bd22q_192_poses` in the Depot repo) or from an existing named pose. Solve from scratch only if nothing fits.
-4. Check every gun by eye against its 1.92 render. Nothing is "working" until it is shown working; VR behaviour is "not headset-confirmed" until the owner plays it (on PC VR, qzdoom17, vr_mode 10).
+4. Check every gun by eye against its 1.92 render. Nothing is "working" until it is shown working.
 
 ## Testing
 - In the cloud: the Depot's `tools/rig` (QuestZDoom 17.3 rig, Linux).

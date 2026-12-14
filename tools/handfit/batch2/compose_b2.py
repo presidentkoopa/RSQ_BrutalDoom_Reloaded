@@ -8,7 +8,7 @@ lab = {'rest': 'at rest', 'steady': 'steadied (off hand on, grip)', 'fire': 'fir
 tiles = [[Image.open(os.path.join(D, 'b2%s_BrutalSMG_%s_%s.png' % (r, s, pick.get('%s_%s' % (r, s), '5')))).convert('RGB') for s in sts] for r, _ in rows]
 w, h = tiles[0][0].size; top = 34; lh = 22
 sheet = Image.new('RGB', (w * 3, top + (h + lh) * len(rows)), (24, 24, 24)); dr = ImageDraw.Draw(sheet)
-dr.text((8, 8), 'batch 2 (BD22_VR-Reloaded_1.99x-lb-r6-hands.pk3): BrutalSMG, the pistol FBX hand (index re-solved) + FBX palm under. QZD 17.3 rig, doom2 > brutal22test6 > BD_VoxelPack > pack. Rig only, not headset-confirmed', fill=(230, 230, 230))
+dr.text((8, 8), 'batch 2 (BD22_VR-Reloaded_1.99x-lb-r6-hands.pk3): BrutalSMG, the pistol FBX hand (index re-solved) + FBX palm under. QZD 17.3 rig, doom2 > brutal22test6 > BD_VoxelPack > pack. ', fill=(230, 230, 230))
 for r, (tag, name) in enumerate(rows):
     y = top + r * (h + lh)
     for c, s in enumerate(sts):

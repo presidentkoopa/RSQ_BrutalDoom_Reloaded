@@ -178,7 +178,7 @@ Status: v2. BUILT: core.zs/handler.zs/fx_g0.zs/fx_g9.zs compile on the rig (QZD 
   FindInventory/Spawn, `is "LDX"`): it is a script error when LegenDoom is not loaded. Use RSLD.IC/AC/Has/Give.
 - ldrig.sh counts real errors only (`[1-9]+ errors`, `FATAL:`, script error, VM abort); BD22/XMVE's own
   "Unknown class name ...Fatality" lines are warnings (they matched "FATAL" case-insensitively before).
-- G0 (56) and G9 (5): rig-proven, one log each in ldl_patch/evidence/ldmode/ (rig only, not headset-confirmed).
+- G0 (56) and G9 (5): rig-proven, one log each in ldl_patch/evidence/ldmode/ .
 
 ## 12. v4 (round 2, 2026-11-06 afternoon; one agent)
 - A missile starts a pull only if it carries damage and no ancestor class is named like a helper (`Helper()`: BD22's

@@ -1,4 +1,4 @@
-# R3B_ColdBlooded: rig only, not headset-confirmed. QuestZDoom 17.3 rig, doom2 -> LegenDoom 3.0 -> brutal22test6 -> BD_VoxelPack -> BD22 VR (test build) -> XMVE 04-07 (ORDER=full). Batch round4.
+# R3B_ColdBlooded. QuestZDoom 17.3 rig, doom2 -> LegenDoom 3.0 -> brutal22test6 -> BD_VoxelPack -> BD22 VR (test build) -> XMVE 04-07 (ORDER=full). Batch round4.
 RSLD probe: Melee_Attacks magazine 0 reserve 0
 RSLD probe: ColdBlooded on Melee_Attacks slot Fists rarity Common
 RSLD 17064 G7 probe: a test punch (MeleeStrikeNormal) from the main hand

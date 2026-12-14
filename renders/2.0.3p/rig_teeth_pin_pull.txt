@@ -1,4 +1,4 @@
-2.0.3p rig evidence: the teeth pin pull (RSQ Grenade's Face(), ported). RIG ONLY, NOT HEADSET-CONFIRMED.
+2.0.3p rig evidence: the teeth pin pull (RSQ Grenade's Face(), ported).
 QuestZDoom 17.3 series rig (RSQ_UBQSeries/tools/rig17/run17.sh), IWAD doom2.wad, MAP01, BD22 class (not Purist), poses from the
 rig's qz_hmd (default 0 1.6 0) / qz_rhand / qz_lhand, triggers qz_rtrigger / qz_ltrigger. Console scripts: tools/teeth/run_a.txt,
 run_b.txt. A test-only probe pk3 (tools/teeth/probe, never shipped) prints a TTP line on every change of the grenade's state

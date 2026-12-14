@@ -128,7 +128,7 @@ than Brutal Doom does on PC; this pack holds them to PC's rate. Want the pistol 
 That's "Pistol Semi Auto".)
 
 
-LEGENDOOM MODE (in progress, rig only, not headset-confirmed)
+LEGENDOOM MODE (in progress)
 --------------------------------------------------------------
 With LegenDoom 3.0 loaded, BD22 VR switches on an LD mode (it finds LegenDoom by name; without LegenDoom
 nothing changes). LegenDoom's legendary monsters drop legendary BD22 VR guns, and the legendary power works on

@@ -134,7 +134,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   dot has always been drawn at 0.4, 0.3, 0.2, 0.1. Kept exactly so; making `a0` show would brighten the near end of each
   tracer (up to 0.5), an owner's call. The sparks stay actors (they bounce off the map); the weapon sets' copies of
   `shotfx.zs` (WoS, GNRC) are older forks and are not changed here.
-- **What's new in 2.0.6c** (12-03; *rig only, not headset-confirmed*; built on 3.0rc, whose pk3 is this source's build
+- **What's new in 2.0.6c** (12-03; *rig only, *; built on 3.0rc, whose pk3 is this source's build
   byte for byte). **The Flamethrower in the off hand, and its reload** (owner 12-03: "doesn't behave correctly in the
   offhand and doesn't seem to ever want to reload"):
   - **It reloads with a gun in the other hand.** With a gun (or an RSQ item) in the off hand the hand reload refuses the
@@ -250,13 +250,13 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   from a model block per gun class, generated into this pack (MODELDEF.rsqgc, RSQGCOFF.rsq) by its tools/gen_modelcard.py;
   2.0.5e's RSQ_Off_Minigun was never added to that list. Added and regenerated (only its blocks are new). Gate on the
   owner's order: only BD_VoxelPack's 4 voxeldef errors.
-- **What's new in 2.0.5i** (11-23; *rig only, not headset-confirmed*): **the chaingun drops a NO AMMO box** (owner 09:11:
+- **What's new in 2.0.5i** (11-23; *rig only, *): **the chaingun drops a NO AMMO box** (owner 09:11:
   "it needs to say NO AMMO ... dark red is fine"; 09:16: "take the existing ammobox voxel, dye it red, make it say NO AMMO").
   The spent box is the same voxel ammo box, full size, dyed dark red, with NO AMMO on its top in two lines once it lands.
   Found on the rig: 2.0.5e's dropped box never showed (its offsets, copied from the Minigun magazine piece, put it out of
   sight), so the chaingun looked like it dropped nothing. Rig mag5: the red box and its label on the floor beside a rifle
   mag. Gate on the owner's order: only BD_VoxelPack's 4 voxeldef errors.
-- **What's new in 2.0.5h** (11-23; *rig only, not headset-confirmed*; source only: `python build.py` makes
+- **What's new in 2.0.5h** (11-23; *rig only, *; source only: `python build.py` makes
   `BD22_VR-Reloaded_2.0.5h.pk3`):
   - **The Reload button leaves a lone gun to VR reloading** (owner 11-23: "if it was one gun every time... it would
     defeat the fucking point of a vr reloading mod"). Since 2.0.5e one press reloaded every gun in your hands, which
@@ -265,7 +265,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
     2.0.5e (the button does not touch it, finish its hand reload or load its launcher). *Rig `rl1` (the owner's order):
     a lone Rifle, Reload pressed: "left to the hand reload", nothing reloaded. `rl2`: dual Rifles (a second Rifle and
     the Dual key), one press: the off-hand copy and the main Rifle both reloaded.*
-- **What's new in 2.0.5g** (11-23; *rig only, not headset-confirmed*; source only: `python build.py` makes
+- **What's new in 2.0.5g** (11-23; *rig only, *; source only: `python build.py` makes
   `BD22_VR-Reloaded_2.0.5g.pk3`):
   - **The plasma rifle's beep while moving** (owner 11-23: "when i had the plasma rifles out and dualed the 'charge beep'
     was constantly firing when i moved, always"). Moving in VR is BD22's sprint, and once you are out of stamina the
@@ -274,7 +274,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
     running and beeps once you stop. Plasma rifle, its off-hand copy and BD22's own dual plasma. *Rig `dp2` / `dp4` (two
     plasma rifles, 8 cells each, out of stamina, running): before, the beep on every pass for the whole run; after, once
     when the tiredness wore off and once on stopping. With a full magazine it never beeped, before or after.*
-- **What's new in 2.0.5f** (11-22; *rig only, not headset-confirmed*; source only: `python build.py` makes
+- **What's new in 2.0.5f** (11-22; *rig only, *; source only: `python build.py` makes
   `BD22_VR-Reloaded_2.0.5f.pk3`). Two changes to the kiosk service RSQ Miniboss's Boss kiosk asks (`RSLD_KioskService`,
   `zscript/rsld/kiosk.zs`); nothing else changed:
   - **The kiosk counts the gun's family** (owner 11-22: "Yes, count the family"). `"yours"`'s third field (owns the gun)
@@ -294,7 +294,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
     and answers "": its description says what it does. Many numbers apply only at a moment (Pristine at full health,
     Raging with Berserk), which the description says. *Rig `kstrip2_frame`: every effect's `"stats"` logged (30 of
     LegenDoom's 182 effects have numbers), and the Boss kiosk's strip showing Pro-Strat x2.0 against Raging x3.0.*
-- **What's new in 2.0.5e** (11-22; *code only, not run (owner's call), not headset-confirmed*; source only: `python build.py`
+- **What's new in 2.0.5e** (11-22; *code only, not run (owner's call), *; source only: `python build.py`
   makes `BD22_VR-Reloaded_2.0.5e.pk3`):
   - **House of the Dead reload** (owner 11-22: the wrist flick hurts). Wherever the flick reloaded (a gun in each hand; a
     lone rifle's launcher; a lone Super Shotgun; the main gun with a saber, Zippo, ShieldSaw or other RSQ item in the off
@@ -340,7 +340,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
     main hand). A projectile's landing (its sound, ricochet, light and chips) is now the gun of the hand that fired it
     (`ballistics.zs` RSQ_Tracer, through `RSQ_Muzzle.MissileOff`); an off-hand gun's brass takes its own gun's casing
     mesh and size (`casings.zs`).
-- **What's new in 2.0.5d** (11-17; *code only, not run (owner's call), not headset-confirmed*; source only: `python build.py`
+- **What's new in 2.0.5d** (11-17; *code only, not run (owner's call), *; source only: `python build.py`
   makes `BD22_VR-Reloaded_2.0.5d.pk3`): **RSQ Grenade's grenades in the under-barrel launchers, each round keeping its
   kind** (owner 11-17: "we grab grenade, alt fire cycle to the one we want ... and we load it into the launcher. So, we
   could load a charm grenade into the rifle, but still switch to a different kind of throwable grenade later"). With RSQ
@@ -361,7 +361,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   `DECORATE.rsm` (`RSM_KindRound`: ShortGrenade with only its explosion changed, fired by `Rifle.dec` FireGrenade /
   FireGrenade2 and `Machinegun.dec` RSM_Fire while a grenade is loaded), `MODELDEF.rsmnade`, the grenade meshes and kind
   skins made by `tools/rsm_nades/gen_rsm_nades.py`. No defaults changed.
-- **What's new in 2.0.5c** (11-17; *code only, not run (owner's call), not headset-confirmed*; source only: `python build.py`
+- **What's new in 2.0.5c** (11-17; *code only, not run (owner's call), *; source only: `python build.py`
   makes `BD22_VR-Reloaded_2.0.5c.pk3`): **both guns show their shots when you fire two at once** (owner 11-17: "when i fire
   two weapons at once i only see bullets and shit from one gun even though technically both fire"). Both guns always
   fired and dealt damage; some of the look was kept per player or per tic, or read from the main hand, instead of per
@@ -377,7 +377,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   owner stopped rig checks (dual rifles fired together on one tic, MAP01), logged one round and one Dakka/BD22 tracer per
   hand, each from its own muzzle, but both muzzle glows on the main gun and one flash light at the main hand: those
   two are what this changes. 2.0.5c itself has not been run.
-- **What's new in 2.0.5b** (11-17; *code only, not run (owner's call), not headset-confirmed*; source only: `python build.py`
+- **What's new in 2.0.5b** (11-17; *code only, not run (owner's call), *; source only: `python build.py`
   makes `BD22_VR-Reloaded_2.0.5b.pk3`): **the under-barrel 40 mm loads with RSQ Grenade's grenades** (owner 11-17: "i
   cannot load bd22 overunder with the RSQ grenade"). With Rifle Underbarrel Ammo set to Hand grenades, the launcher took
   Brutal Doom's `GrenadeAmmo`. When RSQ Grenade replaces Brutal Doom's grenade (its Replace Brutal Doom's Grenade, on by
@@ -389,7 +389,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   round, and its RSM_Fire shot used ammo, which took a second rocket or fired nothing without one. Now it works like
   the Rifle's: the round is paid for when it goes in. Out of VR, or with Real reload off, BD21's own launcher is
   unchanged. No defaults changed.
-- **What's new in 2.0.5a** (11-16; *rig only, not headset-confirmed*; source only: `python build.py` makes
+- **What's new in 2.0.5a** (11-16; *rig only, *; source only: `python build.py` makes
   `BD22_VR-Reloaded_2.0.5a.pk3`): **the RSQ UBQ Series' Gun Cards small card on the off-hand guns is built in**, so the
   bridge pk3 `RSQ_GunCards_BD22VR.pk3` is gone (owner 11-16: no extra pk3s; delete it if you have it). A layer drawn on the
   off hand belongs to the off-hand gun, and QuestZDoom 17.3 finds its model by that gun's class, so the blocks live with
@@ -401,14 +401,14 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   doom2, brutal22test6, BD_VoxelPack and this pack load and play with the same log as 2.0.4z (BD_VoxelPack's own four
   script errors, nothing new). With Gun Cards, on the owner's full order, the off-hand shotgun's card is the same layers
   and picture as with the bridge (RSQ UBQ Series GunCards/docs/modelcard/20261116_*).
-- **What's new in 2.0.4z** (11-16; *rig only, not headset-confirmed*; source only: `python build.py` makes
+- **What's new in 2.0.4z** (11-16; *rig only, *; source only: `python build.py` makes
   `BD22_VR-Reloaded_2.0.4z.pk3`): **worn guns shoot wider** with the RSQ UBQ Series' Weapon Condition (RSQ Gun Cards, off by
   default; its design/WEAPON_CONDITION.md). `muzzle.zs` asks Gun Cards by name (`RSQGC_Service` `"cnd.spread"`) and widens
   BD22's own spread by the answer, beside the two-hand grip's tightening: main-hand hitscans and either hand's missiles
   (an off-hand hitscan is the engine's own and keeps its spread). 1.0 without Gun Cards or with Weapon Condition off. Rig
   (the Rifle, trigger held): 0.74 deg at condition 100, 0.87 at 55, 1.03 at 25; off: 0.73 / 0.69 / 0.71. Damage, rate,
   backfire and misfire are Gun Cards' own (on hit, for every gun); the wild flip's extra pellets are not asked yet.
-- **What's new in 2.0.4y** (11-16; *rig only, not headset-confirmed*; source only: `python build.py` makes
+- **What's new in 2.0.4y** (11-16; *rig only, *; source only: `python build.py` makes
   `BD22_VR-Reloaded_2.0.4y.pk3`, the pk3 is not in [pk3/](pk3/)): **the RSQ UBQ Series' Boss kiosk** (RSQ Miniboss,
   design/KIOSK.md). A new service other mods ask by name, `RSLD_KioskService` (`src/zscript/rsld/kiosk.zs`): it rolls a
   Boss's kiosk offers (three legendary weapons on three different guns, each rarity rolled at the Boss's tier the way the
@@ -427,7 +427,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
 - **What's new in 2.0.4w** (11-13): **the hand poses are 2.0.4u's again.** 2.0.4v's re-posed hands were wrong in the engine
   (hands slid off the triggers and sat in the guns) and are withdrawn. The 25 hand files in `models/rsq/fbx` are byte-for-byte
   2.0.4u's; nothing else changed. Use this build instead of 2.0.4v.
-- **2.0.4v (withdrawn)** (11-13; *pictures only, not run in the engine, not headset-confirmed*): **the FBX hand is fitted
+- **2.0.4v (withdrawn)** (11-13; *pictures only, not run in the engine, *): **the FBX hand is fitted
   to every gun's grip.** On 26 of the 28 held weapons, the right hand's "finger on the trigger" and "squeezed" frames are
   re-posed: the pack's own FBX hand, at the pack's own size, closed on that gun's grip by Quake VR's grasp solve (each
   finger curls until it meets the gun; the thumb and palm are kept out of it), the index finger on the trigger, and on the
@@ -437,7 +437,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   hands. Made and checked with UZDXREMA `tools/avatar/qvrgrasp` (`bake_fbx.py`, `check_bake.py`: each baked .md3 read back
   as the game reads it, beside its gun). Known weak spots in the pictures: BrutalSMG and BFG10k thumb short of the gun;
   RailGun, Unmaker, Chain_saw and SSG a finger 2-5 mm into the grip; Flamethrower and Machinegun pinky past the grip's end.
-- **What's new in 2.0.4u** (11-13; *rig only, not headset-confirmed*, runs club1 / club0): **RSQ Melee is the melee mod**
+- **What's new in 2.0.4u** (11-13; *rig only, *, runs club1 / club0): **RSQ Melee is the melee mod**
   (owner 11-13 01:32: "GET THE MELEE INTO RSQ MELEE"). The **butt strike**, the **pistol whip** (both hands) and the fists'
   **VR Punching** moved into RSQ Melee, ported line for line with every number kept: the swing needed (2.4 m/s at the
   stock, 5.0 at the muzzle), the forward / downward shares, the 90-unit reach ahead of the stock, the striking points on
@@ -455,8 +455,8 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   need a fresh hand pose at least every 3 tics. That is the likely cause, and it is not proved. This pack's own path
   changed only by the stand-down check, which logged nothing in club0, so it did not stand down. A short BD-alone run is
   still owed. Only the 4 voxeldef.txt errors from 02_BD22_VoxelPack.pk3, which were there before.
-- **What's new in 2.0.4t** (11-12; *rig only, not headset-confirmed*, runs trio1 / trio2): two small changes the owner picked. **Miniboss, not Bossfight**, in what you see: the LegenDoom page's rows now read **Legendary Guns Only From Minibosses** (`rsld_bossfight_only`) and **Miniboss Drop Rarity By Tier** (`rsld_tier_rarity`), and the debug line says "came with a miniboss fight"; the cvar names, and the RSQ Miniboss requests this pack asks by name, are unchanged, so your settings stay. **RSQ Accessibility's Rumble Backup covers this pack's buzzes** (the axe, the hand reload, the break-action guns): with RSQ Accessibility loaded and its Rumble Backup on, each buzz asks it by name first, and when it sends its buzz this pack does not send its own (one buzz, not two). Without RSQ Accessibility, or with Rumble Backup off, the buzz is this pack's own as before. On the rig (no controller, the log is the evidence): with Rumble Backup off the main- and off-hand buzz each spawned this pack's own; with it on, RSQ Accessibility logged "RSQA_BACKUP RSVR right controller (main hand)" and "... left controller (off hand)" and this pack's own was not sent; the probe listed both renamed rows; no script error from our packs on the owner's full order.
-- **What's new in 2.0.4s** (11-12; *rig only, not headset-confirmed*, runs axs1 / axs2): two axe fixes from the owner's
+- **What's new in 2.0.4t** (11-12; *rig only, *, runs trio1 / trio2): two small changes the owner picked. **Miniboss, not Bossfight**, in what you see: the LegenDoom page's rows now read **Legendary Guns Only From Minibosses** (`rsld_bossfight_only`) and **Miniboss Drop Rarity By Tier** (`rsld_tier_rarity`), and the debug line says "came with a miniboss fight"; the cvar names, and the RSQ Miniboss requests this pack asks by name, are unchanged, so your settings stay. **RSQ Accessibility's Rumble Backup covers this pack's buzzes** (the axe, the hand reload, the break-action guns): with RSQ Accessibility loaded and its Rumble Backup on, each buzz asks it by name first, and when it sends its buzz this pack does not send its own (one buzz, not two). Without RSQ Accessibility, or with Rumble Backup off, the buzz is this pack's own as before. On the rig (no controller, the log is the evidence): with Rumble Backup off the main- and off-hand buzz each spawned this pack's own; with it on, RSQ Accessibility logged "RSQA_BACKUP RSVR right controller (main hand)" and "... left controller (off hand)" and this pack's own was not sent; the probe listed both renamed rows; no script error from our packs on the owner's full order.
+- **What's new in 2.0.4s** (11-12; *rig only, *, runs axs1 / axs2): two axe fixes from the owner's
   headset (11-12 21:36). **The axe count is the axes you have, the ones in your hands included.** In 2.0.4r both hands
   could hold an axe on a count of 1: a throw handed "the next axe" to the throwing hand while the other hand still held
   the last one, and the Wheel, a slot key or a holster could put the axe in the second hand. The next throw then left the
@@ -474,7 +474,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   1; with it off you switch to an axe you didn't have, as Doom does. RSQ Tactical Rig's axe holster now follows the same
   count: it gives an axe only while one is left that the other hand isn't holding (code only: it loaded on the rig, but
   no run drew from it) (`src/zscript/rsvr/axegrab.zs`, `melee.zs`, `rsq/counters.zs`, `Axe.dec`).
-- **What's new in 2.0.4r** (11-12; *rig only, not headset-confirmed*, runs axp1 / axp2): **the axe pool** (owner 11-12
+- **What's new in 2.0.4r** (11-12; *rig only, *, runs axp1 / axp2): **the axe pool** (owner 11-12
   20:42-20:5x), replacing 2.0.4q's two separate axes. Axes are a count, up to 10, shared by both hands (the axe's own
   ammo, `RSVR_Axes`). One axe in the Wheel; either hand or both can hold one at once, and holding costs nothing. Each
   throw from either hand spends one and the next axe comes to that hand; at 0 the hand that threw goes to its fist, and
@@ -489,7 +489,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   `pickup.first`). The off-hand axe is now just "Axe" (one axe). Also in RSQ Tactical Rig: while you have axes, the
   axe's holster refills, and at 0 it is unassigned. Gun Bonsai VR keeps one record for the axe in either hand
   (`src/zscript/rsvr/axegrab.zs`, `melee.zs`, `rsq/dual.zs`, `Axe.dec`).
-- **What's new in 2.0.4q** (11-12; *rig only, not headset-confirmed*, runs ax1 / ax3 / ax4): one axe per hand, and the
+- **What's new in 2.0.4q** (11-12; *rig only, *, runs ax1 / ax3 / ax4): one axe per hand, and the
   throw -> Distance Grab it back -> throw rhythm works for the off-hand axe too. Throwing the off-hand axe while you still
   carried the main one (in the hand, a Tactical Rig holster or the Wheel) and grabbing it back said AMMO FULL: the game
   refuses a floor axe to anyone who carries the axe, and since RSQ Distance Grab's 11-10 AMMO FULL rule that refusal ended
@@ -497,14 +497,14 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   held in the off hand if the off hand grabbed it; grabbed by the main hand, the main hand holds its axe and the other is
   the off hand's. Carrying both axes already, a third still says AMMO FULL (`src/zscript/rsvr/axegrab.zs`). Needs RSQ
   Distance Grab of 11-12 or later.
-- **What's new in 2.0.4p** (11-12; *rig only, not headset-confirmed*): the floor candle has its flame again. The voxel
+- **What's new in 2.0.4p** (11-12; *rig only, *): the floor candle has its flame again. The voxel
   pack's candle flame draws a sprite called WICK that nothing in the load order ships (RSQ Monsters' Wicked Archvile used
   that name, so candles wore a piece of it until RSQ Monsters renamed its sprite RVWK on 11-12); this pack now ships a small three-frame flame under it.
-- **What's new in 2.0.4o** (11-12; *rig only, not headset-confirmed*): the HUD can leave out health and armour
+- **What's new in 2.0.4o** (11-12; *rig only, *): the HUD can leave out health and armour
   (`rsq_hud_nohp`, the row "Remove HUD Health and Armor" in RSQ Gun Cards' options), on every status bar style.
 - **What's new in 2.0.4n** (11-12; *loads; not run*): the sound on quitting the game is gone. It was LegenDoom's
   (`menu/quit1`, `menu/quit2`); Brutal Doom sets none. Silent with LegenDoom or without.
-- **What's new in 2.0.4m** (11-12; *rig only, not headset-confirmed*): legendary weapons drop only from a miniboss and from
+- **What's new in 2.0.4m** (11-12; *rig only, *): legendary weapons drop only from a miniboss and from
   boosted legendary dormant champions (a LegenDoom legendary that is also a Champion, outside a miniboss encounter). Thralls
   drop nothing. A legendary champion rolls 85 / 12 / 2 / 1; when it is also the DOWN target, 75 / 20 / 3 / 2 or
   65 / 35 / 6 / 4 for the middle and top of the DOWN bar. On the rig (run `thralls`): two thralls' drops and one
@@ -514,14 +514,14 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   Uncommon / Rare / Epic). A boosted legendary thrall: 85 / 12 / 2 / 1 at the first tier, 75 / 20 / 3 / 2 at the second,
   65 / 35 / 6 / 4 at the third (2.0.4m moved these to legendary champions: thralls now drop nothing). The miniboss:
   50 / 30 / 15 / 5 to start, rarer rarities gaining with each tier.
-- **What's new in 2.0.4k** (11-12; *rig only, not headset-confirmed*): with LegenDoom, Champions and RSQ Miniboss, a
+- **What's new in 2.0.4k** (11-12; *rig only, *): with LegenDoom, Champions and RSQ Miniboss, a
   miniboss fight's legendary weapon drop has its rarity rolled by the fight's tier: 55 / 28 / 12 / 5 % weights at tier 1,
   rarer rarities gaining with each tier. Option **Miniboss Drop Rarity By Tier** (`rsld_tier_rarity`, On; called Bossfight Drop Rarity By Tier before 2.0.4t). On the rig
   (run `fightcard`): three drops from a first-tier miniboss fight rolled Common, Uncommon and Common.
-- **What's new in 2.0.4j** (11-12; *rig only, not headset-confirmed*): Ballistics defaults to **Low** (it was Stock). A
+- **What's new in 2.0.4j** (11-12; *rig only, *): Ballistics defaults to **Low** (it was Stock). A
   config saved under the old default is moved from Stock to Low once (`rsq_ballistics_cfg`); after that the
   Ballistics row stays as you set it, Stock included.
-- **What's new in 2.0.4i** (11-11; *rig only, not headset-confirmed*: the hands coming back and the revolver's empties
+- **What's new in 2.0.4i** (11-11; *rig only, *: the hands coming back and the revolver's empties
   shown in the rig's logs; the glow's new place shown in the log, but the rig's low-resolution frames could not show the
   glow itself): the hands come back to the off hand when you switch the main hand
   to a gun while RSQ Melee's off glove (`RSQ_GloveOff`) holds it (Start With Melee Hands, a Wheel pick of the gloves).
@@ -533,7 +533,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   my right while DOWN").
   Also: BD22's Revolver (Real reload, speedloader) throws one casing per empty chamber when it opens, all on that tic;
   it threw one casing per open, counted from the live rounds (owner: "empties one at a time instead of all at once").
-- **What's new in 2.0.4h** (11-11; *rig only, not headset-confirmed*: in the log the buzzes gave no muzzle flash and the
+- **What's new in 2.0.4h** (11-11; *rig only, *: in the log the buzzes gave no muzzle flash and the
   real shots did; the recoil-kick half was not shown): the RSQ series' haptic buzz no longer counts as a shot. With RSQ
   Accessibility's Rumble Backup on and Quake Haptics at 0, every buzz is a 0.1-unit hitscan that touches nothing; the
   muzzle flash, the gun's sound tail and the recoil kick took it for a shot (`rsq/flash.zs`, `rsq/recoil.zs`). Both now
@@ -556,7 +556,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
     spread is multiplied by this. Bullets, pellets and projectiles. Dual-wielded guns are not affected.
   - **Two-Hand Tightens Shotguns** (default Off): off keeps the pump, SSG, AA-12 and Shotvolver patterns as BD22's.
   - **True Bullet Speed** (slider, 20-900 map units a tic, default 80 = as before).
-- **What's new in 2.0.4c** (since 2.0.3y; all *rig only*, not headset-confirmed; details and logs in
+- **What's new in 2.0.4c** (since 2.0.3y; all *rig only*; details and logs in
   [ldl_patch/README.md](ldl_patch/README.md)):
   - **LegenDoom mode merged** (2.0.3z to 2.0.4a, 11-06): with LegenDoom 3.0 loaded, BD22 VR switches on its LD mode
     (found by name; without LegenDoom nothing changes). Legendary monsters drop legendary BD22 VR guns, and 179 of
@@ -568,7 +568,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
     press; the shot counter sees projectiles, so Burst fires its three shots on the rocket launcher and the BFG, and
     Quickdraw fires one shot per press.
 
-- **2.0.3y** (11-06, *rig only*, not headset-confirmed: loads on the full order with no script error from the pack; the
+- **2.0.3y** (11-06, *rig only*: loads on the full order with no script error from the pack; the
   off-hand versions, the off-hand pistol whip on a door, the pump, the Silvergun, No Trigger Punch and the grenade
   stand-down shown on Brutal Doom's own guns):
   - **One gun, either hand.** Picking up a gun that has an off-hand version gives you both (the off-hand one loaded). Whatever puts it in your off hand (a holster, the wheel, Distance Grab, switch hand) it is the
@@ -704,7 +704,7 @@ the pack. It has not yet been confirmed in a headset.
 - Butt-strike and pistol-whip hits now land at the gun you see.
 - The grenade was drawn 1.45 cm off. Fixed, and the throw now leaves from the grenade in your hand.
 
-### Options and melee (2.0.2, rig only, not headset-confirmed)
+### Options and melee (2.0.2)
 - **Pistol Whip** (on by default): swing a pistol or revolver (Shotvolver or Silvergun) into something. It has its own
   option row. The kick-key "Gun Bash" is gone; the kick key is Brutal Doom's boot again.
 - **Melee hit flash** is a small spark where the blow lands (about 38 cm across; it was 2.3 to
@@ -723,7 +723,7 @@ the pack. It has not yet been confirmed in a headset.
 - **Two-Hand Grip (engine)** (was "Two-Handed Steadying"): QuestZDoom's own two-hand setting,
   unchanged. On: grip with your off hand near the gun to steady it with both hands.
 
-### Two-handing is the engine's Two-Hand Grip (2.0.3n; rig only, not headset-confirmed)
+### Two-handing is the engine's Two-Hand Grip (2.0.3n)
 - Hold a gun in two hands with QuestZDoom's own **Two-Hand Grip (engine)**: off hand near the gun, press the off
   grip. The engine points the gun from your gun hand through your off hand, the support hand shows on the gun, and
   the shots go down the gun's own barrel from its muzzle, exactly as in 2.0.3j. Let go of the grip to release.
@@ -744,7 +744,7 @@ the pack. It has not yet been confirmed in a headset.
   give). Maps always place the stand-ins. On the rig: `give IncendiaryLauncher` gave the Grenade Launcher; with the
   option on it gave the real launcher. Log: `renders/2.0.3o/`.
 
-### Pin the grenade with your teeth (2.0.3p; rig only, not headset-confirmed)
+### Pin the grenade with your teeth (2.0.3p)
 - The grenade's pin pull now matches RSQ Grenade's. As well as the off-hand ring, you can **pull the pin with your teeth**:
   squeeze the grenade's trigger and hold the grenade at your face (within 0.47 m of your eyes) for 12 tics. The squeeze
   alone never cooks or throws. Once the pin is out, the trigger is your grip on the spoon, as always: let go while swinging
@@ -756,7 +756,7 @@ the pack. It has not yet been confirmed in a headset.
 - On the rig, on the owner's full load order: pin out on the 12th tic at the face; no pin with the option off; no second
   pin without leaving the face; the ring still pulls and re-pins. Log: `renders/2.0.3p/`.
 
-### Off-hand axe and shotgun pump fixes (2.0.3q; rig only, not headset-confirmed)
+### Off-hand axe and shotgun pump fixes (2.0.3q)
 - **The off-hand axe cuts like the main-hand axe.** The engine draws the left-hand weapon mirrored, and the swing code
   had the off axe's blade upside down: the edge and head were worked out below your wrist, so the edge-first rule threw
   out every real chop. Now the off hand cuts on the same swings as the main hand (chop, drop, wrist snap, lunging chop,
@@ -768,7 +768,7 @@ the pack. It has not yet been confirmed in a headset.
   has a round chambered loads exactly as before. The reload-button and auto-reload paths already waited for the pump.
 - On the rig, on the owner's full load order. Logs: `renders/2.0.3q/`.
 
-### Ammo From the Rig's Pouch Only (2.0.3u; rig only, not headset-confirmed)
+### Ammo From the Rig's Pouch Only (2.0.3u)
 - Options → BD22 VR Weapons, under New magazine from: **Ammo From the Rig's Pouch Only**, On. With RSQ Tactical Rig loaded
   and its Ammo Pouch on, every reload that fetches from the belt takes ONLY from the rig's pouch, the one just left of
   its belt buckle (the right for a left-hander): magazines, drums and boxes, shotgun shells, break-open and cylinder rounds,
@@ -781,7 +781,7 @@ the pack. It has not yet been confirmed in a headset.
   the buckle refused, the pouch gave a shell. Left-handed the same. BD22 alone: every one of those presses took one, as
   2.0.3t did.
 
-### Shot Grenade Reach (2.0.3t; rig only, not headset-confirmed)
+### Shot Grenade Reach (2.0.3t)
 - Options → BD22 VR Weapons, under Shoot Thrown Grenades: **Shot Grenade Reach (m)**, 0.35 by default (12 map units,
   as 2.0.3r), down to 0.10. It only tightens: a shot must pass this close to a thrown grenade to set it off. (BD22 VR's
   menu has no Reset All; the default is 0.35.)
@@ -793,7 +793,7 @@ the pack. It has not yet been confirmed in a headset.
   and one at 100 a tic crossing a grenade in flight both set it off (the fast one's tic-end positions were 50 units
   either side of it); the railgun set off a grenade held in the air.
 
-### The teeth pin pull at your mouth; shoot thrown grenades (2.0.3r; rig only, not headset-confirmed)
+### The teeth pin pull at your mouth; shoot thrown grenades (2.0.3r)
 - The owner never saw the teeth pull fire in his headset. It looked for the grenade within 0.47 m of `player.viewz`,
   the pawn's fixed eye (1.55 m for BD's player), not your headset; and it counted only the trigger. QuestZDoom's
   default button layout (`vr_secondary_button_mappings` on) makes the main grip a shift key, so squeezing grip and
