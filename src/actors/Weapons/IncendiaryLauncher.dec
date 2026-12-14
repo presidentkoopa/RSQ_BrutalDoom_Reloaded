@@ -3,6 +3,14 @@ ACTOR IncendiaryLauncher : BrutalWeapon
 {
 	Weapon.AmmoType "AmmoM202"
 	Weapon.AmmoUse 1
+	// posefix rsr (3.0.5.4, owner 12-14: "never once has reloaded and only ever holds 1 shot"): BD22 put this gun's rockets
+	// on its pickup, ILSpawner (A_GiveInventory("AmmoM202", 4)), and gave the gun itself none (BrutalWeapon AmmoGive1 0).
+	// This pack always swaps ILSpawner for the Grenade Launcher (nosniper.zs), and with "extra weapons" on the launcher
+	// spawns, drops and is given as itself, so it came with NO rockets, and no map or monster carries AmmoM202: the cylinder
+	// (counters.zs, 6) only ever held the odd stray round, and its Reload found the pouch empty and went back to Ready every
+	// time. Now the gun brings a full cylinder, and each further launcher picked up adds one cylinder to the pouch (the
+	// engine's own weapon-for-ammo pickup), which is the reload.
+	Weapon.AmmoGive 6	// posefix rsr
 	Weapon.SelectionOrder 2700
 	+WEAPON.NOAUTOFIRE
 	-WEAPON.AMMO_CHECKBOTH
@@ -143,7 +151,9 @@ ACTOR AmmoM202 : Ammo
 {
 	Inventory.PickupMessage "$GOTROCKET"
 	Inventory.Amount 1
-	Inventory.MaxAmount 4
+	Inventory.MaxAmount 48	// posefix rsr (was 4): the owner's carry (counters.zs M202_CARRY). The engine caps the FIRST rockets
+				// a player gets at this number before any script runs, so at 4 a new launcher's 6 came in as 4.
+				// BackpackMaxAmount stays 4 on purpose (counters.zs M202Carry: a backpack must never reset it).
 	Ammo.BackpackAmount 0
 	Ammo.BackpackMaxAmount 4
 	Inventory.Icon "ROCKA0"

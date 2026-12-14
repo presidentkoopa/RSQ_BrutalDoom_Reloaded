@@ -361,6 +361,8 @@ class RSQ_Counters : EventHandler
 	// MaxAmount EQUALS its BackpackMaxAmount back to the default (4) and cuts the rockets to 4, so 48/48
 	// would lose 44 rockets whenever a backpack leaves the inventory. With 48/4 a backpack changes nothing,
 	// so the carry is 48 with or without one. The cylinder stays 6 (CAP[]).
+	// 3.0.5.4: this pack's IncendiaryLauncher.dec (it replaces BD22's lump) now declares MaxAmount 48 itself, so the first
+	// rockets a player gets are no longer cut to 4; this stays for saves made before it (MaxAmount is saved).
 	const M202_CARRY = 48;
 	const NUKE_CARRY = 2;		// 2.0: 2 x NukeLauncher's magazine (1)
 	static void M202Carry(PlayerPawn mo)
