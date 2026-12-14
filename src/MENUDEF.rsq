@@ -212,8 +212,10 @@ OptionMenu "RSR_Debug"
 	Slider "Casing Size", "rsq_casing_size", 0.5, 2.5, 0.1, 1
 	StaticText " "
 	StaticText "Debug", 1
-	// tip: Cheats also give the extra weapons (MP40, MG42, Devastator and more).
+	// tip: Cheats also give the extra weapons (MP40, MG42, Incendiary Launcher).
 	Option "Cheat Extra Weapons", "rsq_extra_weapons", "OnOff"
+	// tip: Also allows the Devastator, Hellish Missile Launcher and Flame Cannon (cheats and legendary drops).
+	Option "Devastator, Hellish, Flame Cannon", "rsq_extra_heavy", "OnOff"
 	// tip: Shows the zones the hand must reach during a reload.
 	Option "Show Capture Zones", "rsr_assist_debug", "OnOff"
 	// tip: Prints each reload step and every key code to the console.

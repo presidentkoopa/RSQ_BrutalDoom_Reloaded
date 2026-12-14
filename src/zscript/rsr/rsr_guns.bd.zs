@@ -823,7 +823,7 @@ class RSR_Guns abstract
 		case 9:	return "AmmoRocket";
 		case 10:	return "Clip2";
 		case 11:	return "Gas";
-		case 12:	return "AmmoM202";
+		case 12:	return "AmmoRocket";	// 3.0.5.4: the Incendiary Launcher fires Brutal Doom's rockets (was AmmoM202)
 		case 13:	return "SoulAmmo";
 		case 14:	return "DevastatorAmmo";
 		case 15:	return "Nuke";

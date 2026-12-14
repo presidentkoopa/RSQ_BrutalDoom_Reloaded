@@ -9,7 +9,7 @@ class RSQ_Counters : EventHandler
 {
 	static const Name GUN[] = { 'MG42', 'Flamethrower2', 'IncendiaryLauncher', 'Machinegun', 'Unmaker', 'Devastator', 'NukeLauncher', 'HellishMissileLauncher', 'Minigun' };
 	static const Name MAG[] = { 'RSQ_Mag_MG42', 'RSQ_Mag_Flamethrower2', 'RSQ_Mag_IncendiaryLauncher', 'RSQ_Mag_Machinegun', 'RSQ_Mag_Unmaker', 'RSQ_Mag_Devastator', 'RSQ_Mag_NukeLauncher', 'RSQ_Mag_HellishMissileLauncher', 'RSQ_Mag_Minigun' };
-	static const Name RES[] = { 'Clip2', 'Gas', 'AmmoM202', 'Clip2', 'SoulAmmo', 'DevastatorAmmo', 'Nuke', 'MiniHellRocketAmmo', 'RSQ_MinigunAmmo' };	// 2.0 (owner 2026-10-28): the Minigun's own pool (Minigun.dec)
+	static const Name RES[] = { 'Clip2', 'Gas', 'AmmoRocket', 'Clip2', 'SoulAmmo', 'DevastatorAmmo', 'Nuke', 'MiniHellRocketAmmo', 'RSQ_MinigunAmmo' };	// 2.0 (owner 2026-10-28): the Minigun's own pool (Minigun.dec)
 	static const int CAP[] = { 100, 100, 6, 100, 200, 50, 1, 6, 200 };
 	// r6 (owner item 13, 2026-10-27): Flamethrower 100, Machinegun 100, Unmaker 200, chaingun (Minigun) 200, and
 	// those four are REAL magazines (RealTick), not counters: a counter is a share of the reserve, so a
@@ -52,7 +52,7 @@ class RSQ_Counters : EventHandler
 			if (!playeringame[pn]) continue;
 			PlayerPawn mo = players[pn].mo;
 			if (!mo) continue;
-			M202Carry(mo);
+			M202ToRockets(mo, pn);
 			heldRes = null; heldBonus = 0;
 			let w = players[pn].ReadyWeapon;
 			for (int g = 0; g < GUN.Size(); g++)
@@ -118,7 +118,7 @@ class RSQ_Counters : EventHandler
 	// r5 lane rev-unmaker (owner 20:47, "on top"): the max carry is the reserve's alone. A REAL gun lends up to LEND
 	// rounds of its magazine into the reserve item (BD22's fire code needs to find them there), so while it is held
 	// that item's cap is raised by exactly the lent rounds: a pickup still fills the pouch to its cap, never less.
-	// Base cap: BD22's MaxAmount, or its BackpackMaxAmount with a backpack, AmmoM202 48 (M202Carry). Every other
+	// Base cap: BD22's MaxAmount, or its BackpackMaxAmount with a backpack (the Incendiary Launcher's AmmoRocket: 50 / 100). Every other
 	// reserve of the nine guns is put back to its base the same tic.
 	class<Inventory> heldRes;
 	int heldBonus;
@@ -130,11 +130,9 @@ class RSQ_Counters : EventHandler
 		int b = a.Default.MaxAmount;
 		if (mo.FindInventory('BackpackItem', true))
 			b = max(b, a.BackpackMaxAmount);
-		if (a.GetClassName() == 'AmmoM202')
-			b = max(b, M202_CARRY);
 		// 2.0 (owner, 2026-10-28): a full magazine plus two more magazines' worth in reserve for the guns whose
 		// magazine was the whole reserve. Magazines from CAP[]: NukeLauncher 1 -> Nuke 2 (BD22 gives Nuke no backpack
-		// bonus, 1/1, so the backpack still adds nothing: 2 either way). IncendiaryLauncher 6 is covered by the 48 above.
+		// bonus, 1/1, so the backpack still adds nothing: 2 either way). IncendiaryLauncher: Brutal Doom's rockets, its own caps.
 		// The Minigun has its OWN pool now (RSQ_MinigunAmmo, Minigun.dec: 400 / 800 by its own MaxAmount and
 		// BackpackMaxAmount), so BD22's Clip2 (Rifle, Sniper, MG42, Machinegun) is back at BD22's 200 / 400 (owner
 		// 2026-10-28 05:0x: the earlier shared Clip2 400 / 800 is reverted). The loaded magazine stays ON TOP (RealTick).
@@ -350,26 +348,51 @@ class RSQ_Counters : EventHandler
 			|| n == 'Devastator' || n == 'NukeLauncher' || n == 'HellishMissileLauncher' || n == 'Minigun';
 	}
 
-	// 1.99x (owner, 2026-10-26): "a player can carry 48 incendiary rockets". BD22 declares AmmoM202 with
-	// Inventory.MaxAmount 4 and Ammo.BackpackMaxAmount 4 (brutal22test6 actors/Weapons/IncendiaryLauncher.dec),
-	// and a pack cannot redefine BD22's actor. But the engine caps a pickup at the OWNED item's MaxAmount
-	// (Ammo.HandlePickup), and a backpack only ever raises it (BackpackItem.CreateCopy: MaxAmount <
-	// BackpackMaxAmount), so the owned item's field is the whole carry limit. It is set every tic, so it
-	// holds after a backpack, a level change and a saved game (MaxAmount is saved; this repairs a save from
-	// an older build). Always on, VR reloading or not: it is the carry limit, not the reload.
-	// BackpackMaxAmount is LEFT AT BD22's 4 on purpose: BackpackItem.DetachFromOwner drops any ammo whose
-	// MaxAmount EQUALS its BackpackMaxAmount back to the default (4) and cuts the rockets to 4, so 48/48
-	// would lose 44 rockets whenever a backpack leaves the inventory. With 48/4 a backpack changes nothing,
-	// so the carry is 48 with or without one. The cylinder stays 6 (CAP[]).
-	// 3.0.5.4: this pack's IncendiaryLauncher.dec (it replaces BD22's lump) now declares MaxAmount 48 itself, so the first
-	// rockets a player gets are no longer cut to 4; this stays for saves made before it (MaxAmount is saved).
-	const M202_CARRY = 48;
+	// 3.0.5.4 (owner 12-14 14:52, "have the fucking thing use rockets"): the Incendiary Launcher's reserve is Brutal Doom's
+	// AmmoRocket (RES[]), no longer BD22's AmmoM202 (the 1.99x 48-round AmmoM202 carry is gone with it). A save from before
+	// still carries AmmoM202 (the pouch, and the cylinder's lent rounds, RSQ_Lent_IncendiaryLauncher, were in it): once,
+	// it all becomes rockets, as far as the rocket cap takes them, and the launcher's "reserve last tic" is read again so
+	// the change does not read as shots fired.
 	const NUKE_CARRY = 2;		// 2.0: 2 x NukeLauncher's magazine (1)
-	static void M202Carry(PlayerPawn mo)
+	const GUN_M202 = 2;			// GUN[]'s IncendiaryLauncher
+	void M202ToRockets(PlayerPawn mo, int pn)
 	{
-		let am = Inventory(mo.FindInventory('AmmoM202'));
-		if (am && am.MaxAmount < M202_CARRY)
-			am.MaxAmount = M202_CARRY;
+		let am = mo.FindInventory('AmmoM202');
+		if (!am)
+			return;
+		int n = am.Amount;
+		am.Destroy();
+		String rn = "AmmoRocket";	// BD22's class (DECORATE), by name at run time
+		class<Ammo> rc = rn;
+		if (!rc)
+			return;
+		let rk = mo.FindInventory(rc);
+		if (!rk)
+		{
+			// the launcher's reserve item has to exist for its Ammo1 below, even at 0 rockets
+			rk = Inventory(Actor.Spawn(rc));
+			if (!rk)
+				return;
+			rk.Amount = 0;
+			rk.AttachToOwner(mo);
+		}
+		int lent = mo.CountInv('RSQ_Lent_IncendiaryLauncher');	// they ride on top of the cap (RealTick)
+		if (rk.MaxAmount < CapBase(mo, rk) + lent)
+			rk.MaxAmount = CapBase(mo, rk) + lent;
+		if (n > 0)
+			rk.Amount = min(rk.Amount + n, rk.MaxAmount);
+		// a saved launcher (and its Purist / off-hand copies) still points at the AmmoM202 it was given
+		for (let it = mo.Inv; it; it = it.Inv)
+		{
+			let w = Weapon(it);
+			if (w && w.AmmoType1 == rc && w.Ammo1 != rk)
+				w.Ammo1 = Ammo(rk);
+			if (w && w.AmmoType2 == rc && w.Ammo2 != rk)
+				w.Ammo2 = Ammo(rk);
+		}
+		lastRes[pn][GUN_M202] = rk.Amount;
+		if (RSR.Debug(mo.player))
+			Console.Printf("rsq: %d AmmoM202 from an older save turned into rockets (now %d)", n, rk.Amount);
 	}
 
 	// 2.0.5e THE OFF-HAND MINIGUN (DECORATE.rsqdualmg RSQ_Off_Minigun, its Reload: RSQ_OffFillMinigun). Its own magazine,

@@ -142,7 +142,7 @@ class RSLD_Data
 	{
 		Array<string> l; RSLD_Data.DropGuns[s].Split(l, "|");
 		Array<string> ok;
-		for (int i = 0; i < l.Size(); i++) { class<Actor> c = l[i]; if (c) ok.Push(l[i]); }
+		for (int i = 0; i < l.Size(); i++) { class<Actor> c = l[i]; if (c && RSQ_NoSniper.HeavyAllowed(l[i])) ok.Push(l[i]); }	// 3.0.5.4: not the Devastator / Hellish / flame cannon unless rsq_extra_heavy
 		if (ok.Size() == 0) return RSLD_Data.Give[s];
 		return ok[random[rsldgun](0, ok.Size() - 1)];
 	}

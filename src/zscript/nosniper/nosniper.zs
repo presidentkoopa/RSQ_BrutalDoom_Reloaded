@@ -27,7 +27,7 @@ class RSQ_NoSniper : EventHandler
 	// 1.6 (owner): "Allow extra weapons with cheats" (rsq_extra_weapons, menu). On, these come
 	// back through cheats (give all, idkfa, give <name>): the MP40, the MG42 "buzzsaw", the flame cannon, the
 	// Devastator, the Hellish missile launcher and (2.0.3o) the incendiary launcher. Maps still spawn the
-	// stand-ins either way.
+	// stand-ins either way. 3.0.5.4: the flame cannon, Devastator and Hellish only with rsq_extra_heavy too (IsExtra).
 	// 1.93 (owner): the SNIPER IS BACK ON. Its rows in gone[] / instead[] and its SniperAmmo
 	// line are commented out, so it is a normal weapon again and needs no cheat. It was only
 	// switched off on 2026-10-16 because its model had gone from the pack.
@@ -42,8 +42,30 @@ class RSQ_NoSniper : EventHandler
 		return cv && cv.GetBool();
 	}
 
+	// 3.0.5.4 (owner 12-14 14:54: "i do not want the flame cannon, hellish launcher, devastator" ... "they can stay just
+	// disable them"): these three are extras only with rsq_extra_heavy on (off by default). Off, they are switched-off guns
+	// like the rest of gone[]: anything that would spawn one spawns its stand-in, one given is swapped for it, and
+	// LegenDoom's legendary drops never pick them (rsld/data.zs PickDropGun). Their classes and files are untouched.
+	clearscope static bool HeavyOn()
+	{
+		let cv = CVar.FindCVar('rsq_extra_heavy');
+		return cv && cv.GetBool();
+	}
+	clearscope static bool IsHeavy(Name n)	// (named here: a static function cannot read a static array on 17.3)
+	{
+		return n == 'Devastator' || n == 'PuristDevastator' || n == 'HellishMissileLauncher' || n == 'PuristHellishMissileLauncher'
+			|| n == 'FlameCannon' || n == 'PuristFlameCannon' || n == 'DualFlameCannon';
+	}
+	// may BD22 VR hand out gun n at all? (false only for a heavy gun with rsq_extra_heavy off)
+	clearscope static bool HeavyAllowed(Name n)
+	{
+		return !IsHeavy(n) || HeavyOn();
+	}
+
 	bool IsExtra(Name n)
 	{
+		if (!HeavyAllowed(n))
+			return false;
 		for (int i = 0; i < extra.Size(); i++)
 			if (extra[i] == n)
 				return true;
