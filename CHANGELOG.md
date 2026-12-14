@@ -27,9 +27,7 @@ Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5
   - **Spent casings** were always the voxel pack's voxels before; with Casings off (the default) they are now BD22's
     sprite, or the real casing mesh if Casing Models is on.
   - **A thing with no sprite keeps its voxel when its row is off.** The voxel pack's switches, candles and columns exist
-    only as voxels, and its barrel has more frames than Doom has barrel sprites; they would draw nothing, or flicker. A
-    thing is watched for 10 seconds after it appears (the first three of each kind); once a kind shows a frame with no
-    sprite, all of that kind stay voxels.
+    only as voxels and would draw nothing.
   - **A dropped or thrown pickup is a voxel again.** Its voxel was taken back when it was picked up and never returned.
   - **Loading a save, or coming back to a hub map, follows the rows as they are now,** not as they were when it was left.
   - **Changing a row only touches that row's things.** It used to strip the model from every thing in every row that was

@@ -20,7 +20,6 @@ class RSQ_Voxels : EventHandler
 	const LEARN = 2;		// instances of a class that are watched for a late voxel sprite
 	const LEARNTICS = 35;
 	const KNOWNTICS = 350;
-	const GAPLEARN = 3;		// instances of a class that are watched for a frame with no sprite
 
 	Array<int> sprCat;		// sprite index -> category + 1 (0: none)
 	Array<Actor> pending;	// spawned lately: their first frames may not be their own yet
@@ -40,19 +39,10 @@ class RSQ_Voxels : EventHandler
 	// minus the number of instances watched so far that have not. Learned again after a load.
 	transient Map<Name, int> seen;
 	transient bool oldPackTold;
-	// 3.0.5.4: frames with no sprite (see HasSprite). sprName: sprite index -> its name. hasTex:
-	// sprite * 32 + frame -> 1 a sprite exists, 2 none. gap: class -> 1 once an instance has shown
-	// a frame with no sprite; 0 or less: minus the instances watched so far.
-	Array<String> sprName;
-	transient Map<int, int> hasTex;
-	transient Map<Name, int> gap;
-	Array<Actor> gapWatch;
-	Array<int> gapAge;
 
 	void BuildTable()
 	{
 		sprCat.Clear();
-		sprName.Clear();
 		Array<Name> names;
 		Array<int> cats;
 		RSQ_VoxTable.Sprites(names, cats);
@@ -62,13 +52,8 @@ class RSQ_Voxels : EventHandler
 			if (s < 0)
 				continue;
 			while (sprCat.Size() <= s)
-			{
 				sprCat.Push(0);
-				sprName.Push("");
-			}
 			sprCat[s] = cats[i] + 1;
-			String nm = names[i];
-			sprName[s] = nm;
 		}
 		blank = Actor.GetSpriteIndex('TNT1');
 	}
@@ -119,52 +104,14 @@ class RSQ_Voxels : EventHandler
 		return s >= 0 && s < sprCat.Size() ? sprCat[s] - 1 : -1;
 	}
 
-	// 3.0.5.4: is there a sprite to draw instead? The voxel pack's switches, candles and columns
-	// name sprites that exist only as voxels, and its barrel has more frames than Doom's has
-	// sprites; with their category off they would draw nothing. Asked by the sprite lump's NAME
-	// (BAR1C0, or BAR1C1 for a thing with rotations): State.GetSpriteTexture does not check the
-	// frame against the sprite's frame count on QuestZDoom and answers with the next sprite's.
+	// 3.0.5.4: is there a sprite to draw instead? The voxel pack's switches, candles, columns and
+	// spheres name sprites that exist only as voxels; with their category off they drew nothing.
 	bool HasSprite(Actor a)
 	{
-		int s = a.sprite, f = a.frame;
-		if (s < 0 || s >= sprName.Size() || f < 0 || f > 28)
+		if (!a.CurState)
 			return true;
-		int key = s * 32 + f;
-		if (hasTex.CheckKey(key))
-			return hasTex.Get(key) == 1;
-		String n = String.Format("%s%c", sprName[s], 65 + f);
-		bool has = TexMan.CheckForTexture(n .. "0", TexMan.Type_Sprite, 0).IsValid()
-			|| TexMan.CheckForTexture(n .. "1", TexMan.Type_Sprite, 0).IsValid();
-		hasTex.Insert(key, has ? 1 : 2);
-		return has;
-	}
-
-	// 3.0.5.4: a class has shown a frame with no sprite: from now on its things keep their voxel
-	// with the category off, and the ones already in the map are given it (once per class).
-	void FoundGap(Actor a)
-	{
-		Name cn = a.GetClassName();
-		if (gap.CheckKey(cn) && gap.Get(cn) > 0)
-			return;
-		gap.Insert(cn, 1);
-		let it = ThinkerIterator.Create('Actor');
-		Actor o;
-		while (o = Actor(it.Next()))
-			if (o.GetClass() == a.GetClass())
-				Apply(o, lastMask);
-	}
-
-	// with its category off, a thing is watched for 10 seconds for a frame with no sprite (the
-	// first GAPLEARN of each class; one that shows none settles the class)
-	void GapWatch(Actor a)
-	{
-		Name cn = a.GetClassName();
-		int v = gap.CheckKey(cn) ? gap.Get(cn) : 0;
-		if (v > 0 || v <= -GAPLEARN)
-			return;
-		gap.Insert(cn, v - 1);
-		gapWatch.Push(a);
-		gapAge.Push(0);
+		TextureID tex = a.CurState.GetSpriteTexture(0, 0, (0, 0), a.sprite, a.frame);
+		return tex.IsValid();
 	}
 
 	// lend (or take back) the category's voxel; true once the actor's sprite has a category
@@ -190,32 +137,14 @@ class RSQ_Voxels : EventHandler
 		if (inv && inv.Owner)
 			return true;		// owned: never lend (and see WorldTick)
 		int bit = 1 << c;
-		bool on = (mask & bit) != 0;
-		bool casing = RSQ_VoxTable.Holder(c) == 'RSV_Casings';	// a casing has its sprite, and may wear a real mesh
-		if (!on && !casing)
-		{
-			Name cn = a.GetClassName();
-			if (gap.CheckKey(cn) && gap.Get(cn) > 0)
-				on = true;
-			else if (!HasSprite(a))
-			{
-				on = true;
-				FoundGap(a);
-			}
-		}
-		if (on)
+		if ((mask & bit) || !HasSprite(a))
 		{
 			a.A_ChangeModel(RSQ_VoxTable.Holder(c));
 			if (inv && lent.Find(inv) == lent.Size())
 				lent.Push(inv);
 		}
-		else
-		{
-			if (changed & bit)
-				a.A_ChangeModel('None');
-			if (!casing)
-				GapWatch(a);
-		}
+		else if (changed & bit)
+			a.A_ChangeModel('None');
 		return true;
 	}
 
@@ -299,28 +228,6 @@ class RSQ_Voxels : EventHandler
 				pendingAge.Delete(i);
 				if (i < pendingMax.Size())
 					pendingMax.Delete(i);
-			}
-		}
-		for (int i = gapWatch.Size() - 1; i >= 0; i--)
-		{
-			let a = gapWatch[i];
-			bool done = !a || ++gapAge[i] > KNOWNTICS;
-			if (!done)
-			{
-				int c = CatOf(a);
-				if (c >= 0 && (lastMask & (1 << c)))
-					done = true;		// its category is on again
-				else if (c >= 0 && !HasSprite(a))
-				{
-					FoundGap(a);
-					Apply(a, lastMask);
-					done = true;
-				}
-			}
-			if (done)
-			{
-				gapWatch.Delete(i);
-				gapAge.Delete(i);
 			}
 		}
 		// an option changed: everything already in the level follows it
