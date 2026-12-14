@@ -25,6 +25,7 @@ version "4.14"	// 1.97 F5: WorldHitscanPreFired is 4.13+; qzd17.3 is 4.14.3
 #include "zscript/rsq/hands.zs"
 #include "zscript/rsq/ballistics.zs"
 #include "zscript/rsq/fists.zs"
+#include "zscript/rsq/kick.zs"	// 3.0.5.4: the VR kick: the boot in front of the body, the weapon and hands hidden; RSQ Melee's hands kick too
 #include "zscript/rsq/fistmoves.zs"
 #include "zscript/rsq/dualhands.zs"
 #include "zscript/rsq/flick.zs"
