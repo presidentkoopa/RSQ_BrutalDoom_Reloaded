@@ -29,6 +29,9 @@ doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  1.2_BD22_VR-Rel
 ```
 
 - **Doom 2, not Freedoom.** The voxel pack names Doom 2's own sprites.
+- **Use the `02_BD22_VoxelPack.pk3` from this folder,** not the voxel pack from anywhere else. It is changed so that
+  the Voxels page decides what is drawn as a voxel; the original draws every voxel all the time. It goes with
+  `1.2_BD22_VR-Reloaded_3.0.5.4.pk3`: the older 3.0.5.3 file shows no voxels with it.
 - **LegenDoom 3.0** goes right after doom2. Nothing else is needed for it, and the old `LD_BD22VR_Patch.pk3` must not
   be loaded.
 - **XMVE** (files 04 to 07) is the optional monster expansion, loaded after the weapons in number order.

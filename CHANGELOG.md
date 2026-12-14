@@ -14,6 +14,49 @@ built pk3 is in [pk3/](pk3/); [VERSION](VERSION) is the source's number.
 Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5.4.pk3` (3.0.5.3 stays beside it). Builds marked
 *rig only* were tested on the development rig. Nothing in this changelog has been confirmed in the owner's headset yet.
 
+- **3.0.5.4, LegenDoom shot tests once per class** (12-14; *rig: compiles and plays MAP01 with no script errors. NOT RUN with LegenDoom loaded: the rig has no LegenDoom pk3*). With LegenDoom on, "is this missile a helper?" and "is this a melee strike?" are answered once per class instead of by searching every ancestor's name on each missile and each hit. Same answers as before; the no-damage test and the VR punch record are still read live.
+- **3.0.5.4, code-read fixes, batch 2** (12-14; *rig: compiles and plays MAP01 with no script errors; the gun swap was run with Extra Weapons off: MP40 and Devastator became the SMG and the Rocket Launcher. The break-open and grenade-launcher lines need hands, so they were not run*). The rest of the ZScript is read (all of LegenDoom mode); three small fixes:
+  - **Break-open guns:** snapping the gun shut with a pair of shells in the hand drops both (one fell, the other vanished).
+  - **Grenade launcher:** a round pushed home when the last one has gone elsewhere is not loaded for free.
+  - **Removed-gun swap** (MP40, MG42 and the rest) looks its classes up once and runs every 4th tic, not 12 lookups a tic.
+- **3.0.5.4, code-read fixes, batch 1** (12-14; *rig: compiles and plays MAP01 with no script errors, shots fired; the grenade and axe paths were not exercised*). Cheaper every tic, and three small bugs.
+  - **The grenade** follows other missiles only while a grenade is out (it listed every missile in the game, always).
+  - **Is this missile a shot?** is answered once per class, not by searching the class name up to five times a spawn.
+  - **Tracer dots** look their handler and cap up once a tic, not once a dot.
+  - **Hand Skin Tone** walks the inventory every 8th tic; what is drawn is still toned every tic.
+  - **The axe lock** searches every 4th tic while nothing is locked.
+  - **A seeking axe** is no longer steered after it has hit.
+  - **A monster stunned twice by axe criticals** could never flinch again; the second stun now restarts the first.
+  - **The melee hit flash** no longer assumes its player still exists.
+  - **The break-open reload** no longer looks its handler up for every hand layer on every drawn frame.
+  - **Measured on the rig** (12-14, interpreter, MAP01, flat screen): all of this pack's per-tic handlers together cost
+    about 0.45 ms a tic standing still, before and after; while firing the rifle 0.51 -> 0.42 ms a tic, and the spawn
+    handlers 0.061 -> 0.051 ms a tic. The scripts are a small cost: the ammo counters and dual-wield walks are left as
+    they are.
+- **3.0.5.4, voxels rebuild** (12-14; *rig only: QuestZDoom 17.3, MAP01. The Weapons and Ammo rows were seen switching voxel and sprite, the barrel
+  kept its voxel with Decorations off (it has frames with no sprite), and the voxel pack's 4 voxeldef errors are gone.
+  Dropped pickups, saves and hub returns were not exercised*). `pk3/1.2_BD22_VR-Reloaded_3.0.5.4.pk3` and `pk3/02_BD22_VoxelPack.pk3`, which now go together.
+  **The Voxels page switches voxels off.** Until now a row set to Off still drew the voxel, so the whole voxel pack was
+  drawn all the time whatever the page said.
+  - **Why:** QuestZDoom draws any file in a `Voxels/` folder that is named like a sprite frame as that sprite's voxel,
+    and reads the VOXELDEF of every loaded file. This pack's empty `Voxeldef.txt` was meant to replace the voxel pack's
+    and did not. So On drew this pack's copy of a voxel and Off drew the voxel pack's own.
+  - **`02_BD22_VoxelPack.pk3` is repacked:** the same 248 voxel files, moved from `Voxels/` to `models/bdvox/`, and its
+    two VOXELDEF files removed. Its actors and lights are untouched. `MODELDEF.rsqvox` reads the new folder. With an
+    original voxel pack nothing is switched (the console says so); with the 3.0.5.3 pk3 the new 02 shows no voxels. The
+    voxel pack's 4 voxeldef errors at startup are gone.
+  - **A thing with no sprite keeps its voxel when its row is off.** The voxel pack's switches, candles and columns exist
+    only as voxels, and its barrel has more frames than Doom has barrel sprites; they would draw nothing, or flicker. A
+    thing is watched for 10 seconds after it appears (the first three of each kind); once a kind shows a frame with no
+    sprite, all of that kind stay voxels.
+  - **A dropped or thrown pickup is a voxel again.** Its voxel was taken back when it was picked up and never returned.
+  - **Loading a save, or coming back to a hub map, follows the rows as they are now,** not as they were when it was left.
+  - **Changing a row only touches that row's things.** It used to strip the model from every thing in every row that was
+    off, including a model another part of this pack had put there.
+  - **A thing that shows its pickup sprite late** is now caught: it was only looked at for 2 tics after it appeared, and
+    only if it started blank. A kind of thing seen as a voxel before is watched for 10 seconds, a new kind for 1 second
+    (its first two).
+  - Not changed: placed and dropped voxels still spin alike, and monsters are still never given a voxel.
 - **3.0.5.4** (12-12; *rig only*). `pk3/03_BD22_VR-Reloaded_3.0.5.4.pk3`, beside 3.0.5.3. The punch, butt strike and pistol whip
   are RSQ Melee's now (this pack's own are gone). Door lift moved to RSQ Melee. Snap turns no longer fire the axe, the
   Dragonslayer, the chainsaw or the reload gesture. Bullet-hit dots are engine particles (far cheaper). The throw is the
