@@ -1000,6 +1000,9 @@ class RSB_State play
 			Vector3 b, t;
 			[b, t] = RoundInHand();
 			DropRound(mo, (b + t) / 2, RSB_Guns.Loader(gun) ? 1 : 0);
+			if (pair)
+				DropRound(mo, (b + t) / 2, 0);	// 3.0.5.4: the second shell of a carried pair falls too
+			pair = false;
 			SetHand(mo, RSB.FREE);
 		}
 		SetPhase(mo, RSB.CLOSING);

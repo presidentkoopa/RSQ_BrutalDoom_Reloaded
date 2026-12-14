@@ -113,20 +113,36 @@ class RSQ_NoSniper : EventHandler
 		{ e.Replacement = null; e.IsFinal = true; }	// null + final = no replacement (events.cpp)
 	}
 
+	// 3.0.5.4: the class lookups are done once, the option is read once a pass, and the pass
+	// runs every 4th tic (it only swaps a gun that should not be carried)
+	transient Array<class<Inventory> > goneCls, insteadCls;
+	transient bool clsBuilt;
+
 	override void WorldTick()
 	{
+		if (level.maptime & 3) return;
+		if (!clsBuilt)
+		{
+			clsBuilt = true;
+			for (int k = 0; k < gone.Size(); k++)
+			{
+				goneCls.Push((class<Inventory>)(Find(gone[k])));
+				insteadCls.Push((class<Inventory>)(Find(instead[k])));
+			}
+		}
+		bool ex = ExtraOn();
 		for (int i = 0; i < MAXPLAYERS; i++)
 		{
 			if (!playeringame[i] || !players[i].mo) continue;
 			let mo = players[i].mo;
 			for (int k = 0; k < gone.Size(); k++)
 			{
-				if (ExtraOn() && IsExtra(gone[k]))
+				if (ex && IsExtra(gone[k]))
 					continue;
-				class<Inventory> g = (class<Inventory>)(Find(gone[k]));
+				class<Inventory> g = goneCls[k];
 				if (!g || mo.CountInv(g) <= 0) continue;
 				mo.TakeInventory(g, 999);
-				class<Inventory> r = (class<Inventory>)(Find(instead[k]));
+				class<Inventory> r = insteadCls[k];
 				if (r && mo.CountInv(r) == 0)
 					mo.GiveInventory(r, 1);
 			}
