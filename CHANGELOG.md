@@ -11,9 +11,15 @@ built pk3 is in [pk3/](pk3/); [VERSION](VERSION) is the source's number.
 
 ## Builds, 2.0.2a to now
 
-Newest first. The current build is in [pk3/](pk3/) as `03_BD22_VR-Reloaded_3.0.5.4.pk3` (3.0.5.3 stays beside it). Builds marked
+Newest first. The current build is in [pk3/](pk3/) as `1.2_BD22_VR-Reloaded_3.0.6.1.pk3`. Builds marked
 *rig only* were tested on the development rig. Nothing in this changelog has been confirmed in the owner's headset yet.
 
+- **3.0.6.1, the VR kick, RSQ Melee's fists, Fake Lights** (12-15):
+  - **VR kick:** the gun and both hands hide, and an animated boot rises in front of your body, snaps out, holds the hit and drops away. The air kick stamps; the slide shows the boot low in front.
+  - **RSQ Melee takes over the fists:** with RSQ Melee loaded, its Melee Hands replace BD22's Fists in slot 1 and on the wheel. LegenDoom treats both gloves and the free off fist as the Fists, and glove punches trigger fist legendaries. The kick works with Melee Hands out.
+  - **Fake Lights:** with RSQ Glow In The Dark's Fake Lights on, hit lights, muzzle flashes and Illuminating legendary lights become pixel halos and floor glows.
+  - **Menus:** no parentheses in any option row.
+  - **Grenades:** thrown like a ball (the shared throw rule).
 - **3.0.5.4, LegenDoom shot tests once per class** (12-14; *rig: compiles and plays MAP01 with no script errors. NOT RUN with LegenDoom loaded: the rig has no LegenDoom pk3*). With LegenDoom on, "is this missile a helper?" and "is this a melee strike?" are answered once per class instead of by searching every ancestor's name on each missile and each hit. Same answers as before; the no-damage test and the VR punch record are still read live.
 - **3.0.5.4, code-read fixes, batch 2** (12-14; *rig: compiles and plays MAP01 with no script errors; the gun swap was run with Extra Weapons off: MP40 and Devastator became the SMG and the Rocket Launcher. The break-open and grenade-launcher lines need hands, so they were not run*). The rest of the ZScript is read (all of LegenDoom mode); three small fixes:
   - **Break-open guns:** snapping the gun shut with a pair of shells in the hand drops both (one fell, the other vanished).

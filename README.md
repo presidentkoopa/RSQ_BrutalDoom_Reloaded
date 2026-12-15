@@ -2,7 +2,7 @@
 
 <h1 align="center"><img src="renders/readme/title_3043.gif" alt="BD22 VR Reloaded"></h1>
 
-<p align="center"><b>Brutal Doom v22 in VR. Version 3.0.5.4.</b></p>
+<p align="center"><b>Brutal Doom v22 in VR. Version 3.0.6.1.</b></p>
 
 Project conceptualized, directed and coordinated by **PresidentKoopa**. All coding done by
 agentic **Claude**.
@@ -25,13 +25,13 @@ rate of fire. Now you hold them.
 Everything is in the [pk3/](pk3/) folder. Load, in this order:
 
 ```
-doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  1.2_BD22_VR-Reloaded_3.0.5.4.pk3
+doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  1.2_BD22_VR-Reloaded_3.0.6.1.pk3
 ```
 
 - **Doom 2, not Freedoom.** The voxel pack names Doom 2's own sprites.
 - **Use the `02_BD22_VoxelPack.pk3` from this folder,** not the voxel pack from anywhere else. It is changed so that
   the Voxels page decides what is drawn as a voxel; the original draws every voxel all the time. It goes with
-  `1.2_BD22_VR-Reloaded_3.0.5.4.pk3`: the older 3.0.5.3 file shows no voxels with it.
+  `1.2_BD22_VR-Reloaded_3.0.6.1.pk3`: the older 3.0.5.3 file shows no voxels with it.
 - **LegenDoom 3.0** goes right after doom2. Nothing else is needed for it, and the old `LD_BD22VR_Patch.pk3` must not
   be loaded.
 - **XMVE** (files 04 to 07) is the optional monster expansion, loaded after the weapons in number order.
@@ -41,7 +41,7 @@ doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  1.2_BD22_VR-Rel
   ([With the rest of the Series](#with-the-rest-of-the-series)).
 - **On REMA** (guns in the world, in RS Avatar's hands): add `03r_BD22_VR-Reloaded_3.0.5.3_REMA.pk3` right after the
   weapons, and RS Avatar last. REMA only. See [REMA.md](REMA.md).
-- **Build it yourself:** `python build.py` zips `src/` into `BD22_VR-Reloaded_<VERSION>.pk3` (VERSION says 3.0.5.4;
+- **Build it yourself:** `python build.py` zips `src/` into `BD22_VR-Reloaded_<VERSION>.pk3` (VERSION says 3.0.6.1;
   the models go in LZMA, about 40 MB).
 
 <p align="center"><img src="renders/readme/divider.png" alt=""></p>
