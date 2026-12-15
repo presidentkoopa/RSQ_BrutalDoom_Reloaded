@@ -32,7 +32,7 @@ class RSQ_Flash : Actor
 		if (!f)
 			return;
 		f.life = max(1, tics);
-		f.A_AttachLight('rsqflash', DynamicLight.PointLight, col, radius, 0);
+		RSVR_FakeLights.Attach(f, 'rsqflash', DynamicLight.PointLight, col, radius, 0);
 	}
 
 	override void Tick()

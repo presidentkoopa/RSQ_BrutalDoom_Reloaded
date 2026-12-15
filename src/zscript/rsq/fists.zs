@@ -1,5 +1,6 @@
 // RS VR fists (2026-10-16, owner): one fist per hand, and they never change hands.
-//   main hand   BD22's fists weapon (Melee_Attacks). Ermac's fist is drawn on it (hands.zs).
+//   main hand   BD22's fists weapon (Melee_Attacks). Ermac's fist is drawn on it (hands.zs). With RSQ Melee loaded
+//               (3.0.5.4): RSQ Melee's own main-hand fist, RSQ_Glove, in its place (RSQ_Fists.TakeOver below).
 //   off hand    our off-hand weapon (RSQ_Hands, "Hands"): a fist whenever it is free. It is
 //               also what does the immersive reloads, so the main gun keeps reloading by hand.
 // Neither fist can be moved to the other hand (WEAPON.NOHANDSWITCH).
@@ -24,6 +25,10 @@ class RSQ_Fists : EventHandler
 		if (!f || !strike) return;
 		for (int i = f.recA.Size() - 1; i >= 0; i--)
 			if (!f.recA[i] || level.maptime - f.recTic[i] > 35) { f.recA.Delete(i); f.recHand.Delete(i); f.recTic.Delete(i); f.recMps.Delete(i); }
+		// 3.0.5.4: an inflictor that lands punch after punch (RSQ Melee's glove, rsld/handler.zs MeleePunch) keeps one record,
+		// its latest
+		int k = f.recA.Find(strike);
+		if (k < f.recA.Size()) { f.recHand[k] = hand; f.recTic[k] = level.maptime; f.recMps[k] = mps; return; }
 		f.recA.Push(strike); f.recHand.Push(hand); f.recTic.Push(level.maptime); f.recMps.Push(mps);
 	}
 	// the recorded punch of a strike: its hand (-1 not an arm's punch) and swing speed (m/s)
@@ -36,18 +41,79 @@ class RSQ_Fists : EventHandler
 		return f.recHand[i], f.recMps[i];
 	}
 
-	static Class<Actor> Cls(Name n) { class<Actor> c = n; return c; }
+	static clearscope Class<Actor> Cls(Name n) { class<Actor> c = n; return c; }
 
 	// map units a tic a fist's strike flies (it lives 2 tics): the LegenDoom mode's test punch (ld_g7_fx.zs TestPunch)
 	const REACH = 16.0;
 
+	// 3.0.5.4 MELEE'S HANDS ARE THE FISTS (owner 2026-12-14: "melee needs to take over from bd22 and legendoompatch needs to
+	// be aware of it"; "fists are fists"). With RSQ Melee loaded and saying so by name (RSQML_Service "fists": 1; without
+	// Melee, or from an older Melee that answers 0, BD22's fists stay as they were), BD22's fists weapon (Melee_Attacks,
+	// every BD22 class's start item) leaves the inventory and RSQ Melee's main-hand fist (RSQ_Glove, "Melee Hands", slot 1)
+	// is the main hand's fist: one pair of fists in the slots and on the wheel. Melee_Attacks leaves the hand first (the
+	// glove is raised in its place) and the inventory once it is out of the hand; any given later (a new game's start
+	// items, a respawn, a pickup) goes the same way. The off hand keeps this pack's RSQ_Hands: the free off fist, the hands
+	// on the guns and the hand reloads. Nothing is linked: the glove is found by its class name.
+	static bool MeleeFists()
+	{
+		let ml = RSVR_Lookup.Find("RSQML_Service").Next();
+		return ml && ml.GetInt("fists", "", 0, 0, null) == 1;
+	}
+	// the main hand's fist this player owns: BD22's fists weapon, else RSQ Melee's glove (the empty main hand of
+	// rsq/dual.zs EmptyHandOf, the out-of-grenades fist of rsg/grenade.zs, the LegenDoom mode's Fists slot)
+	static clearscope Weapon MainFist(Actor mo)
+	{
+		if (!mo)
+			return null;
+		class<Inventory> mc = (class<Inventory>)(Cls('Melee_Attacks'));
+		let w = mc ? Weapon(mo.FindInventory(mc)) : null;
+		if (w)
+			return w;
+		class<Inventory> gc = (class<Inventory>)(Cls('RSQ_Glove'));
+		return gc ? Weapon(mo.FindInventory(gc)) : null;
+	}
+	static void TakeOver(PlayerPawn mo)
+	{
+		let p = mo.player;
+		if (!p || p.playerstate != PST_LIVE || mo.health <= 0)
+			return;
+		class<Inventory> gc = (class<Inventory>)(Cls('RSQ_Glove'));
+		if (!gc)
+			return;
+		if (!mo.FindInventory(gc))
+			mo.GiveInventory(gc, 1);
+		let g = Weapon(mo.FindInventory(gc));
+		class<Inventory> mc = (class<Inventory>)(Cls('Melee_Attacks'));
+		let fw = mc ? Weapon(mo.FindInventory(mc)) : null;
+		if (!g || !fw)
+			return;
+		if (p.PendingWeapon == fw)
+			p.PendingWeapon = g;
+		if (p.ReadyWeapon == fw)
+		{
+			// BD22's fists in the hand: the glove comes up in their place (the fists' own Ready lowers them)
+			if (p.PendingWeapon == WP_NOCHANGE || p.PendingWeapon == null)
+				p.PendingWeapon = g;
+			return;
+		}
+		if (p.OffhandWeapon == fw)
+			return;
+		mo.RemoveInventory(fw);
+		fw.Destroy();
+		if (RSQ.PlayerInt(mo, 'rsq_switch_log', 0) > 0)
+			Console.Printf("RSQ fists t%d: RSQ Melee's hands are the fists (BD22's Melee_Attacks taken)", mo.Level.maptime);
+	}
+
 	override void WorldTick()
 	{
+		bool melee = MeleeFists();
 		for (int n = 0; n < MAXPLAYERS; n++)
 		{
 			if (!playeringame[n] || !players[n].mo)
 				continue;
 			let mo = players[n].mo;
+			if (melee)
+				TakeOver(mo);
 
 			// the fists weapon stays in the main hand
 			class<Inventory> mc = (class<Inventory>)(Cls('Melee_Attacks'));

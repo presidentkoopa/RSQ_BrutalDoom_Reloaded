@@ -438,6 +438,11 @@ class RSLD_Fx_Blaster : RSLD_G7Effect
 		balls.Push(m);
 		ballDmg.Push(int(Num(b ? "dmg_bers" : "dmg")));
 		if (balls.Size() > 32) { balls.Delete(0); ballDmg.Delete(0); }
+		// 3.0.5.4 (owner 2026-12-14: fist legendaries only on the main hand): the ball belongs to the fist that fired it.
+		// Untagged, its hit was handed to the hand nearest where it landed (handler.zs HandOf), often the other hand's gun.
+		let hh = RSLD.H();
+		let s = hh ? hh.PullOf(c.mo, c.hand, c.weapon, true) : null;
+		if (s && s.fx == self) { s.TagMissile(m); OnMissile(s, m); }
 		c.mo.A_StartSound("Plasma/Fire", CHAN_AUTO, CHANF_OVERLAP);
 		RSLD.Log(String.Format("Blaster: plasma ball from the %s fist (%d damage, speed %.0f), trigger held %d tics", RSLD.HandName(c.hand), ballDmg[ballDmg.Size() - 1], Num(b ? "speed_bers" : "speed"), hold[k]));
 	}
@@ -596,5 +601,45 @@ class RSLD_Fx_Imaginary : RSLD_G7Effect
 		p.range *= r;
 		if (p.index == 0) s.Log(String.Format("imaginary (silent): saw range %.0f (x%.2f), no turn / pull, LegenDoom's EEEE", p.range, r));
 		return false;
+	}
+}
+
+// 3.0.5.4 RSQ MELEE'S PUNCH AS A STRIKE (owner 2026-12-14: "melee needs to take over from bd22 and legendoompatch needs to
+// be aware of it"). With RSQ Melee's hands as the fists (rsq/fists.zs RSQ_Fists.TakeOver) a punch is Melee's own blow, not
+// a BD22 strike flying from the hand (handler.zs MeleePunch). The fists' effects that act on the strike (OnMelee: Triple
+// Threat's side hits, Blastwave, Burst, Facekicking's reflector, One Punch's line, the reach of Extended and Lunging) are
+// handed this in its place: where the fist met the body (the RSQ_GloveFist's spot, else the body's middle toward the
+// hand), turned the way the fist went, flying as BD22 VR's strike flies (RSQ_Fists.REACH a tic) and carrying the punch's
+// damage. It touches nothing and goes in 2 tics, as the strike does.
+class RSLD_GlovePunch : Actor
+{
+	Default { +NOINTERACTION; +NOBLOCKMAP; +NOSECTOR; +NOGRAVITY; +DONTSPLASH; +NOTONAUTOMAP; RenderStyle "None"; Damage 10; }
+	States { Spawn: TNT1 A 2; Stop; }
+
+	static Actor At(PlayerPawn mo, int hand, Actor inflictor, Actor victim, int damage)
+	{
+		if (!mo) return null;
+		Vector3 from = RSVR_VRHand.InVR(mo) ? (hand == RSLD.OFF ? RSVR_VRHand.OffPos(mo) : RSVR_VRHand.HandPos(mo)) : mo.pos + (0, 0, mo.Height * 0.6);
+		Vector3 at = from;
+		if (inflictor && !Weapon(inflictor)) at = inflictor.pos;	// an RSQ_GloveFist stands where the fist met the body
+		else if (victim)
+		{
+			Vector3 mid = victim.pos + (0, 0, victim.Height * 0.5);
+			Vector3 back = from - mid;
+			double bl = back.xy.Length();
+			at = bl > victim.radius ? mid + (back.xy / bl * victim.radius, 0) : mid;
+		}
+		double a = mo.angle, p = mo.pitch;
+		Vector3 d = (victim ? victim.pos + (0, 0, victim.Height * 0.5) : at) - from;
+		double len = d.Length();
+		if (len > 0.01) { a = VectorAngle(d.x, d.y); p = -asin(clamp(d.z / len, -1, 1)); }
+		let s = Actor.Spawn("RSLD_GlovePunch", at, NO_REPLACE);
+		if (!s) return null;
+		s.target = mo;
+		s.angle = a;
+		s.pitch = p;
+		s.Vel3DFromAngle(RSQ_Fists.REACH, a, p);
+		if (damage > 0) s.SetDamage(damage);
+		return s;
 	}
 }

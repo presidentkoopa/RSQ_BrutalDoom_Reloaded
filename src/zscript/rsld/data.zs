@@ -35,6 +35,10 @@ class RSLD_Data
 		// legendary while held. Drops still hand over the slot's own gun (Give); owning one of these does not count as
 		// owning it (Same is unchanged). Hand grenades stay out: they are thrown, not held.
 		"0|BrutalAxe", "0|DSweap",
+		// 3.0.5.4 (owner 2026-12-14: "melee needs to take over from bd22 and legendoompatch needs to be aware of it"): RSQ
+		// Melee's hands, the fists while it is loaded (rsq/fists.zs RSQ_Fists.TakeOver). Both gloves are copies of BD22's fists
+		// in VariantList below, so they carry the fists' own legendary (one record, kept under Melee_Attacks)
+		"0|RSQ_Glove", "0|RSQ_GloveOff",
 		"1|Flamethrower2", "1|PuristFlamethrower2", "1|FlameCannon", "1|DualFlameCannon", "1|PuristFlameCannon",
 		"2|BrutalSMG", "2|DualSMG", "2|PuristSMG", "2|MP40", "2|DualMP40", "2|PuristMP40",
 		"3|AssaultShotgun", "3|PuristAssaultShotgun", "3|Revolver", "3|PuristRevolver",
@@ -51,7 +55,7 @@ class RSLD_Data
 	// so a legendary chaingun never gave its Minigun; rig wb_wr1). The legendary still powers the whole Family.
 	static const string Same[] =
 	{
-		"Melee_Attacks", "Chain_Saw", "BrutalPistol|DualPistols|PuristPistol", "Shot_Gun|PuristShot_Gun", "SSG|PuristSSG",
+		"Melee_Attacks|RSQ_Glove|RSQ_GloveOff", "Chain_Saw", "BrutalPistol|DualPistols|PuristPistol", "Shot_Gun|PuristShot_Gun", "SSG|PuristSSG",
 		"MiniGun|PuristMiniGun", "Rocket_Launcher|PuristRocket_Launcher", "Plasma_Gun|DualPlasmaRifles|PuristPlasma_Gun",
 		"BIG_FUCKING_GUN|PuristBIG_FUCKING_GUN"
 	};
@@ -78,6 +82,7 @@ class RSLD_Data
 	// no row split all 24 rows each time. Same rows, same order, so every answer is the one the split rows gave.)
 	static const string VariantList[] =
 	{
+		"Melee_Attacks", "RSQ_Glove", "RSQ_GloveOff", "",	// 3.0.5.4: RSQ Melee's hands are the fists (Family above)
 		"BrutalPistol", "DualPistols", "PuristPistol", "",
 		"BrutalSMG", "DualSMG", "PuristSMG", "",
 		"MP40", "DualMP40", "PuristMP40", "",
@@ -142,7 +147,7 @@ class RSLD_Data
 	{
 		Array<string> l; RSLD_Data.DropGuns[s].Split(l, "|");
 		Array<string> ok;
-		for (int i = 0; i < l.Size(); i++) { class<Actor> c = l[i]; if (c) ok.Push(l[i]); }
+		for (int i = 0; i < l.Size(); i++) { class<Actor> c = l[i]; if (c && RSQ_NoSniper.HeavyAllowed(l[i])) ok.Push(l[i]); }	// 3.0.5.4: not the Devastator / Hellish / flame cannon unless rsq_extra_heavy
 		if (ok.Size() == 0) return RSLD_Data.Give[s];
 		return ok[random[rsldgun](0, ok.Size() - 1)];
 	}

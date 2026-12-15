@@ -173,7 +173,7 @@ class RSQ_Hit abstract play
 		int rad = LightRadius(gun, s);
 		if (rad > 0)
 		{
-			l.A_AttachLight('rsqhit', DynamicLight.PointLight, LightTint(s), rad, 0,
+			RSVR_FakeLights.Attach(l, 'rsqhit', DynamicLight.PointLight, LightTint(s), rad, 0,
 				DynamicLight.LF_ATTENUATE);
 			l.tics = LightTics(s);
 		}

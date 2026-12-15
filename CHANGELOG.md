@@ -825,7 +825,7 @@ the pack. It has not yet been confirmed in a headset.
   2.0.3t did.
 
 ### Shot Grenade Reach (2.0.3t)
-- Options → BD22 VR Weapons, under Shoot Thrown Grenades: **Shot Grenade Reach (m)**, 0.35 by default (12 map units,
+- Options → BD22 VR Weapons, under Shoot Thrown Grenades: **Shot Grenade Reach**, 0.35 by default (12 map units,
   as 2.0.3r), down to 0.10. It only tightens: a shot must pass this close to a thrown grenade to set it off. (BD22 VR's
   menu has no Reset All; the default is 0.35.)
 - Two fixes to shooting thrown grenades: a fast shot or projectile is now caught along its whole path through the tic
