@@ -5,3 +5,4 @@ version "4.14"
 #include "zscript/rsq/handtone.zs"
 #include "zscript/rsq/holecap.zs"
 #include "zscript/rsq/menutrim.zs"
+#include "zscript/rsq/rsmenu.zs"	// the RSQ series' tooltip panel (RSQBV_TipMenu), stamped by tools/rsmenu/gen_rsmenu.sh; never hand-edit

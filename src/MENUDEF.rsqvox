@@ -1,20 +1,21 @@
 OptionMenu "RSQ_VoxelOptions"
 {
+	Class "RSQBV_TipMenu"
 	Title "VOXELS"
-	// tip: Weapon pickups are drawn as voxels.
+	// tip: Weapon pickups are drawn in 3D. Off shows flat sprites.
 	Option "Weapons", "rsq_vox_weapons", "OnOff"
-	// tip: Ammo pickups are drawn as voxels.
+	// tip: Ammo pickups are drawn in 3D. Off shows flat sprites.
 	Option "Ammo", "rsq_vox_ammo", "OnOff"
-	// tip: Health pickups are drawn as voxels.
+	// tip: Health pickups are drawn in 3D. Off shows flat sprites.
 	Option "Health", "rsq_vox_health", "OnOff"
-	// tip: Armor pickups are drawn as voxels.
+	// tip: Armor pickups are drawn in 3D. Off shows flat sprites.
 	Option "Armor", "rsq_vox_armor", "OnOff"
-	// tip: Keys are drawn as voxels.
+	// tip: Keys are drawn in 3D. Off shows flat sprites.
 	Option "Keys", "rsq_vox_keys", "OnOff"
-	// tip: Powerups are drawn as voxels.
+	// tip: Powerups are drawn in 3D. Off shows flat sprites.
 	Option "Powerups", "rsq_vox_powerups", "OnOff"
-	// tip: Decorations are drawn as voxels.
+	// tip: Barrels, lamps, columns and other decorations are drawn in 3D. Off shows flat sprites.
 	Option "Decorations", "rsq_vox_decorations", "OnOff"
-	// tip: Spent casings are drawn as voxels.
+	// tip: Spent casings without a real casing model are drawn in 3D.
 	Option "Casings", "rsq_vox_casings", "OnOff"
 }

@@ -15,6 +15,11 @@ else:
     with open(os.path.join(here, 'VERSION')) as f:
         version = f.read().strip()
 out = os.path.join(here, 'BD22_VR-Reloaded_%s.pk3' % version)
+# The tooltip panel's text (src/language.rstips) comes from the "// tip:" lines in src/MENUDEF.*: stop if it is stale.
+sys.path.insert(0, os.path.join(here, 'tools', 'rsmenu'))
+import menutool, rstips
+if rstips.run(src, menutool, check=True):
+    sys.exit('run: python tools/rsmenu/menutool.py tips src')
 # .md3 models go in LZMA (zip method 14), as the 1.96b release did: about 30 MB instead of 50.
 # QuestZDoom 17.3 reads it (file_zip.cpp). Everything else is deflated.
 handblocks = 0

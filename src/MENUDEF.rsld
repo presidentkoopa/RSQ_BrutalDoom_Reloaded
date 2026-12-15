@@ -5,38 +5,39 @@
 
 OptionMenu "RSLD_Options"
 {
+	Class "RSQBV_TipMenu"
 	Title "LEGENDOOM x BD22 VR"
-	// tip: Opens LegenDoom's legendary info screen.
+	// tip: Opens LegenDoom's screen about your legendary powers.
 	Command "Legendary Info", "pukename LDMenuToggle", 0, 1
-	// tip: Drops the legendary effect of the gun you hold.
+	// tip: Drops the held gun's legendary power on the floor, so the gun can take a new one.
 	Command "Drop Legendary", "netevent rsld_drop", 0, 1
 	StaticText " "
-	// tip: Shows the held gun's legendary name at the top of the view.
+	// tip: Shows the held gun's legendary name at the top of your view.
 	Option "Legendary Name", "rsld_screen_name", "OnOff"
-	// tip: The off-hand copy of a legendary gun carries the legendary too.
+	// tip: A legendary gun held in your off hand carries its legendary power too.
 	Option "Off-Hand Legendary", "rsld_offhand_legendary", "OnOff"
-	// tip: Mutes LegenDoom's pickup jingles and aura sounds.
+	// tip: Mutes LegenDoom's legendary pickup jingles and the hum of legendary monsters, and brings back the game's own menu sounds.
 	Option "Mute LD Sounds", "rsld_mute_ld_sounds", "OnOff"
 	StaticText " "
 	StaticText "Drops", 1
-	// tip: Legendary guns drop only from miniboss fights.
+	// tip: With RSQ Miniboss, legendary guns drop only from Boss fights.
 	Option "Boss Fights Only", "rsld_bossfight_only", "OnOff"
-	// tip: A legendary champion outside a miniboss fight drops its legendary gun too.
+	// tip: A legendary champion met outside a Boss fight drops its legendary gun too.
 	Option "Champions Drop", "rsld_champion_drops", "OnOff"
-	// tip: A miniboss fight's tier sets how rare its legendary drop is.
+	// tip: A Boss fight's tier sets how rare its legendary drop is: higher tiers give rare guns more often.
 	Option "Rarity By Tier", "rsld_tier_rarity", "OnOff"
-	// tip: LegenDoom's Slug replaces the shotguns' primary fire only.
+	// tip: The Slug legendary turns a shotgun's main fire into a slug, and its alt fire stays as it is. Off, Slug never rolls.
 	Option "Slug Primary Only", "rsld_slug_primary", "OnOff"
 	StaticText " "
 	StaticText "Scaling", 1
-	// tip: A legendary gun hits harder as the monsters' color (World Tier) goes up. Rarer legendaries gain more.
+	// tip: A legendary gun hits harder as the monsters' color goes up. Rarer legendaries gain more.
 	Option "Scale With Color", "rsld_scale", "OnOff"
-	// tip: Extra damage a Common legendary gains for each color above Common. Epic gains twice this.
+	// tip: Extra damage a Common legendary gains for each monster color above the first (0.03 is 3%). Epic gains twice this.
 	Slider "Bonus Per Color", "rsld_scale_step", 0.0, 0.10, 0.01, 2
 	StaticText " "
 	// tip: LegenDoom's own options.
 	Submenu "LegenDoom Options", "LegenDoom"
-	// tip: Drop rules, tuning and the debug log.
+	// tip: The debug log for legendary effects.
 	Submenu "Test and Debug", "RSLD_Debug"
 }
 
@@ -49,9 +50,10 @@ OptionValue "RSLD_DebugLevel"
 
 OptionMenu "RSLD_Debug"
 {
+	Class "RSQBV_TipMenu"
 	Title "TEST AND DEBUG"
 	StaticText "Debug", 1
-	// tip: Logs what each legendary effect did.
+	// tip: Prints what each legendary effect did to the console. The most detailed setting prints much more.
 	// rsld_debug is a level (core.zs DebugLevel): 1 what each effect did, 2 every hook call too; OnOff could not reach 2
 	Option "Debug Log", "rsld_debug", "RSLD_DebugLevel"
 }
