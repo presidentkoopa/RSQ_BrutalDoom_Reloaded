@@ -5,7 +5,7 @@
 // It shipped as dead code. It now flies the shot itself, from the muzzle to the point the hitscan
 // actually landed, which WorldHitscanFired hands us as e.AttackPos and e.DamagePosition.
 //
-// RS_Ballistics' own btracer.obj at the size its cartridge calls for. Purely a look: it never
+// RSQ SlowMo's bullet model (MODELDEF.rsbullet) at the size its cartridge calls for. Purely a look: it never
 // collides, never damages, never blocks. It turns to face its own velocity, which is what
 // USEACTORPITCH / USEACTORROLL in the MODELDEF are for -- the tube lies along the flight instead
 // of wherever the gun pointed when it spawned.

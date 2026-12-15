@@ -1,13 +1,16 @@
-// 1.97 F6: the round in flight (tools/bd22_plus.py bullet). RS_Ballistics' btracer.obj,
-// one tube at eight sizes. RSBM is a 1x1 transparent lump -- a mount point that draws
+// 1.97 F6: the round in flight (tools/bd22_plus.py bullet), at eight sizes. Since 2026-12-15 (owner 15:10) it is RSQ
+// SlowMo's bullet model -- a solid round with a tracer tail, nose along +X (rsq_ubqseries SlowMo/tools/bullet/gen_bullet.py,
+// 18.2 x 1.5 units) -- in place of RS_Ballistics' btracer.obj (80 x 7 units, six crossed planes that read as a + end on).
+// Each size keeps the old streak's length and width: Scale x = old x * 80 / 18.2, y and z = old y * 7 / 1.5.
+// RSBM is a 1x1 transparent lump -- a mount point that draws
 // nothing, because GZDoom has to hang a model on a sprite frame.
 
 Model RSQ_Bullet	// pistol -- a 9mm, .45 or .38 in flight: a short thin dart
 {
 	Path "models/rsb"
-	Model 0 "btracer.obj"
-	SurfaceSkin 0 0 "btracer.png"
-	Scale 0.2500 0.2286 0.2286
+	Model 0 "bullet.obj"
+	SurfaceSkin 0 0 "bullet.png"
+	Scale 1.0989 1.0668 1.0668
 	DontCullBackfaces
 	USEACTORPITCH
 	USEACTORROLL
@@ -17,9 +20,9 @@ Model RSQ_Bullet	// pistol -- a 9mm, .45 or .38 in flight: a short thin dart
 Model RSQ_Bullet	// smg -- the same round out of a submachine gun
 {
 	Path "models/rsb"
-	Model 0 "btracer.obj"
-	SurfaceSkin 0 0 "btracer.png"
-	Scale 0.3250 0.2714 0.2714
+	Model 0 "bullet.obj"
+	SurfaceSkin 0 0 "bullet.png"
+	Scale 1.4286 1.2665 1.2665
 	DontCullBackfaces
 	USEACTORPITCH
 	USEACTORROLL
@@ -29,9 +32,9 @@ Model RSQ_Bullet	// smg -- the same round out of a submachine gun
 Model RSQ_Bullet	// intermediate -- 5.56, 7.92 Kurz: the assault-rifle streak
 {
 	Path "models/rsb"
-	Model 0 "btracer.obj"
-	SurfaceSkin 0 0 "btracer.png"
-	Scale 0.4250 0.2857 0.2857
+	Model 0 "bullet.obj"
+	SurfaceSkin 0 0 "bullet.png"
+	Scale 1.8681 1.3333 1.3333
 	DontCullBackfaces
 	USEACTORPITCH
 	USEACTORROLL
@@ -41,9 +44,9 @@ Model RSQ_Bullet	// intermediate -- 5.56, 7.92 Kurz: the assault-rifle streak
 Model RSQ_Bullet	// rifle -- full-power: 7.62, .30-06, 7.62x54R
 {
 	Path "models/rsb"
-	Model 0 "btracer.obj"
-	SurfaceSkin 0 0 "btracer.png"
-	Scale 0.5750 0.3286 0.3286
+	Model 0 "bullet.obj"
+	SurfaceSkin 0 0 "bullet.png"
+	Scale 2.5275 1.5335 1.5335
 	DontCullBackfaces
 	USEACTORPITCH
 	USEACTORROLL
@@ -53,9 +56,9 @@ Model RSQ_Bullet	// rifle -- full-power: 7.62, .30-06, 7.62x54R
 Model RSQ_Bullet	// heavy -- 9.3x74R and the extreme machine-gun look
 {
 	Path "models/rsb"
-	Model 0 "btracer.obj"
-	SurfaceSkin 0 0 "btracer.png"
-	Scale 0.7250 0.4143 0.4143
+	Model 0 "bullet.obj"
+	SurfaceSkin 0 0 "bullet.png"
+	Scale 3.1868 1.9334 1.9334
 	DontCullBackfaces
 	USEACTORPITCH
 	USEACTORROLL
@@ -65,9 +68,9 @@ Model RSQ_Bullet	// heavy -- 9.3x74R and the extreme machine-gun look
 Model RSQ_Bullet	// pellet -- one pellet of buckshot: a stub
 {
 	Path "models/rsb"
-	Model 0 "btracer.obj"
-	SurfaceSkin 0 0 "btracer.png"
-	Scale 0.1250 0.1714 0.1714
+	Model 0 "bullet.obj"
+	SurfaceSkin 0 0 "bullet.png"
+	Scale 0.5495 0.7999 0.7999
 	DontCullBackfaces
 	USEACTORPITCH
 	USEACTORROLL
@@ -77,9 +80,9 @@ Model RSQ_Bullet	// pellet -- one pellet of buckshot: a stub
 Model RSQ_Bullet	// tracer -- long and bright, the round you are meant to read
 {
 	Path "models/rsb"
-	Model 0 "btracer.obj"
-	SurfaceSkin 0 0 "btracer.png"
-	Scale 0.8000 0.4571 0.4571
+	Model 0 "bullet.obj"
+	SurfaceSkin 0 0 "bullet.png"
+	Scale 3.5165 2.1331 2.1331
 	DontCullBackfaces
 	USEACTORPITCH
 	USEACTORROLL
@@ -89,9 +92,9 @@ Model RSQ_Bullet	// tracer -- long and bright, the round you are meant to read
 Model RSQ_Bullet	// tracerheavy -- the mesh at its full authored size
 {
 	Path "models/rsb"
-	Model 0 "btracer.obj"
-	SurfaceSkin 0 0 "btracer.png"
-	Scale 1.0000 0.5571 0.5571
+	Model 0 "bullet.obj"
+	SurfaceSkin 0 0 "bullet.png"
+	Scale 4.3956 2.5998 2.5998
 	DontCullBackfaces
 	USEACTORPITCH
 	USEACTORROLL
