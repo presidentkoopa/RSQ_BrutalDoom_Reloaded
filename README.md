@@ -25,13 +25,12 @@ rate of fire. Now you hold them.
 Everything is in the [pk3/](pk3/) folder. Load, in this order:
 
 ```
-doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  1.2_BD22_VR-Reloaded_3.0.6.1.pk3
+doom2.wad  ->  brutal22test6.pk3  ->  1.2_BD22_VR-Reloaded_3.0.6.1.pk3
 ```
 
-- **Doom 2, not Freedoom.** The voxel pack names Doom 2's own sprites.
-- **Use the `02_BD22_VoxelPack.pk3` from this folder,** not the voxel pack from anywhere else. It is changed so that
-  the Voxels page decides what is drawn as a voxel; the original draws every voxel all the time. It goes with
-  `1.2_BD22_VR-Reloaded_3.0.6.1.pk3`: the older 3.0.5.3 file shows no voxels with it.
+- **Doom 2, not Freedoom.** The voxel items name Doom 2's own sprites.
+- **No voxel pack.** Since 2026-12-15 this pack carries the BD voxel pack's items itself, drawn as MD3 models made
+  from its voxels (about a quarter of the triangles, the same look). Do not load `02_BD22_VoxelPack.pk3` with it.
 - **LegenDoom 3.0** goes right after doom2. Nothing else is needed for it, and the old `LD_BD22VR_Patch.pk3` must not
   be loaded.
 - **XMVE** (files 04 to 07) is the optional monster expansion, loaded after the weapons in number order.
@@ -227,7 +226,7 @@ under `src/zscript/`, each family with its own prefix so nothing collides with B
 
 The rest of the repo:
 
-- **`pk3/`**: the release. `02_BD22_VoxelPack.pk3` (Brutal Doom's voxels for doom2's sprites), this pack, and
+- **`pk3/`**: the release: this pack and
   **XMVE**, the optional monster expansion (files 04 to 07).
 - **`ldl_patch/`**: how the LegenDoom mode was built and proven, effect by effect, with every rig log in
   `ldl_patch/evidence/` (indexed in its `EVIDENCE.md`).
