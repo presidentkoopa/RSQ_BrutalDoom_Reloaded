@@ -20,6 +20,7 @@ Newest first. The current build is in [pk3/](pk3/) as `1.2_BD22_VR-Reloaded_3.0.
   - **Fake Lights:** with RSQ Glow In The Dark's Fake Lights on, hit lights, muzzle flashes and Illuminating legendary lights become pixel halos and floor glows.
   - **Menus:** no parentheses in any option row.
   - **Grenades:** thrown like a ball (the shared throw rule).
+  - **REMA:** `pk3/03r_BD22_VR-Reloaded_3.0.6.1_REMA.pk3`, made from this release (all 8 scripts, every edit matched once); it replaces 3.0.5.3's.
 - **3.0.5.4, LegenDoom shot tests once per class** (12-14; *rig: compiles and plays MAP01 with no script errors. NOT RUN with LegenDoom loaded: the rig has no LegenDoom pk3*). With LegenDoom on, "is this missile a helper?" and "is this a melee strike?" are answered once per class instead of by searching every ancestor's name on each missile and each hit. Same answers as before; the no-damage test and the VR punch record are still read live.
 - **3.0.5.4, code-read fixes, batch 2** (12-14; *rig: compiles and plays MAP01 with no script errors; the gun swap was run with Extra Weapons off: MP40 and Devastator became the SMG and the Rocket Launcher. The break-open and grenade-launcher lines need hands, so they were not run*). The rest of the ZScript is read (all of LegenDoom mode); three small fixes:
   - **Break-open guns:** snapping the gun shut with a pair of shells in the hand drops both (one fell, the other vanished).
