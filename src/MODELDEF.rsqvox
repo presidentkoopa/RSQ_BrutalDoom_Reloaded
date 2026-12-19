@@ -2282,3 +2282,78 @@ Model RSV_Weapons
 	AngleOffset 90
 	FrameIndex WM14 B 0 0
 }
+
+// 2026-12-19 (owner 08:15: "ensure all weapon pickups and related have voxels, i do not think jerrycan for flamethrower does"):
+// pickups the BD voxel pack has no voxel for, built from their BD22 sprites with Voxel CubeKit's forge_sprite
+// (presidentkoopa/blender-cubekit; tools/voxpickups/cubekit_sprite_kvx.py, owner 08:20 "use cubekit") at one voxel a
+// sprite pixel, the BD voxel pack's style, then RSQ_UBQSeries lab/voxmd3/tools/kvx2md3.py. Scale 1. Sprites in RSQ_VoxExtra.
+
+// the flamethrower's jerrycan (Gas)
+Model RSV_Ammo
+{
+	Model 0 "models/rsqvoxmd3/rsqvox/GSLNA.md3"
+	Skin 0 "models/rsqvoxmd3/rsqvox/GSLNA.png"
+	Scale 1 1 1
+	AngleOffset 90
+	Rotating
+	Rotation-Speed 0.450045
+	FrameIndex GSLN A 0 0
+}
+
+// a box of hand grenades (GrenadeBox, HandGrenades)
+Model RSV_Ammo
+{
+	Model 0 "models/rsqvoxmd3/rsqvox/GRNDH.md3"
+	Skin 0 "models/rsqvoxmd3/rsqvox/GRNDH.png"
+	Scale 1 1 1
+	AngleOffset 90
+	Rotating
+	Rotation-Speed 0.450045
+	FrameIndex GRND H 0 0
+}
+
+// a hand grenade (GrenadeAmmo)
+Model RSV_Ammo
+{
+	Model 0 "models/rsqvoxmd3/rsqvox/GRNDI.md3"
+	Skin 0 "models/rsqvoxmd3/rsqvox/GRNDI.png"
+	Scale 1 1 1
+	AngleOffset 90
+	Rotating
+	Rotation-Speed 0.450045
+	FrameIndex GRND I 0 0
+}
+
+// sniper magazines (SniperAmmo)
+Model RSV_Ammo
+{
+	Model 0 "models/rsqvoxmd3/rsqvox/BRMGA.md3"
+	Skin 0 "models/rsqvoxmd3/rsqvox/BRMGA.png"
+	Scale 1 1 1
+	AngleOffset 90
+	Rotating
+	Rotation-Speed 0.450045
+	FrameIndex BRMG A 0 0
+}
+
+// sniper magazines (SniperAmmo)
+Model RSV_Ammo
+{
+	Model 0 "models/rsqvoxmd3/rsqvox/BRMGB.md3"
+	Skin 0 "models/rsqvoxmd3/rsqvox/BRMGB.png"
+	Scale 1 1 1
+	AngleOffset 90
+	Rotating
+	Rotation-Speed 0.450045
+	FrameIndex BRMG B 0 0
+}
+
+// the Silvergun (BrutalRevolver)
+Model RSV_Weapons
+{
+	Model 0 "models/rsqvoxmd3/rsqvox/RVMPA.md3"
+	Skin 0 "models/rsqvoxmd3/rsqvox/RVMPA.png"
+	Scale 1 1 1
+	AngleOffset 90
+	FrameIndex RVMP A 0 0
+}
