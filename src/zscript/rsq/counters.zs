@@ -401,6 +401,8 @@ class RSQ_Counters : EventHandler
 	// down since its last tic as shots -- so its "last tic" goes down with them.
 	const GUN_MINIGUN = 8;			// GUN[]'s Minigun (a static function cannot read the static array on 17.3)
 	const GUN_FLAMER = 1;			// 2.0.6c: GUN[]'s Flamethrower2
+	const GUN_MG42 = 0;			// 3.0.6.3: GUN[]'s MG42
+	const GUN_MG = 3;			// 3.0.6.3: GUN[]'s Machinegun
 	static void OffFill(PlayerPawn mo)
 	{
 		OffFillGun(mo, 'MinigunAmmoOff', 'RSQ_MinigunAmmo', 'RSQ_Lent_Minigun', GUN_MINIGUN, 200);
@@ -519,6 +521,22 @@ class RSQ_OffFillMinigun : RSR_Call
 
 // 2.0.6c: the off-hand Flamethrower's Reload gives this (DECORATE.rsqdualfl RSQ_Off_Flamethrower2): its canister, RSQ_GasOff,
 // tops up from the Gas pouch the two hands share (RSQ_Counters.OffFillGun)
+// 3.0.6.3: the off-hand MG42's and Machinegun's Reload give these (DECORATE.rsqxdual): their magazine tops up from Clip2
+class RSQ_OffFillMG42 : RSR_Call
+{
+	override void Called(PlayerPawn mo, RSR_State s)
+	{
+		RSQ_Counters.OffFillGun(mo, 'MG42AmmoOff', 'Clip2', 'RSQ_Lent_MG42', RSQ_Counters.GUN_MG42, 100);
+	}
+}
+class RSQ_OffFillMachinegun : RSR_Call
+{
+	override void Called(PlayerPawn mo, RSR_State s)
+	{
+		RSQ_Counters.OffFillGun(mo, 'MachinegunAmmoOff', 'Clip2', 'RSQ_Lent_Machinegun', RSQ_Counters.GUN_MG, 100);
+	}
+}
+
 class RSQ_OffFillFlamethrower2 : RSR_Call
 {
 	override void Called(PlayerPawn mo, RSR_State s)

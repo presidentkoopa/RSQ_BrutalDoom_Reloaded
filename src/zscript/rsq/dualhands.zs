@@ -107,6 +107,10 @@ class RSQ_DualHands : EventHandler
 					label = firing ? "DFbxSqzM" : "DFbxTrgM";
 				if (i == 5)	// batch 2: BrutalSMG
 					label = firing ? "DFbxSqzS" : "DFbxTrgS";
+				if (i == 22)	// 3.0.6.3 (owner 12-19, dual Sniper): its r9 FBX hand (hands.zs DFbxTrgSni, MODELDEF.rsqdual)
+					label = firing ? "DFbxSqzSni" : "DFbxTrgSni";
+				if (i == 27)	// 3.0.6.3 (owner 12-19, dual Machinegun): its r10 FBX hand (hands.zs DFbxTrgMGun)
+					label = firing ? "DFbxSqzMGun" : "DFbxTrgMGun";
 			}
 		}
 		if (label == "")

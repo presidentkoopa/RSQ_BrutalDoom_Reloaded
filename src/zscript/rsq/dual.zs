@@ -10,7 +10,7 @@
 // (1.16) and so is reloading (1.17 flick).
 class RSQ_Dual : EventHandler
 {
-	const MAXGUNS = 14;		// RSQ_DualTable.COUNT (2.0.5e: 13, the Minigun; 2.0.6c: 14, the Flamethrower)
+	const MAXGUNS = 19;		// RSQ_DualTable.COUNT (2.0.5e: 13, the Minigun; 2.0.6c: 14, the Flamethrower; 3.0.6.3: 19, MG42, Machinegun, Sniper, Rocket and Grenade Launchers)
 	bool had[MAXPLAYERS][MAXGUNS];	// owned the gun last tic (a pickup now is a second one)
 	bool forcedNoAuto[MAXPLAYERS];	// 1.21: NoAutoReload is ours while two guns are out
 
@@ -212,6 +212,24 @@ class RSQ_Dual : EventHandler
 				a.Owner.SetInventory(o, cm);
 			}
 		}
+		// 3.0.6.3: the same for the Grenade Launcher's loaded round and the Sniper's bolt (each hand has its own tokens)
+		if (a.Owner && (a is 'GrenadeLauncher') && (b is 'GrenadeLauncher'))
+		{
+			SwapToken(a.Owner, 'GLLoaded', 'GLLoadedOff');
+			SwapToken(a.Owner, 'GLReloadToken', 'GLReloadTokenOff');
+		}
+		if (a.Owner && (a is 'Sniper') && (b is 'Sniper'))
+			SwapToken(a.Owner, 'SniperReloadToken', 'SniperReloadTokenOff');
+	}
+
+	static void SwapToken(Actor who, Name mn, Name on)
+	{
+		class<Inventory> m = mn, o = on;
+		if (!who || !m || !o)
+			return;
+		int cm = who.CountInv(m), co = who.CountInv(o);
+		who.SetInventory(m, co);
+		who.SetInventory(o, cm);
 	}
 
 	static Weapon EmptyHandOf(PlayerPawn mo, bool off)

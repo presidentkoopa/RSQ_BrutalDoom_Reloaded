@@ -534,3 +534,27 @@ Model HellishMissileLauncher
 	FrameIndex RQVF A 0 0	// HellishMissileLauncher, finger on the trigger
 	FrameIndex RQVF B 0 1	// HellishMissileLauncher, squeezed
 }
+
+// 3.0.6.3 (owner 12-19, dual Sniper): Sniper (row 22), dual wield holds the FBX gun hand of its one-hand fit (MODELDEF.rsq r9 port)
+Model Sniper
+{
+	Path "models/rsq/fbx"
+	Model 0 "fbx_r9_Sniper_R.md3"
+	Skin 0 "fbx_hand.png"
+	Scale -1.0 1.0 1.0
+	Offset 0.0 -24.0 -10.0
+	FrameIndex RQFN A 0 0	// Sniper, finger on the trigger
+	FrameIndex RQFN B 0 1	// Sniper, squeezed
+}
+
+// 3.0.6.3 (owner 12-19, dual Machinegun): Machinegun (row 27), dual wield holds the FBX gun hand of its one-hand fit (MODELDEF.rsq r10 port)
+Model Machinegun
+{
+	Path "models/rsq/fbx"
+	Model 0 "fbx_hv_Machinegun_R.md3"
+	Skin 0 "fbx_hand.png"
+	Scale -1.0 1.0 1.0
+	Offset 0.0 -24.0 -10.0
+	FrameIndex RQV2 A 0 0	// Machinegun, finger on the trigger
+	FrameIndex RQV2 B 0 1	// Machinegun, squeezed
+}

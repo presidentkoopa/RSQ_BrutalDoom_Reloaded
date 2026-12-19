@@ -54,7 +54,8 @@ class RSQ_NoSniper : EventHandler
 	clearscope static bool IsHeavy(Name n)	// (named here: a static function cannot read a static array on 17.3)
 	{
 		return n == 'Devastator' || n == 'PuristDevastator' || n == 'HellishMissileLauncher' || n == 'PuristHellishMissileLauncher'
-			|| n == 'FlameCannon' || n == 'PuristFlameCannon' || n == 'DualFlameCannon';
+			|| n == 'FlameCannon' || n == 'PuristFlameCannon' || n == 'DualFlameCannon'
+			|| n == 'IncendiaryLauncher' || n == 'PuristIncendiaryLauncher';	// 3.0.6.3 (owner 12-19: "re-hide incendiary launcher")
 	}
 	// may BD22 VR hand out gun n at all? (false only for a heavy gun with rsq_extra_heavy off)
 	clearscope static bool HeavyAllowed(Name n)

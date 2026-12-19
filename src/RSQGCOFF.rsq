@@ -16,6 +16,11 @@ RSQ_Off_BrutalRevolver
 RSQ_Off_BrutalAxe
 RSQ_Off_Minigun
 RSQ_Off_Flamethrower2
+RSQ_Off_Sniper
+RSQ_Off_Rocket_Launcher
+RSQ_Off_GrenadeLauncher
+RSQ_Off_MG42
+RSQ_Off_Machinegun
 BrutalPistol
 REVOLVER
 BrutalRevolver

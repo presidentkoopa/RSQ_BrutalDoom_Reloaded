@@ -12,8 +12,8 @@ nosave int rsq_ballistics = 2;	// 1.97 F5: 0 Stock (BD22), 1 Low, 2 Max; 2.0.4j 
 nosave int rsq_ballistics_cfg = 0;	// 2.0.4j: 1 once a config saved under the old default (Stock) has been moved to Low (ballistics.zs WorldLoaded)	// enhanced impacts and projectile trails (server: they use playsim random)
 // (2026-12-12: rsq_punch and rsq_punch_use, the VR punch and its switch use, went: the VR punch is RSQ Melee's, rsvr/yield.zs)
 user bool rsq_no_trigger_punch = true;	// 2.0.3y (owner 11-06): in VR, BD22's fists throw no canned punch on trigger / alt fire; swing to punch (fists.zs RSQ_NoTrigPunch)
-nosave bool rsq_extra_weapons = true;	// cheats also give the MP40, MG42, incendiary launcher (zscript/nosniper); the three below only with rsq_extra_heavy
-nosave bool rsq_extra_heavy = false;	// 3.0.5.4 (owner 12-14 14:54, "just disable them"): Devastator, Hellish missile launcher, flame cannon. Off: never handed out (cheats, LegenDoom drops); their spawns are their stand-ins
+nosave bool rsq_extra_weapons = true;	// cheats also give the MP40, MG42 (zscript/nosniper); the three below only with rsq_extra_heavy
+nosave bool rsq_extra_heavy = false;	// 3.0.5.4 (owner 12-14 14:54, "just disable them"): Devastator, Hellish missile launcher, flame cannon, (3.0.6.3) incendiary launcher. Off: never handed out (cheats, LegenDoom drops); their spawns are their stand-ins
 user int rsr_grab_with = 2;		// 1.17 Grab ammo with: 0 off trigger, 1 off grip (1.14 rule), 2 Use key (only while a reload has the hand)
 user bool rsq_flick = true;		// 1.17 Flick to reload: a gun in each hand, snap a barrel down to reload that gun (zscript/rsq/flick.zs)
 user int rsq_reload_gesture = 1;	// 2.0.5e (owner 2026-11-22, House of the Dead): Reload Gesture -- 0 Point Off-Screen + Trigger, 1 Flick (old) (zscript/rsq/flick.zs)

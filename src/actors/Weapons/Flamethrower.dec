@@ -5,6 +5,13 @@ ACTOR Flamethrower2 : BrutalWeapon
 	Inventory.ForbiddenTo ""
 	Weapon.AmmoType "Gas"
 	Weapon.AmmoUse 1
+	// posefix (2026-12-19, owner: "the flamethrower to be picked up with 0 ammo in the mainhand, it can only be fired after
+	// selected by the offhand via the wheel"): picking the Flamethrower up gives one canister's worth of Gas (100, counters.zs
+	// CAP[]). BD22 gave 0 (no AmmoGive): its maps place the Flamethrower2 itself (BDWeaponSpawner SpawnFLamethrower, the
+	// Flamethrower replacement state) and only FlameThrowerSpawner's Pickup added Gas 300. The off-hand copy comes loaded
+	// (dual.zs GiveCopy: RSQ_GasOff 100), so the off hand could fire while the main hand's canister topped up from an
+	// empty pouch (RealTick) and sat in ReadyDry. As the Minigun (Minigun.dec: AmmoGive 200). The copy keeps AmmoGive1 0.
+	Weapon.AmmoGive 100
 	Weapon.SelectionOrder 3300
 	-WEAPON.NOALERT
 	+WEAPON.EXPLOSIVE
