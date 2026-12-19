@@ -2288,7 +2288,8 @@ Model RSV_Weapons
 // (presidentkoopa/blender-cubekit; tools/voxpickups/cubekit_sprite_kvx.py, owner 08:20 "use cubekit") at one voxel a
 // sprite pixel, the BD voxel pack's style, then RSQ_UBQSeries lab/voxmd3/tools/kvx2md3.py. Scale 1. Sprites in RSQ_VoxExtra.
 
-// the flamethrower's jerrycan (Gas)
+// the flamethrower's jerrycan (Gas). 3.0.6.9: a CubeKit DESIGN (tools/voxpickups/designs/jerrycan.py: bevelled body,
+// pressed X, rim, red stripe, rusty foot, handles, spout; 8 flat colours), not the sprite pushed out
 Model RSV_Ammo
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/GSLNA.md3"
