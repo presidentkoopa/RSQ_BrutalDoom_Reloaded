@@ -408,8 +408,28 @@ class RSLD_GunBind : Inventory
 	{
 		while (lgLvl.Size() < lgGun.Size()) lgLvl.Push(0);
 		while (lgMtr.Size() < lgGun.Size()) lgMtr.Push(0);
-		if (splitVer >= 1) return;
-		splitVer = 1;
+		if (splitVer >= 2) return;
+		// 3.0.6.6 (2026-12-19): THE MACHINEGUN HAS ITS OWN RECORD (data.zs VariantList). A save from before kept its legendary
+		// under the MG42's name. Who carries a Machinegun and no MG42 can only have bought it for the Machinegun: the record
+		// (each hand's) takes the Machinegun's name. Who carries both keeps it on the MG42 (which gun it was bought for is not
+		// recorded).
+		if (splitVer == 1)
+		{
+			splitVer = 2;
+			if (owner && owner.FindInventory("Machinegun") && !owner.FindInventory("MG42") && !owner.FindInventory("PuristMG42"))
+			{
+				for (int i = 0; i < lgGun.Size(); i++)
+				{
+					Name to = lgGun[i] == 'MG42' ? 'Machinegun' : (lgGun[i] == 'RSQ_Off_MG42' ? 'RSQ_Off_Machinegun' : 'None');
+					if (to == 'None') continue;
+					bool have = false;
+					for (int j = 0; j < lgGun.Size(); j++) if (lgGun[j] == to) have = true;
+					if (!have) lgGun[i] = to;
+				}
+			}
+			return;
+		}
+		splitVer = 2;	// a save from before the split, or a new record: the split below, and no MG42 record to move (the kiosk never sold a second Machinegun legendary before the split)
 		int n = lgGun.Size();
 		for (int i = 0; i < n; i++)
 		{

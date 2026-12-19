@@ -156,6 +156,19 @@ class RSLD_KioskService : Service
 				if (r + d <= 2) { e = RSLD_KioskGuns.PickNew(s, r + d, used, gn); if (e != "") { r += d; break; } }
 			}
 			if (e == "") break;
+			// BD22 VR'S OWN SEVEN EFFECTS CAN BE BOUGHT (bug fix 3.0.6.6, 2026-12-19, RSQ_UBQSeries design/ECONOMY.md 7.2, owner:
+			// "Kiosk"): NEW_EFFECTS.md and rsld_new_chance say they roll on "legendary drops and kiosk offers", but only the old
+			// slot-only Roll above asked RSLD_NewFx.Maybe; this gun path (the one RSQ Miniboss uses since "guns.v") never did, and
+			// with the kiosk the only source of legendaries none of the seven could be had. As a drop does (pickup.zs): with
+			// rsld_new_chance %, one of ours that rolls at this rarity on this slot instead, when it is not offered on this gun
+			// already and the roll rule lets it on this gun.
+			string ne = RSLD_NewFx.Maybe(s, r, e);
+			if (!(ne ~== e))
+			{
+				bool dup = false;
+				for (int u = 0; u < used.Size() && !dup; u++) dup = used[u] ~== ne;
+				if (!dup && RSLD_Reroll.Fits(ne, Name(gn))) e = ne;
+			}
 			used.Push(e);
 			res = res .. (made ? ";" : "") .. String.Format("%d|%d|%s|%s", s, r, e, gn);
 			made++;

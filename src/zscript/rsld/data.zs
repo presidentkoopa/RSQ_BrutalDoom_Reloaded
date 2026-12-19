@@ -92,7 +92,7 @@ class RSLD_Data
 		"SSG", "PuristSSG", "",
 		"MiniGun", "PuristMiniGun", "",
 		"Rifle", "DualRifles", "PuristRifle", "",
-		"MG42", "PuristMG42", "Machinegun", "",
+		"MG42", "PuristMG42", "",	// 3.0.6.6 (2026-12-19, RSQ_UBQSeries design/ECONOMY.md 7.3): the Machinegun was in this row, so it read and wrote the MG42's legendary while the kiosk sold it as its own gun (RSLD_KioskGuns.Types "5|Machinegun"). It is in no row now: its own record (RSLD_GunBind.Norm moves an MG42 record a save holds for it)
 		"Sniper", "PuristSniper", "",
 		"Rocket_Launcher", "PuristRocket_Launcher", "",
 		"GrenadeLauncher", "PuristGrenadeLauncher", "",
