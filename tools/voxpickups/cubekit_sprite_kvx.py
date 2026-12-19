@@ -28,6 +28,8 @@ ap.add_argument('--maxd', type=int, default=0, help='no thicker than this many v
 ap.add_argument('--centre', action='store_true', help='pivot at the middle, not the bottom (a thing whose sprite hangs centred: the axe in a wall)')
 ap.add_argument('--colours', type=int, default=0, help="CubeKit's colour cut: the sprite's noisy shading to this many flat colours, as the pack's hand-made voxels")
 ap.add_argument('--times', type=int, default=0, help="CubeKit's Scale2x passes: 1 = two voxels a sprite pixel (MODELDEF Scale 0.5), for a pickup whose pack relative is that fine (BD22's revolver)")
+ap.add_argument('--mask', help="CubeKit part mask: a picture the sprite's size, flat colours naming parts")
+ap.add_argument('--parts', help='part colours and roundness: "r,g,b=name:round;..." (each part rounded on its own, as the pack builds a barrel round and a grip flat)')
 ap.add_argument('--preview')
 a = ap.parse_args()
 sys.path.insert(0, a.cubekit)
@@ -35,7 +37,16 @@ sys.path.insert(0, a.fftools)
 import forge, forge_sprite          # noqa: E402  (blender-cubekit; no Blender needed)
 from kvx import Kvx                 # noqa: E402  (RSQ_UBQSeries FlashFlare/tools)
 
-m = forge_sprite.model(a.sprite, 'pickup', round=a.round, times=a.times, flip=a.flip, colours=a.colours or None)
+parts, rnd = None, a.round
+if a.parts:
+    parts, rnd = {}, {'body': a.round}
+    for item in a.parts.split(';'):
+        c, rest = item.split('=')
+        name, r = rest.split(':')
+        parts[tuple(int(v) for v in c.split(','))] = name
+        rnd[name] = float(r)
+m = forge_sprite.model(a.sprite, 'pickup', round=rnd, times=a.times, flip=a.flip, colours=a.colours or None,
+                       part_mask=a.mask, parts=parts)
 F = forge.FINE
 vox = {}
 for cell, v in m.full.items():

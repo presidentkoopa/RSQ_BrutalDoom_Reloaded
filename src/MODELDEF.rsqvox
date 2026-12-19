@@ -2353,7 +2353,7 @@ Model RSV_Weapons
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/RVMPA.md3"
 	Skin 0 "models/rsqvoxmd3/rsqvox/RVMPA.png"
-	Scale 1 1 1
+	Scale 0.5 0.5 0.5	// 3.0.6.12: two voxels a sprite pixel (CubeKit Scale2x), every sprite colour kept, as dense as the pack's revolver
 	AngleOffset 90
 	FrameIndex RVMP A 0 0
 }
@@ -2364,7 +2364,7 @@ Model RSV_Weapons
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/AXETA.md3"
 	Skin 0 "models/rsqvoxmd3/rsqvox/AXETA.png"
-	Scale 1 1 1
+	Scale 0.5 0.5 0.5	// 3.0.6.12: two voxels a sprite pixel (CubeKit Scale2x), every sprite colour kept, as dense as the pack's revolver
 	AngleOffset 180	// 3.0.6.11: the head the sprite's way round (rig 3.0.6.10: 90 stood it side-on)
 	FrameIndex AXEW A 0 0
 }
