@@ -840,7 +840,7 @@ ACTOR BrutalAxeOnWall: CustomInventory
 		TNT1 A 0 A_ChangeFlag("SHOOTABLE",0)
 		TNT1 A 0 A_ChangeFlag("NOGRAVITY",0)
 		TNT1 A 0 ThrustThingZ(0,10,0,1)
-		AXET A 2 A_CheckFloor("SpawnAxe")
+		AXEW A 2 A_CheckFloor("SpawnAxe")	// 3.0.6.8: AXEW = AXET A's pictures under its own name, so only the axe in a wall wears its voxel (the thrown axe spins through AXET A-H)
 		wait
 	SpawnAxe:
 		AXEG A 0 A_SpawnItem ("Sparks", 0)
@@ -848,8 +848,8 @@ ACTOR BrutalAxeOnWall: CustomInventory
 		TNT1 A 1 A_spawnItem("BrutalAxe")
 		stop
 	 Spawn:
-		AXET A 1
-		AXET A -1
+		AXEW A 1
+		AXEW A -1
 		Stop
 	// 2.0.4r THE AXE POOL (owner 2026-11-12): the axe stuck in a wall is one axe, like the floor axe: +1, refused at 10
 	// (AMMO FULL). (2.0.3j's main-hand / off-hand rule is gone with the two separate axes.)

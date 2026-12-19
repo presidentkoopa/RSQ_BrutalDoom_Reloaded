@@ -14,7 +14,7 @@ which RSQ_UBQSeries lab/voxmd3/tools/kvx2md3.py turns into the MD3 + atlas MODEL
 Also writes the 16 x 16 palette skin and a preview, as gen_sprite_kvx.py.
 
     python3 -I tools/voxpickups/cubekit_sprite_kvx.py <blender-cubekit> <FlashFlare/tools> <sprite.png> <out.kvx> <skin.png> \
-        [--round R] [--box] [--flip] [--preview preview.png]
+        [--round R] [--box] [--maxd N] [--centre] [--flip] [--preview preview.png]
 """
 import argparse, sys
 from PIL import Image
@@ -24,6 +24,8 @@ ap.add_argument('cubekit'); ap.add_argument('fftools'); ap.add_argument('sprite'
 ap.add_argument('--round', type=float, default=0.5)
 ap.add_argument('--flip', action='store_true')
 ap.add_argument('--box', action='store_true', help='square sides: each column as deep as its deepest point (boxes, cans)')
+ap.add_argument('--maxd', type=int, default=0, help='no thicker than this many voxels (a blade, a thin handle)')
+ap.add_argument('--centre', action='store_true', help='pivot at the middle, not the bottom (a thing whose sprite hangs centred: the axe in a wall)')
 ap.add_argument('--preview')
 a = ap.parse_args()
 sys.path.insert(0, a.cubekit)
@@ -52,6 +54,9 @@ if a.box:
     for (x, y, z), c in vox.items():
         col.setdefault((x, z), c)
     vox = {(x, y, z): c for (x, z), c in col.items() for y in range(deep[x][0], deep[x][1] + 1)}
+if a.maxd:
+    ys0 = [p[1] for p in vox]; mid = (min(ys0) + max(ys0) + 1) / 2.0
+    vox = {p: c for p, c in vox.items() if abs(p[1] + 0.5 - mid) <= a.maxd / 2.0}
 xs = [p[0] for p in vox]; ys = [p[1] for p in vox]; zs = [p[2] for p in vox]
 x0, y0, z0, z1 = min(xs), min(ys), min(zs), max(zs)
 W, D, H = max(xs) - x0 + 1, max(ys) - y0 + 1, z1 - z0 + 1
@@ -67,7 +72,7 @@ kv.size = (W, D, H)
 for (x, y, z), c in vox.items():
     kv.vox[(x - x0, y - y0, z1 - z)] = idx[c]          # KVX z runs down
 kv.pal = [(qpal[i * 3] >> 2, qpal[i * 3 + 1] >> 2, qpal[i * 3 + 2] >> 2) for i in range(254)] + [(0, 0, 0)] * 2
-kv.pivot = (W / 2.0, D / 2.0, float(H))                 # bottom centre, as every BD voxel pack voxel
+kv.pivot = (W / 2.0, D / 2.0, H / 2.0 if a.centre else float(H))   # bottom centre, as every BD voxel pack voxel (--centre: middle)
 kv.write(a.out)
 sk = Image.new('RGB', (16, 16)); sk.putdata([tuple((c << 2) | (c >> 4) for c in rgb) for rgb in kv.pal]); sk.save(a.skin)
 print('%s: CubeKit forge_sprite (round %.2f, one voxel a pixel): %d x %d x %d, %d filled' % (a.out, a.round, W, D, H, len(kv.vox)))

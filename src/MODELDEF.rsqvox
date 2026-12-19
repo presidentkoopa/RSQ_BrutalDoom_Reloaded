@@ -2357,3 +2357,14 @@ Model RSV_Weapons
 	AngleOffset 90
 	FrameIndex RVMP A 0 0
 }
+
+// 3.0.6.8 (owner 08:26: "axe in wall please"): the axe stuck in a wall (BrutalAxeOnWall, AXEW A = BD22's AXET A side
+// view AXETA3A7, 64 x 46), CubeKit forge_sprite, no thicker than 4, pivot in its middle as the sprite hangs. Not rotating.
+Model RSV_Weapons
+{
+	Model 0 "models/rsqvoxmd3/rsqvox/AXETA.md3"
+	Skin 0 "models/rsqvoxmd3/rsqvox/AXETA.png"
+	Scale 1 1 1
+	AngleOffset 90
+	FrameIndex AXEW A 0 0
+}
