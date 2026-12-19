@@ -100,6 +100,35 @@ grips) in whole voxels, and painting by a test in voxel units. With it, a grenad
 axe were designed, built and checked in under an hour. **CubeKit should have** these in the Forge: `capsule(a, b, r)`
 (segment between any two points) and a voxel-unit mode (`Model(unit='quarter')`) so a design never multiplies by V.
 
+### 14. The owner rejected the clean designs: the pack's look is the sprite's PAINTING, not a clean shape
+3.0.6.9-3.0.6.10 shipped hand-built designs in a few flat colours. The owner: "WHAT THE FUCK IS ALL OF THIS WORTHLESS
+SHIT". Studied up close (rendered big, counted), the pack's revolver is 62 x 12 x 38 voxels in 35 colours: the sprite's
+own shading, black outlines and bright highlights carried into a solid, at about three voxels a world unit. A flat-colour
+design reads as a toy beside that. Lessons 2 and 12 were wrong about colour: **keep every colour of the art**; what has
+to change is the density and the shape, not the palette. Render the reference big and count its colours before choosing.
+
+### 15. What matches the pack: density x2, every colour, depth per part
+`forge_sprite` with `times=1` (Scale2x once: two voxels a sprite pixel, MODELDEF Scale 0.5), no colour cut, and a part
+mask so each part gets its own roundness (the Silvergun: barrel 0.9, cylinder 0.7, frame 0.35, grip 0.4). Beside the
+pack's revolver it reads as the same kind of model. **CubeKit should have** a part mask made from rectangles in the
+design file (no extra picture to paint), and per-part depth caps.
+
+### 16. A tiny sprite needs a designed shape, painted with the sprite
+A 16-pixel sprite (the jerrycan, the magazines) pushed out at any density is a slab: there is no shape in it. What
+worked (`cubekit_paint_kvx.py`): the design gives the shape and its relief (ribs, rims, bevels), the sprite gives every
+colour, each voxel taking the pixel it projects onto times its design colour's brightness; an accent the sprite is too
+small to hold (the magazines' brass) stays the design's. **CubeKit should have** "paint from picture" as a Forge step.
+
+### 17. Light it for the game's floors
+In game the grenades and magazines were black lumps on Doom's dark floors, where the pack's pickups carry lighter top
+edges. `voxlight.py`: lift the colours (x1.45) and lighten every voxel with nothing above it (x1.25-1.35); too much
+blows out brass. **CubeKit should have** baked top light as an export option, checked in the engine in a dark room.
+
+### 18. Iterate while the owner is away; never sit idle
+The owner authorized hours of refinement and left. One pass per pickup shipped, then an hour and a half went by with
+nothing but reminder check-ins. Every idle stretch should be a refinement pass: rebuild, render beside the reference,
+check in game, fix the worst thing, repeat.
+
 ## Suggestions for CubeKit (anything that would make it better, toward full HUD models)
 
 The owner: "suggest absolutely anything for cubekit to make it a better tool, eventually i'd like it to make full hud
