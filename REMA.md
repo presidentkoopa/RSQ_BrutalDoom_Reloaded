@@ -15,8 +15,8 @@ you hold. Nothing in the release pk3 changes for that. Three things do it:
 ## Load order
 
 ```
-doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  1.2_BD22_VR-Reloaded_3.0.6.15.pk3
-           ->  03r_BD22_VR-Reloaded_3.0.6.15_REMA.pk3  ->  (XMVE 04-07, optional)  ->  RS_Avatar.pk3
+doom2.wad  ->  brutal22test6.pk3  ->  02_BD22_VoxelPack.pk3  ->  1.2_BD22_VR-Reloaded_3.0.6.16.pk3
+           ->  03r_BD22_VR-Reloaded_3.0.6.16_REMA.pk3  ->  (XMVE 04-07, optional)  ->  RS_Avatar.pk3
 ```
 
 With these settings (once; they are saved): `+vr_weapons_world 1 +vr_avatar_ownbody 1 +vr_body 2 +rsq_hands 0`.
@@ -34,6 +34,10 @@ python tools/rema/make_rema_compat.py pk3/03_BD22_VR-Reloaded_<v>.pk3 pk3/03r_BD
 Every edit must match exactly once, or it refuses and writes nothing: then a script it edits has changed and the edit
 needs a look. The edits are the ones the owner approved in his headset on 2026-11-13 (with 2.0.4v), from UZDXREMA
 `tools/claude_bridge/scripts/rsq_rema_tables.py`.
+
+## 3.0.6.16 (2026-12-19)
+
+- All 8 scripts patched from the 3.0.6.16 release pk3; every edit matched once (none of them changed).
 
 ## 3.0.6.15 (2026-12-19)
 
