@@ -2,7 +2,7 @@
 
 <h1 align="center"><img src="renders/readme/title_3043.gif" alt="BD22 VR Reloaded"></h1>
 
-<p align="center"><b>Brutal Doom v22 in VR. Version 3.0.6.12.</b></p>
+<p align="center"><b>Brutal Doom v22 in VR. Version 3.0.6.13.</b></p>
 
 Project conceptualized, directed and coordinated by **PresidentKoopa**. All coding done by
 agentic **Claude**.
@@ -25,7 +25,7 @@ rate of fire. Now you hold them.
 Everything is in the [pk3/](pk3/) folder. Load, in this order:
 
 ```
-doom2.wad  ->  brutal22test6.pk3  ->  1.2_BD22_VR-Reloaded_3.0.6.12.pk3
+doom2.wad  ->  brutal22test6.pk3  ->  1.2_BD22_VR-Reloaded_3.0.6.13.pk3
 ```
 
 - **Doom 2, not Freedoom.** The voxel items name Doom 2's own sprites.
@@ -38,9 +38,9 @@ doom2.wad  ->  brutal22test6.pk3  ->  1.2_BD22_VR-Reloaded_3.0.6.12.pk3
   [RSQ UBQ Series](https://github.com/presidentkoopa/RSQ_UBQSeries), not from this repo. Load its packs after the
   weapons. This pack finds each one by name and needs none of them
   ([With the rest of the Series](#with-the-rest-of-the-series)).
-- **On REMA** (guns in the world, in RS Avatar's hands): add `03r_BD22_VR-Reloaded_3.0.6.12_REMA.pk3` right after the
+- **On REMA** (guns in the world, in RS Avatar's hands): add `03r_BD22_VR-Reloaded_3.0.6.13_REMA.pk3` right after the
   weapons, and RS Avatar last. REMA only. See [REMA.md](REMA.md).
-- **Build it yourself:** `python build.py` zips `src/` into `BD22_VR-Reloaded_<VERSION>.pk3` (VERSION says 3.0.6.12;
+- **Build it yourself:** `python build.py` zips `src/` into `BD22_VR-Reloaded_<VERSION>.pk3` (VERSION says 3.0.6.13;
   the models go in LZMA, about 40 MB).
 
 <p align="center"><img src="renders/readme/divider.png" alt=""></p>

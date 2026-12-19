@@ -2293,7 +2293,7 @@ Model RSV_Ammo
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/GSLNA.md3"
 	Skin 0 "models/rsqvoxmd3/rsqvox/GSLNA.png"
-	Scale 1 1 1
+	Scale 0.5 0.5 0.5	// 3.0.6.13: two voxels a sprite pixel, the pack's density
 	AngleOffset 90
 	Rotating
 	Rotation-Speed 0.450045
@@ -2305,7 +2305,7 @@ Model RSV_Ammo
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/GRNDH.md3"
 	Skin 0 "models/rsqvoxmd3/rsqvox/GRNDH.png"
-	Scale 1 1 1
+	Scale 0.5 0.5 0.5	// 3.0.6.13: two voxels a sprite pixel, the pack's density
 	AngleOffset 90
 	Rotating
 	Rotation-Speed 0.450045
@@ -2317,7 +2317,7 @@ Model RSV_Ammo
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/GRNDI.md3"
 	Skin 0 "models/rsqvoxmd3/rsqvox/GRNDI.png"
-	Scale 1 1 1
+	Scale 0.5 0.5 0.5	// 3.0.6.13: two voxels a sprite pixel, the pack's density
 	AngleOffset 90
 	Rotating
 	Rotation-Speed 0.450045
@@ -2329,7 +2329,7 @@ Model RSV_Ammo
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/BRMGA.md3"
 	Skin 0 "models/rsqvoxmd3/rsqvox/BRMGA.png"
-	Scale 1 1 1
+	Scale 0.5 0.5 0.5	// 3.0.6.13: two voxels a sprite pixel, the pack's density
 	AngleOffset 90
 	Rotating
 	Rotation-Speed 0.450045
@@ -2341,7 +2341,7 @@ Model RSV_Ammo
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/BRMGB.md3"
 	Skin 0 "models/rsqvoxmd3/rsqvox/BRMGB.png"
-	Scale 1 1 1
+	Scale 0.5 0.5 0.5	// 3.0.6.13: two voxels a sprite pixel, the pack's density
 	AngleOffset 90
 	Rotating
 	Rotation-Speed 0.450045
