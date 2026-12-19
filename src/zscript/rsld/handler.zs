@@ -1422,7 +1422,7 @@ class RSLD_Handler : EventHandler
 	void SetGunLegendary(PlayerPawn p, Name gun, int s, string eff, int rar, int hold = 0, int lvl = 0, int mtr = 0)
 	{
 		if (!p || s < 0 || s > 8) return;
-		Name base = RSLD_Data.BaseGun(gun);
+		Name base = RSLD_GunBind.Key(gun);	// split by hand (2026-12-19): an off-hand copy's name keeps its own record
 		let b = RSLD_GunBind.Get(p, eff != "");
 		if (eff == "")
 		{

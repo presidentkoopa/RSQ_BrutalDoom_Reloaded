@@ -1,9 +1,10 @@
 // LD mode: EVERY GUN ITS OWN LEGENDARY -- the public calls (lane L1, owner 2026-12-07: "every gun can carry a legendoom
 // effect, no shared bullshit like now").
 //
-// WHERE A LEGENDARY LIVES. One record per gun in RSLD_GunBind (pickup.zs), an inventory item on the player, so it is saved
-// with the game. A record is keyed by the gun as RSLD_Data.BaseGun names it: its Purist / Dual copies and its off-hand copy
-// RSQ_Off_<Gun> are the same gun and share it; any two different guns never do, even in the same LegenDoom slot. A record
+// WHERE A LEGENDARY LIVES. One record per gun AND HAND in RSLD_GunBind (pickup.zs), an inventory item on the player, so it
+// is saved with the game. The main hand's is keyed by the gun as RSLD_Data.BaseGun names it (its Purist / Dual copies share
+// it); the off-hand copy RSQ_Off_<Gun> has its own, "RSQ_Off_" .. BaseGun (split by hand, owner 2026-12-19: RSLD_GunBind.Key).
+// Pass a weapon's own class and you get its hand's record. Any two different guns never share one. A record
 // holds: the gun, its LegenDoom slot (0 Fists .. 8 BFG9000, RSLD_Data.Slots), rarity (0 Common .. 3 Epic, -1 unknown),
 // effect (LegenDoom's name, e.g. "Vampiric"), and Upgrading's level and meter.
 // LegenDoom's own per-slot tokens (LD<Slot>EffectActive / Legendary<Rarity> / Effect_<Name> / UpgradeLevel / UpgradeMeter)
@@ -76,7 +77,7 @@ class RSLD_Legend play
 		let h = RSLD.H();
 		int s = Slot(gunClass);
 		if (!h || !p || s < 0 || !RSLD.On()) return false;
-		h.SetGunLegendary(p, RSLD_Data.BaseGun(gunClass), s, eff, clamp(rarity, -1, 3));
+		h.SetGunLegendary(p, gunClass, s, eff, clamp(rarity, -1, 3));	// its hand's record (RSLD_GunBind.Key)
 		return true;
 	}
 

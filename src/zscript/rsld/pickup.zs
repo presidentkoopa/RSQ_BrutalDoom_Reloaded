@@ -190,7 +190,10 @@ class RSLD_LegendaryPickup : Inventory
 		// on no gun are given to one first (RSLD_Handler.Migrate), so this one never wipes them.
 		if (hk && pp) hk.Migrate(pp);
 		let bind = RSLD_GunBind.Get(toucher, true);
-		if (bind && bind.Find(gun) >= 0 && !replace)
+		// split by hand (2026-12-19): a drop fills the main hand's record, then the off hand's (RSLD_GunBind.Target); a sale
+		// (replace) names its hand's record already (kiosk.zs Give)
+		Name rec = replace ? RSLD_GunBind.Key(gun) : (bind ? bind.Target(toucher, gun, -1) : RSLD_GunBind.Key(gun));
+		if (bind && rec == 'None')
 		{
 			// LegenDoom: one legendary per weapon; it shows the name and leaves the pickup ($LD_WEP_PICKUP_NAME_FAIL_<slot>)
 			class<Inventory> cd = (class<Inventory>)(RSLD.AC("LDWeaponDisplayCooldown"));
@@ -205,12 +208,13 @@ class RSLD_LegendaryPickup : Inventory
 		// every gun of the slot's family. Owning only a stand-in (the Rifle for the Minigun) no longer withholds it.
 		// 2.0.5p: the gun it is, unless the player has it or one of its copies; its power is bound to that gun
 		class<Weapon> give = look;
+		if (RSLD_GunBind.IsOffClass(rec) || RSLD_GunBind.IsOffClass(gun)) give = null;	// an off-hand record: the copy is carried already (never given)
 		bool owns = false;
 		if (give) for (let it = toucher.Inv; it; it = it.Inv) if (Weapon(it) && RSLD_Data.SameGun(it.GetClassName(), gun)) { owns = true; break; }
 		if (give && !owns) toucher.GiveInventory(give, 1);
 		// kept as this gun's own legendary, and in LegenDoom's slot place for 4 s (its pickup screen shows it; then the gun
 		// in hand is mirrored there again)
-		if (hk && pp && effect != "") hk.SetGunLegendary(pp, gun, slot, effect, rarity, 140, lvl, mtr);
+		if (hk && pp && effect != "") hk.SetGunLegendary(pp, rec, slot, effect, rarity, 140, lvl, mtr);
 		class<Inventory> unlock = "LD" .. sn .. "_Unlock";
 		if (unlock) toucher.GiveInventory(unlock, 1);
 		// LegenDoom's pickup screen (EffectScreen: name, icons, description) and its delayed effects (Scrambling)
@@ -220,7 +224,7 @@ class RSLD_LegendaryPickup : Inventory
 		toucher.ACS_NamedExecuteAlways("LDWeaponPickupEffectActivation", 0);
 		RSLD_LDSounds.Jingle(toucher, effect, rarity);	// round 3: LegenDoom's jingle, behind rsld_mute_ld_sounds (ldsounds.zs)
 		toucher.A_StartSound("misc/w_pkup", CHAN_ITEM);
-		if (RSLD.Debug()) Console.Printf("RSLD pickup: %s took legendary %s %s (%s): the gun %s%s, its power bound to it", toucher.GetClassName(), sn, effect, rarity >= 0 ? RSLD_Data.Rarities[rarity] : "none", gun, owns ? " (already owned)" : " (given)");
+		if (RSLD.Debug()) Console.Printf("RSLD pickup: %s took legendary %s %s (%s): the gun %s%s, its power bound to its %s hand's record %s", toucher.GetClassName(), sn, effect, rarity >= 0 ? RSLD_Data.Rarities[rarity] : "none", gun, owns ? " (already owned)" : " (given)", RSLD_GunBind.IsOffClass(rec) ? "off" : "main", rec);
 		GoAwayAndDie();
 		return true;
 	}
@@ -372,9 +376,19 @@ class RSLD_Reroll play
 // gun of its group is in hand), so LegenDoom's info screen, pickup screen and token readers see the gun you hold.
 // gun[s]: whose record LegenDoom's slot s mirrors now ('None': nothing of ours; tokens there are LegenDoom's own, and
 // RSLD_Handler.Migrate gives them to a gun of that slot within 17 tics).
+// SPLIT BY HAND (owner 2026-12-19 01:03: "split"; RSQ UBQ Series design/GBOVR_GAMEPLAY.md 6). A record is keyed by the gun
+// AND the hand: the main hand's by BaseGun (its Purist / Dual copies share it, as before), the off hand's copy RSQ_Off_<Gun>
+// by "RSQ_Off_" .. BaseGun, its own record. So a Rifle can be Vampiric in the main hand and Explosive in the off hand. Every
+// lookup by the weapon's own class (Find / Carries / EffOf, RSLD_Legend.Of / Hand / OfGun) reads its hand's record with no
+// change; Key() is the one place that names a record. The fists stay one record (RSQ Melee's RSQ_GloveOff reads as them).
+// Where a NEW legendary goes (Target): a drop fills the main hand's record first, then the off hand's when he carries
+// that gun's off-hand copy; a kiosk sale goes to the hand that bought it and REPLACES that hand's (the third legendary).
+// A save from before keeps its records on the main hand and gets the same one on every off-hand copy (splitVer 0 -> 1),
+// so a game in progress fires exactly as before.
 class RSLD_GunBind : Inventory
 {
 	Name gun[9];
+	int splitVer;	// 1: records are keyed by hand (Key); 0: a save from before the split (Norm migrates it once)
 	Array<Name> lgGun;
 	Array<int> lgSlot, lgRar;
 	Array<String> lgEff;
@@ -388,11 +402,69 @@ class RSLD_GunBind : Inventory
 		if (b) b.Norm();
 		return b;
 	}
-	// a save from before 2026-12-07 has records but no level / meter arrays
+	// a save from before 2026-12-07 has records but no level / meter arrays; one from before 2026-12-19 shares each record
+	// between the hands: the off-hand copy gets its own, the same (so nothing he holds changes)
 	void Norm()
 	{
 		while (lgLvl.Size() < lgGun.Size()) lgLvl.Push(0);
 		while (lgMtr.Size() < lgGun.Size()) lgMtr.Push(0);
+		if (splitVer >= 1) return;
+		splitVer = 1;
+		int n = lgGun.Size();
+		for (int i = 0; i < n; i++)
+		{
+			string g = lgGun[i];
+			if (IsOffClass(g) || !HasOffCopy(lgGun[i])) continue;
+			Name ok = OffKey(lgGun[i]);
+			bool have = false;
+			for (int j = 0; j < lgGun.Size(); j++) if (lgGun[j] == ok) have = true;
+			if (have) continue;
+			lgGun.Push(ok); lgSlot.Push(lgSlot[i]); lgRar.Push(lgRar[i]); lgEff.Push(lgEff[i]); lgLvl.Push(lgLvl[i]); lgMtr.Push(lgMtr[i]);
+		}
+	}
+	// ---- the hand of a record
+	clearscope static bool IsOffClass(string cn) { return cn.Left(8) ~== "RSQ_Off_"; }
+	// the record a weapon class (or a record's own name) reads: the main hand's BaseGun, or the off hand's RSQ_Off_<BaseGun>
+	clearscope static Name Key(Name g)
+	{
+		string cn = g;
+		Name base = RSLD_Data.BaseGun(cn);
+		if (!IsOffClass(cn)) return base;
+		string k = "RSQ_Off_" .. base;
+		return k;
+	}
+	clearscope static Name OffKey(Name g) { string k = "RSQ_Off_" .. RSLD_Data.BaseGun(g); return k; }
+	// does gun g have an off-hand copy in this load order (RSQ_Off_<Gun>, the dual-wield guns)?
+	clearscope static bool HasOffCopy(Name g)
+	{
+		string k = OffKey(g);
+		class<Actor> c = k;
+		return c != null;
+	}
+	// does who carry the off-hand copy of gun g?
+	clearscope static bool CarriesOff(Actor who, Name g)
+	{
+		if (!who) return false;
+		Name ok = OffKey(g);
+		for (let it = who.Inv; it; it = it.Inv)
+			if (Weapon(it) && IsOffClass(it.GetClassName()) && Key(it.GetClassName()) == ok) return true;
+		return false;
+	}
+	// WHERE A NEW LEGENDARY FOR GUN g GOES (its record's name), or 'None'. hand -1, a drop: the main hand's record if it
+	// is empty, else the off hand's if he carries the off-hand copy and it is empty, else 'None' (it stays lying, LegenDoom's
+	// one per weapon). hand RSLD.MAIN / RSLD.OFF, a sale: that hand's record, empty or not (the sale replaces it); the off
+	// hand only when he carries the copy, else the main hand's.
+	Name Target(Actor who, Name g, int hand)
+	{
+		Name mk = Key(RSLD_Data.BaseGun(g)), ok = OffKey(g);
+		bool off = CarriesOff(who, g);
+		if (hand < 0)
+		{
+			if (Find(mk) < 0) return mk;
+			if (off && Find(ok) < 0) return ok;
+			return 'None';
+		}
+		return hand == RSLD.OFF && off ? ok : mk;
 	}
 	static void Set(Actor who, int s, Name g)
 	{
@@ -406,17 +478,17 @@ class RSLD_GunBind : Inventory
 		let b = RSLD_GunBind(who.FindInventory("RSLD_GunBind"));
 		return b ? b.gun[s] : 'None';
 	}
-	// the stored legendary of this gun (any copy of it), or -1
+	// the stored legendary of this gun in its hand (its main-hand copies, or its off-hand copy: Key), or -1
 	clearscope int Find(Name g)
 	{
-		Name base = RSLD_Data.BaseGun(g);
+		Name base = Key(g);
 		for (int i = 0; i < lgGun.Size(); i++) if (lgGun[i] == base) return i;
 		return -1;
 	}
 	int Add(Name g, int s, int r, String e, int lvl = 0, int mtr = 0)
 	{
 		Norm();
-		Name base = RSLD_Data.BaseGun(g);
+		Name base = Key(g);
 		int i = Find(base);
 		if (i < 0) { lgGun.Push(base); lgSlot.Push(s); lgRar.Push(r); lgEff.Push(e); lgLvl.Push(lvl); lgMtr.Push(mtr); return lgGun.Size() - 1; }
 		lgSlot[i] = s; lgRar[i] = r; lgEff[i] = e; lgLvl[i] = lvl; lgMtr[i] = mtr;

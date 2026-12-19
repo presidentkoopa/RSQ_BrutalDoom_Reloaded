@@ -19,7 +19,7 @@
 //   GetString("desc", "<offer>")             the first line of its description (LD_FX_DESCR_<Effect>, colour codes out)
 //   GetString("class", "<offer>")            the BD22 VR gun the offer shows (its class name)
 //   GetString("yours", "<offer>", 0, 0, player)  what the player holds on that slot, for the compare card:
-//                                            "<rarity>|<effect title>|<owns the gun 0/1>" (rarity -1 and "" when he has no
+//                                            "<rarity>|<effect title>|<owns the gun 0/1>|<hand 0/1>" (rarity -1 and "" when he has no
 //                                            legendary on that slot). 2.0.5f (owner 2026-11-22 "Yes, count the family"):
 //                                            owns counts the gun's family (RSLD_Data.Family: the starting Rifle for the
 //                                            Chaingun, the Silvergun for the Pistol, the Purist / Dual copies)
@@ -31,6 +31,9 @@
 //   GetString("yours.stats", "<offer>", 0, 0, player)  the same for the effect the player holds on that offer's slot
 //                                            ("" for none, or one with no number)
 //   GetString("yours.desc", "<offer>", 0, 0, player)   the first line of that effect's description ("" for none)
+//   (2026-12-19, SPLIT BY HAND: "give", "yours", "yours.stats" and "yours.desc" take the hand as the int: 0 main, 1 off.
+//   "give" puts it on that hand's record of the gun -- the off hand's only when he carries the off-hand copy -- and
+//   REPLACES what that hand's record held; "yours*" read that same record. "guns" "free" lists a gun either hand can take.)
 //   GetInt("give", "<offer>", 0, 0, player)  makes the real legendary pickup at the player and hands it over: 1 taken,
 //                                            2 left lying there (he already carries a legendary of that slot: LegenDoom's
 //                                            one per slot; it stays for later), 0 could not be made
@@ -244,7 +247,7 @@ class RSLD_KioskService : Service
 	}
 
 	// the real legendary, made at the player and offered to him the way touching it would
-	static play int Give(string offer, Actor who)
+	static play int Give(string offer, Actor who, int hand = 0)
 	{
 		let pp = PlayerPawn(who);
 		if (!RSLD.On() || !pp || !pp.player) return 0;
@@ -270,9 +273,12 @@ class RSLD_KioskService : Service
 			if (RSLD.Debug()) Console.Printf("RSLD kiosk: %s not given: %s may not go on the %s (the roll rule)", offer, e, gun);
 			return 0;
 		}
-		// the gun shown is the gun that gets it, on its own record (lane L1's RSLD_Legend.Give, l1_legend.zs). replace
-		// false (coordinator 2026-12-07: keep LegenDoom's one legendary per weapon for now): a gun that has one already
-		// leaves it lying (2); RSQ Miniboss's kiosk offers guns without one first and refuses such a sale before any gold.
+		// the gun shown is the gun that gets it, on its own record (lane L1's RSLD_Legend.Give, l1_legend.zs).
+		// SPLIT BY HAND (owner 2026-12-19): THE HAND THAT BOUGHT IT gets it (intArg: 0 main, 1 off; the off hand only when he
+		// carries the gun's off-hand copy, else the main hand), and it REPLACES that hand's legendary on that gun (the third
+		// legendary). Before: one record per gun, a gun with one left the bought one lying (2).
+		let bind = RSLD_GunBind.Get(pp, true);
+		Name rec = bind ? bind.Target(pp, gun, hand) : Name(gun);
 		int got;
 		class<Weapon> pc = RSLD_Handler.GiveClassFor(2, null);
 		if (gun ~== "BrutalPistol" && pc && !(pc.GetClassName() == 'BrutalPistol'))
@@ -282,25 +288,28 @@ class RSLD_KioskService : Service
 			let lp = RSLD_LegendaryPickup(Actor.Spawn("RSLD_LegendaryPickup", pp.pos + (0, 0, 8)));
 			if (!lp) return 0;
 			lp.angle = pp.angle;
-			lp.Setup(s, r, e, true, 'BrutalPistol');
-			lp.gun = 'BrutalPistol';
+			lp.Setup(s, r, e, true, rec);
+			lp.gun = rec;
+			lp.replace = true;
 			lp.look = (class<Weapon>)(RSLD.AC("BrutalPistol"));
 			bool ok; Actor dummy;
 			[ok, dummy] = lp.CallTryPickup(pp);
 			got = ok ? 1 : 2;
 			if (!ok && lp && !lp.bDestroyed) { lp.pickupDelay = 35; lp.bSPECIAL = false; }
 		}
-		else got = RSLD_Legend.Give(pp, s, r, e, gun, false);
-		if (RSLD.Debug()) Console.Printf("RSLD kiosk: gave %s %s %s (%s) to player %d: %s", RSLD_Data.Slots[s], RSLD_Data.Rarities[r], e,
-			gun, pp.PlayerNumber(), got == 1 ? "taken" : (got == 2 ? "left lying (that gun has a legendary)" : "not made"));
+		else got = RSLD_Legend.Give(pp, s, r, e, rec, true);
+		if (RSLD.Debug()) Console.Printf("RSLD kiosk: gave %s %s %s (%s, the %s hand's record %s) to player %d: %s", RSLD_Data.Slots[s], RSLD_Data.Rarities[r], e,
+			gun, RSLD_GunBind.IsOffClass(rec) ? "off" : "main", rec, pp.PlayerNumber(), got == 1 ? "taken" : (got == 2 ? "left lying" : "not made"));
 		return got;
 	}
 
 	override int GetInt(String request, String stringArg, int intArg, double doubleArg, Object objectArg, Name nameArg)
 	{
 		if (request ~== "ready") return RSLD.On() && Economy() ? 1 : 0;	// 2.0.5w: no kiosks with Legendary Economy off
-		if (request ~== "guns.v") return 1;	// 2026-12-07: offers on one named gun ("guns", "roll.gun")
-		if (request ~== "give") return Give(stringArg, Actor(objectArg));
+		// 1 (2026-12-07): offers on one named gun ("guns", "roll.gun"); 2 (2026-12-19): split by hand ("give" / "yours*" take
+		// the hand, "yours" says the record's hand, a sale replaces that hand's legendary)
+		if (request ~== "guns.v") return 2;
+		if (request ~== "give") return Give(stringArg, Actor(objectArg), intArg);	// intArg: the hand that bought (0 main, 1 off)
 		if (request ~== "kiosk.take")
 		{
 			let a = Actor(objectArg);
@@ -325,13 +334,14 @@ class RSLD_KioskService : Service
 
 	// 2026-12-07 (lane L1: every gun its own legendary; LegenDoom's slot tokens now only mirror the gun in hand): what the
 	// offer's GUN holds, from its own record (RSLD_Legend.OfGun), and whether he carries it
-	static play string Yours(string offer, Actor who)
+	static play string Yours(string offer, Actor who, int hand = 0)
 	{
 		int r; string e;
 		int s = SlotOf(offer, r, e);
 		if (s < 0 || !who) return "";
 		int hr; string he;
-		[hr, he] = RSLD_KioskGuns.GunLegend(who, OfferGun(offer, s, who));
+		string rec = HandRecord(OfferGun(offer, s, who), who, hand);
+		[hr, he] = RSLD_KioskGuns.GunLegend(who, rec);
 		string title = "";
 		if (he != "")
 		{
@@ -350,18 +360,30 @@ class RSLD_KioskService : Service
 			class<Weapon> g = RSLD_Handler.GiveClassFor(s, who);
 			owns = RSLD_Handler.OwnsGun(who, s, g) || RSLD_Handler.OwnsFamily(who, s);
 		}
-		return String.Format("%d|%s|%d", he == "" ? -1 : hr, title, owns ? 1 : 0);
+		// a fourth field (2026-12-19): the hand whose record this is (0 main, 1 off: the off hand asked but its copy not
+		// carried reads the main hand's, which is where that sale would go)
+		return String.Format("%d|%s|%d|%d", he == "" ? -1 : hr, title, owns ? 1 : 0, RSLD_GunBind.IsOffClass(rec) ? 1 : 0);
 	}
 
 	// the effect the offer's gun holds ("" none)
-	static play string YourEffect(string offer, Actor who)
+	static play string YourEffect(string offer, Actor who, int hand = 0)
 	{
 		int r; string e;
 		int s = SlotOf(offer, r, e);
 		if (s < 0 || !who) return "";
 		int hr; string he;
-		[hr, he] = RSLD_KioskGuns.GunLegend(who, OfferGun(offer, s, who));
+		[hr, he] = RSLD_KioskGuns.GunLegend(who, HandRecord(OfferGun(offer, s, who), who, hand));
 		return he;
+	}
+	// the record a sale with that hand would go to (and replace): RSLD_GunBind.Target; the gun itself without a record yet
+	static play string HandRecord(string gun, Actor who, int hand)
+	{
+		if (gun == "" || !who) return gun;
+		let b = RSLD_GunBind.Get(who, false);
+		if (!b) return hand == RSLD.OFF && RSLD_GunBind.CarriesOff(who, gun) ? "" .. RSLD_GunBind.OffKey(gun) : gun;
+		Name k = b.Target(who, gun, hand);
+		string ks = k;
+		return ks;
 	}
 
 	// ================================================================ THE NUMBERS (2.0.5f)
@@ -437,12 +459,13 @@ class RSLD_KioskService : Service
 		if (request ~== "roll.gun.epic") return RollGun(stringArg, intArg, int(doubleArg), true);
 		if (request ~== "guns") return RSLD_KioskGuns.CarriedList(Actor(objectArg), stringArg ~== "free");	// "free": only guns with no legendary of their own
 		if (request ~== "types") return RSLD_KioskGuns.Offerable();
-		if (request ~== "yours") return Yours(stringArg, Actor(objectArg));
+		// intArg: the hand whose record is read (0 main, 1 off: the hand pointing at the offer; split by hand 2026-12-19)
+		if (request ~== "yours") return Yours(stringArg, Actor(objectArg), intArg);
 		if (request ~== "stats") { int r; string e; return SlotOf(stringArg, r, e) >= 0 ? Stats(e) : ""; }
-		if (request ~== "yours.stats") return Stats(YourEffect(stringArg, Actor(objectArg)));
+		if (request ~== "yours.stats") return Stats(YourEffect(stringArg, Actor(objectArg), intArg));
 		if (request ~== "yours.desc")
 		{
-			string ye = YourEffect(stringArg, Actor(objectArg));
+			string ye = YourEffect(stringArg, Actor(objectArg), intArg);
 			int r; string e;
 			int s = SlotOf(stringArg, r, e);
 			return (ye != "" && s >= 0) ? Text("desc", String.Format("%d|%d|%s", s, max(r, 0), ye)) : "";
@@ -602,7 +625,18 @@ class RSLD_KioskGuns play
 		for (int i = 0; i < has.Size(); i++)
 		{
 			if (!has[i]) continue;
-			if (free) { int hr; string he; [hr, he] = GunLegend(who, TypeName(i)); if (he != "") continue; }
+			// "free": a gun either hand can still take one on (split by hand 2026-12-19): its main hand's record empty, or its
+			// off-hand copy carried and that record empty
+			if (free)
+			{
+				int hr; string he; [hr, he] = GunLegend(who, TypeName(i));
+				if (he != "")
+				{
+					if (!RSLD_GunBind.CarriesOff(who, TypeName(i))) continue;
+					[hr, he] = GunLegend(who, "" .. RSLD_GunBind.OffKey(TypeName(i)));
+					if (he != "") continue;
+				}
+			}
 			res = res .. (res == "" ? "" : "|") .. TypeName(i);
 		}
 		return res;
