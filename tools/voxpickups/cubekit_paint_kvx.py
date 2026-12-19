@@ -18,9 +18,11 @@ ap = argparse.ArgumentParser()
 for n in ('cubekit', 'fftools', 'design', 'sprite', 'out', 'skin'):
     ap.add_argument(n)
 ap.add_argument('--scale', type=int, default=2); ap.add_argument('--flip', action='store_true')
-ap.add_argument('--centre', action='store_true'); ap.add_argument('--preview')
+ap.add_argument('--centre', action='store_true'); ap.add_argument('--bright', type=float, default=1.0)
+ap.add_argument('--top', type=float, default=1.0)
+ap.add_argument('--preview')
 a = ap.parse_args()
-sys.path.insert(0, a.cubekit); sys.path.insert(0, a.fftools); sys.path.insert(0, os.path.dirname(os.path.abspath(a.design)))
+sys.path.insert(0, a.cubekit); sys.path.insert(0, a.fftools); sys.path.insert(0, os.path.dirname(os.path.abspath(a.design))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import forge                        # noqa
 from kvx import Kvx                 # noqa
 spec = importlib.util.spec_from_file_location('design', a.design); d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
@@ -74,6 +76,8 @@ for (x, y, z), c in vox.items():
                     continue
                 sc = sprite_at(fx, fz)
                 out[(X, y * S + j, Z)] = tuple(max(0, min(255, int(ch * k))) for ch in sc)
+import voxlight
+out = voxlight.light(out, a.bright, a.top)
 xs = [p[0] for p in out]; ys = [p[1] for p in out]; zs = [p[2] for p in out]
 x0, y0, z1 = min(xs), min(ys), max(zs)
 W, D, H = max(xs) - x0 + 1, max(ys) - y0 + 1, z1 - min(zs) + 1

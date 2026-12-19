@@ -30,10 +30,14 @@ ap.add_argument('--colours', type=int, default=0, help="CubeKit's colour cut: th
 ap.add_argument('--times', type=int, default=0, help="CubeKit's Scale2x passes: 1 = two voxels a sprite pixel (MODELDEF Scale 0.5), for a pickup whose pack relative is that fine (BD22's revolver)")
 ap.add_argument('--mask', help="CubeKit part mask: a picture the sprite's size, flat colours naming parts")
 ap.add_argument('--parts', help='part colours and roundness: "r,g,b=name:round;..." (each part rounded on its own, as the pack builds a barrel round and a grip flat)')
+ap.add_argument('--bright', type=float, default=1.0)
+ap.add_argument('--top', type=float, default=1.0)
 ap.add_argument('--preview')
 a = ap.parse_args()
 sys.path.insert(0, a.cubekit)
 sys.path.insert(0, a.fftools)
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import forge, forge_sprite          # noqa: E402  (blender-cubekit; no Blender needed)
 from kvx import Kvx                 # noqa: E402  (RSQ_UBQSeries FlashFlare/tools)
 
@@ -70,6 +74,8 @@ if a.box:
 if a.maxd:
     ys0 = [p[1] for p in vox]; mid = (min(ys0) + max(ys0) + 1) / 2.0
     vox = {p: c for p, c in vox.items() if abs(p[1] + 0.5 - mid) <= a.maxd / 2.0}
+import voxlight
+vox = voxlight.light(vox, a.bright, a.top)
 xs = [p[0] for p in vox]; ys = [p[1] for p in vox]; zs = [p[2] for p in vox]
 x0, y0, z0, z1 = min(xs), min(ys), min(zs), max(zs)
 W, D, H = max(xs) - x0 + 1, max(ys) - y0 + 1, z1 - z0 + 1
