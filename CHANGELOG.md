@@ -11,9 +11,14 @@ built pk3 is in [pk3/](pk3/); [VERSION](VERSION) is the source's number.
 
 ## Builds, 2.0.2a to now
 
-Newest first. The current build is in [pk3/](pk3/) as `1.2_BD22_VR-Reloaded_3.0.6.2.pk3`. Builds marked
+Newest first. The current build is in [pk3/](pk3/) as `1.2_BD22_VR-Reloaded_3.0.6.3.pk3`. Builds marked
 *rig only* were tested on the development rig. Nothing in this changelog has been confirmed in the owner's headset yet.
 
+- **3.0.6.3, the wall impacts that never fired with True Bullets on** (12-19; *rig: 9 shots at default settings on a plain wall, a computer panel, a floor, water and a wood wall, pistol and shotgun; not yet in the headset*). Owner 2026-12-19: "fix whatever silent impact is".
+  - **With True Bullets on (the default), a shot now throws its chips and dust by material, plays the material's sound and the ricochet sound, and flashes on hot surfaces.** None of that had ever run with True Bullets on: the flying round delivers its hit from 2 units short of the wall and the engine puts the hit marker 4 units back, so the impact code read the shot's line backwards and looked for the wall the wrong way. The line is now the round's own.
+  - **One impact sound and one impact light a tic for each hand.** A shotgun's nine pellets made nine of each (code read B3.11); every pellet still throws its own dust and chips.
+  - **RSQ Ballistics:** when the series' new RSQ Ballistics is loaded and says it makes the wall impact itself (`RSQBL_Service` "owns.impacts"), this pack's own stands down. It answers 0 today, so nothing changes yet.
+  - **REMA:** `03r_BD22_VR-Reloaded_3.0.6.3_REMA.pk3`, regenerated (its 8 scripts did not change).
 - **3.0.6.2, legendaries split by hand** (12-19; *rig, the owner's order with RSQ Miniboss: the kiosk service sold three Rifle offers and every record came out right; not yet in the headset*). Owner 12-19: "split".
   - **Each hand's copy of a gun has its own legendary.** Your main-hand Rifle and your off-hand Rifle (the dual-wield copy) can carry two different effects, and each hand fires with its own. Purist and Dual copies stay with the main hand's; the fists stay one.
   - **Kiosk:** the hand that pulls the trigger gets it. A hand whose gun already has one has it **replaced** (the third legendary); the card says REPLACES and names the hand. A gun is offered while either hand's copy is free. The off hand only takes one when you carry that gun's off-hand copy (otherwise the sale goes to the main hand).

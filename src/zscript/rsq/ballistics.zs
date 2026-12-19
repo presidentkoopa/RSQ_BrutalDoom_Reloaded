@@ -19,6 +19,26 @@ class RSQ_Ballistics : EventHandler
 	RSQ_Surfaces surf;
 	int liveTracers;
 	int liveDebris;
+	int hitTic[16];		// 2026-12-19: the tic + 1 of the last impact sound and light, per player and hand
+
+	// 2026-12-19 (owner: "we will go with your recommendation on weapon sets stand down"): RSQ Ballistics is the series'
+	// home for what a shot does to the room. When it is loaded AND says it makes the wall impact itself (RSQBL_Service
+	// "owns.impacts" 1), this pack's own impact (chips, dust, the material's sound, the ricochet, the light) stands down.
+	// It answers 0 until that work has moved there, so today nothing changes. Asked once a map, by name, nothing linked.
+	transient int rsqblAsk;		// 0 not asked yet, 1 this pack's impact runs, 2 it stands down
+	bool StoodDown()
+	{
+		if (!rsqblAsk)
+		{
+			rsqblAsk = 1;
+			let it = ServiceIterator.Find("RSQBL_Service");
+			Service s;
+			while (s = it.Next())
+				if (s.GetClassName() == 'RSQBL_Service' && s.GetInt("owns.impacts") == 1)
+					rsqblAsk = 2;
+		}
+		return rsqblAsk == 2;
+	}
 
 	// 1.97 F5: 0 Stock (BD22's own, nothing here runs), 1 Low, 2 Max.
 	// NOT named Level(): that shadows ZScript's global Level inside this class and
@@ -173,7 +193,19 @@ class RSQ_Ballistics : EventHandler
 		Name hg = RSQ_Muzzle.HandGunName(who, off);
 		if (hg != 'None' && !rnd)	// 2.0.5n: a True Bullets round is its own round in flight; only the impact is new
 			RSQ_Bullet.Fire(who, e.AttackPos, e.DamagePosition, hg);
-		Impact(who, e.DamagePosition - d * min(12, len), d, 24, off);
+		// 2026-12-19 (rig; owner: "fix whatever silent impact is"): a True Bullets round delivers its hitscan from 2 units
+		// short of the wall, and the engine puts the puff 4 units back from the wall: DamagePosition is then BEHIND
+		// AttackPos, d pointed away from the wall, and the trace below found nothing. With True Bullets on (the default)
+		// no chip, dust, material sound, ricochet or impact light was ever made. A round's line is the round's own angle and
+		// pitch (playerrounds.zs Setup sets them to the shot's; the event's AttackAngle / AttackPitch read 0 here, rig).
+		if (rnd)
+		{
+			double ra = e.Thing.angle, rp = e.Thing.pitch;
+			Vector3 rd = (cos(ra) * cos(rp), sin(ra) * cos(rp), -sin(rp));
+			Impact(who, e.AttackPos - rd * 2, rd, 32, off);
+		}
+		else
+			Impact(who, e.DamagePosition - d * min(12, len), d, 24, off);
 	}
 
 	static bool IsRound(Actor a)
@@ -185,7 +217,7 @@ class RSQ_Ballistics : EventHandler
 
 	void Impact(Actor tracer, Vector3 from, Vector3 dir, double dist, bool off = false)
 	{
-		if (!tracer)
+		if (!tracer || StoodDown())
 			return;
 		FLineTraceData t;
 		tracer.LineTrace(VectorAngle(dir.x, dir.y), dist, -asin(clamp(dir.z, -1, 1)),
@@ -228,7 +260,14 @@ class RSQ_Ballistics : EventHandler
 		Name sname = surf.Of(t.HitTexture, flat);
 		Vector3 hp = t.HitLocation + n * 2;
 		// 1.97 F6: the sound, the ricochet and the light, which the pack had none of
-		RSQ_Hit.At(tracer, hp, n, dir, sname, gun);
+		// 2026-12-19 (code read B3.11): one impact sound and one impact light a tic for each hand of each player. A
+		// shotgun's nine pellets made nine of each; every pellet still throws its own dust and chips below.
+		int hk = ((tracer.player ? tracer.PlayerNumber() : 0) & 7) * 2 + (off ? 1 : 0);
+		if (hitTic[hk] != level.maptime + 1)
+		{
+			hitTic[hk] = level.maptime + 1;
+			RSQ_Hit.At(tracer, hp, n, dir, sname, gun);
+		}
 		Spall(hp, n, sname, (FxLevel() >= 2 ? 1.8 : 1.0) * RSQ_Rounds.Scale(gun));
 	}
 
