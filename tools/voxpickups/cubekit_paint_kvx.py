@@ -18,7 +18,8 @@ ap = argparse.ArgumentParser()
 for n in ('cubekit', 'fftools', 'design', 'sprite', 'out', 'skin'):
     ap.add_argument(n)
 ap.add_argument('--scale', type=int, default=2); ap.add_argument('--flip', action='store_true')
-ap.add_argument('--centre', action='store_true'); ap.add_argument('--bright', type=float, default=1.0)
+ap.add_argument('--centre', action='store_true'); ap.add_argument('--mix', type=float, default=1.0, help='how much of the sprite: 1 = all its colour, 0.4 = the design colour carrying 40% of the sprite\'s shading (a noisy camo sprite)')
+ap.add_argument('--bright', type=float, default=1.0)
 ap.add_argument('--top', type=float, default=1.0)
 ap.add_argument('--preview')
 a = ap.parse_args()
@@ -75,6 +76,11 @@ for (x, y, z), c in vox.items():
                     out[(X, y * S + j, Z)] = c          # sprite is too small to carry it (the magazines' rounds)
                     continue
                 sc = sprite_at(fx, fz)
+                if a.mix < 1.0:                          # the design's colour, shaded by the sprite's brightness
+                    sl = lum(sc) / max(1e-6, sum(lum(v) for v in [sc]) and 70.0)
+                    shade = (1.0 - a.mix) + a.mix * min(1.8, lum(sc) / 70.0)
+                    out[(X, y * S + j, Z)] = tuple(max(0, min(255, int(ch * shade))) for ch in c)
+                    continue
                 out[(X, y * S + j, Z)] = tuple(max(0, min(255, int(ch * k))) for ch in sc)
 import voxlight
 out = voxlight.light(out, a.bright, a.top)
