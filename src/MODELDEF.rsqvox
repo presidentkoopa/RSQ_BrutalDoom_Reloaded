@@ -2284,14 +2284,11 @@ Model RSV_Weapons
 }
 
 // 2026-12-19 (owner 08:15: "ensure all weapon pickups and related have voxels, i do not think jerrycan for flamethrower does"):
-// 3.0.6.10: every one of these is now a CubeKit DESIGN (tools/voxpickups/designs/*.py, exported by cubekit_design_kvx.py),
-// modelled in the voxel pack's style with its sprite as the reference. Before (3.0.6.7-3.0.6.9):
 // pickups the BD voxel pack has no voxel for, built from their BD22 sprites with Voxel CubeKit's forge_sprite
 // (presidentkoopa/blender-cubekit; tools/voxpickups/cubekit_sprite_kvx.py, owner 08:20 "use cubekit") at one voxel a
 // sprite pixel, the BD voxel pack's style, then RSQ_UBQSeries lab/voxmd3/tools/kvx2md3.py. Scale 1. Sprites in RSQ_VoxExtra.
 
-// the flamethrower's jerrycan (Gas). 3.0.6.9: a CubeKit DESIGN (tools/voxpickups/designs/jerrycan.py: bevelled body,
-// pressed X, rim, red stripe, rusty foot, handles, spout; 8 flat colours), not the sprite pushed out
+// the flamethrower's jerrycan (Gas)
 Model RSV_Ammo
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/GSLNA.md3"
@@ -2356,7 +2353,7 @@ Model RSV_Weapons
 {
 	Model 0 "models/rsqvoxmd3/rsqvox/RVMPA.md3"
 	Skin 0 "models/rsqvoxmd3/rsqvox/RVMPA.png"
-	Scale 0.5 0.5 0.5	// 3.0.6.10: two voxels a world unit, as fine as the pack's own revolver (REVPA, 0.3)
+	Scale 1 1 1
 	AngleOffset 90
 	FrameIndex RVMP A 0 0
 }
@@ -2368,6 +2365,6 @@ Model RSV_Weapons
 	Model 0 "models/rsqvoxmd3/rsqvox/AXETA.md3"
 	Skin 0 "models/rsqvoxmd3/rsqvox/AXETA.png"
 	Scale 1 1 1
-	AngleOffset 180	// 3.0.6.10: its length along the actor's facing and the head the sprite's way round (edge-on from front and back, the same side views; rig)
+	AngleOffset 180	// 3.0.6.11: the head the sprite's way round (rig 3.0.6.10: 90 stood it side-on)
 	FrameIndex AXEW A 0 0
 }
