@@ -81,8 +81,60 @@ stuck in a wall (AXET A), so a voxel on AXET A would have flickered on the throw
 its own sprite name (AXEW, the same pictures). Not a CubeKit lesson, but any pipeline that maps models to sprites must
 check who else draws that frame.
 
+### 11. Check a non-spinning model's facing from three sides, against its sprite
+A pickup that spins hides its facing; one that does not (a gun lying down, the axe stuck in a wall) shows it. The axe's
+first design stood 90 degrees off (side-on where the sprite is edge-on) and then mirrored (the head on the wrong side).
+What found both: the same three axes, side / back / other side, rendered once with voxels on and once off, side by side.
+The fix is one number (`AngleOffset`), but only a three-way look tells you which. **CubeKit should have** a facing
+convention written down for game exports (x = the actor's facing, +y = its left) and a "turntable vs sprite" check.
+
+### 12. A design's colours come from the sprite, then go down a notch
+Flat colours picked straight off a sprite's brightest pixels came out louder than the sprite in game (the axe's red
+glowed next to its own sprite): the sprite's average tone is darker than its highlights, and the engine lights the model
+on top. Picking each part's colour from the sprite's middle tone, highlight one step up, shadow one step down, matched.
+**CubeKit should have** a palette helper: give it a sprite region, get back base / highlight / shadow.
+
+### 13. A small helper layer made designs quick
+`designs/voxkit.py`: boxes, ellipsoids and capsules (a round bar between any two points: handles, levers, angled
+grips) in whole voxels, and painting by a test in voxel units. With it, a grenade, two magazine frames, a revolver and an
+axe were designed, built and checked in under an hour. **CubeKit should have** these in the Forge: `capsule(a, b, r)`
+(segment between any two points) and a voxel-unit mode (`Model(unit='quarter')`) so a design never multiplies by V.
+
+## Suggestions for CubeKit (anything that would make it better, toward full HUD models)
+
+The owner: "suggest absolutely anything for cubekit to make it a better tool, eventually i'd like it to make full hud
+models for me." Beyond the "should have" lines above:
+
+1. **A Blender-free pipeline end to end**: build, render (a software turntable like FlashFlare's voxrender), export
+   (KVX, MD3 with one surface per part, MODELDEF), test. Blender stays the editor, not a requirement.
+2. **Parts with pivots and hinges as data**: each part an object with a pivot, an axis and limits (a feed cover opens
+   0-95 degrees, a bolt slides 0-6 voxels). Poses are then numbers, not re-modelling, and an exporter can write one MD3
+   frame per pose or one model per part for the engine to move.
+3. **Reload poses as a timeline**: named keyframes (cover open, box out, box in, belt in, cover shut, rack) exported as
+   MD3 frames, with the frame list written into the MODELDEF so the weapon's states can call them by name.
+4. **A belt / chain tool**: links that follow a curve, each link its own small part, so a belt can lie in a box, run
+   into a tray, or hang. The same tool makes slings, chains, cables.
+5. **Hand-fit helpers**: a hand model from the series' FBX hands placed on named grip points (grip, support, charging
+   handle, magazine), so a HUD model ships with where the hands go; a check that every grabbed part is at least a hand's
+   width.
+6. **A VR scale check**: render the model at a real arm's length with the headset's FOV, and flag details under two
+   screen pixels there (they will shimmer).
+7. **Reference sheets**: put the model beside the game's existing models at world scale (lesson 9), and beside its
+   sprite in the sprite's own view (lesson 11), automatically, on every build.
+8. **Style presets**: "BD voxel pack pickup" (one size, flat colours, bevel 1, bottom pivot), "HUD weapon" (mixed sizes,
+   finer near the hands), each a set of defaults a design starts from, so a new model is in style by default.
+9. **Palette from art**: base / highlight / shadow from a sprite region (lesson 12), and protected accent colours in any
+   colour cut (lesson 6).
+10. **Variants**: one design, several builds (clean, worn, legendary colours, the off-hand mirror) by flags, so a gun's
+    pickup, HUD model and dual-wield copy come from one source.
+11. **Iteration log built in**: every build writes a contact sheet and a line in a log, so a run of 50 iterations can
+    be read back as a flip book.
+12. **Tests for the look, not just the code**: depth-to-length ratios and colour counts compared to a reference set,
+    so "is this in style?" is a number before it is a picture.
+
 ## Where the files are
 
-- Designs: `tools/voxpickups/designs/*.py` (`build()` returns a `forge.Model`; one quarter cube = one voxel).
+- Designs: `tools/voxpickups/designs/*.py` (`build()` returns a `forge.Model`; one quarter cube = one voxel): jerrycan, grenade,
+  grenade_box, sniper_mags (+ _b), silvergun, axe_in_wall, and their helpers in `voxkit.py`.
 - `tools/voxpickups/cubekit_design_kvx.py` (design -> KVX), `tools/voxpickups/cubekit_sprite_kvx.py` (sprite -> KVX).
 - Then `kvx2md3.py one`, and a block in `src/MODELDEF.rsqvox` plus the sprite in `src/zscript/rsq/voxextra.zs`.

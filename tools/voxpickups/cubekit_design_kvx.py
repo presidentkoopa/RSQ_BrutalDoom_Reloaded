@@ -20,6 +20,7 @@ a = ap.parse_args()
 sys.path.insert(0, a.cubekit); sys.path.insert(0, a.fftools)
 import forge                        # noqa: E402
 from kvx import Kvx                 # noqa: E402
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(a.design)))
 spec = importlib.util.spec_from_file_location('design', a.design)
 d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
 m = d.build()
