@@ -13606,6 +13606,346 @@ Model RSQ_Off_BrutalSMG
 	FrameIndex LZ12 T 4 71
 }
 
+// RSQ_Off_GrenadeLauncher: placement 53
+Model RSQ_Off_GrenadeLauncher
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p053.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -4.9540 -4.6240 -14.0130
+	AngleOffset -3.8474
+	ForceCullBackfaces
+	FrameIndex LZ42 U 4 0
+	FrameIndex LZ42 V 4 1
+	FrameIndex LZ42 W 4 2
+	FrameIndex LZ42 X 4 3
+	FrameIndex LZ42 Y 4 4
+	FrameIndex LZ42 Z 4 5
+	FrameIndex LZ43 A 4 6
+	FrameIndex LZ43 B 4 7
+	FrameIndex LZ43 C 4 8
+	FrameIndex LZ43 D 4 9
+	FrameIndex LZ43 E 4 10
+	FrameIndex LZ43 F 4 11
+	FrameIndex LZ43 G 4 12
+	FrameIndex LZ43 H 4 13
+	FrameIndex LZ43 I 4 14
+	FrameIndex LZ43 J 4 15
+	FrameIndex LZ43 K 4 16
+	FrameIndex LZ43 L 4 17
+	FrameIndex LZ43 M 4 18
+	FrameIndex LZ43 N 4 19
+	FrameIndex LZ43 O 4 20
+	FrameIndex LZ43 P 4 21
+	FrameIndex LZ43 Q 4 22
+	FrameIndex LZ43 R 4 23
+	FrameIndex LZ43 S 4 24
+	FrameIndex LZ43 T 4 25
+	FrameIndex LZ43 U 4 26
+	FrameIndex LZ43 V 4 27
+	FrameIndex LZ43 W 4 28
+	FrameIndex LZ43 X 4 29
+	FrameIndex LZ43 Y 4 30
+	FrameIndex LZ43 Z 4 31
+	FrameIndex LZ44 A 4 32
+	FrameIndex LZ44 B 4 33
+	FrameIndex LZ44 C 4 34
+	FrameIndex LZ44 D 4 35
+	FrameIndex LZ44 E 4 36
+	FrameIndex LZ44 F 4 37
+	FrameIndex LZ44 G 4 38
+	FrameIndex LZ44 H 4 39
+	FrameIndex LZ44 I 4 40
+	FrameIndex LZ44 J 4 41
+	FrameIndex LZ44 K 4 42
+	FrameIndex LZ44 L 4 43
+	FrameIndex LZ44 M 4 44
+	FrameIndex LZ44 N 4 45
+	FrameIndex LZ44 O 4 46
+	FrameIndex LZ44 P 4 47
+	FrameIndex LZ44 Q 4 48
+	FrameIndex LZ44 R 4 49
+	FrameIndex LZ44 S 4 50
+	FrameIndex LZ44 T 4 51
+	FrameIndex LZ44 U 4 52
+	FrameIndex LZ44 V 4 53
+	FrameIndex LZ44 W 4 54
+	FrameIndex LZ44 X 4 55
+	FrameIndex LZ44 Y 4 56
+	FrameIndex LZ44 Z 4 57
+	FrameIndex LZ45 A 4 58
+	FrameIndex LZ45 B 4 59
+	FrameIndex LZ45 C 4 60
+	FrameIndex LZ45 D 4 61
+	FrameIndex LZ45 E 4 62
+	FrameIndex LZ45 F 4 63
+	FrameIndex LZ45 G 4 64
+	FrameIndex LZ45 H 4 65
+	FrameIndex LZ45 I 4 66
+	FrameIndex LZ45 J 4 67
+	FrameIndex LZ45 K 4 68
+	FrameIndex LZ45 L 4 69
+	FrameIndex LZ45 M 4 70
+	FrameIndex LZ45 N 4 71
+}
+
+// RSQ_Off_MG42: placement 41
+Model RSQ_Off_MG42
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p041.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.7300 -2.8590 -0.4420
+	AngleOffset -3.8474
+	ForceCullBackfaces
+	FrameIndex LZ35 O 4 0
+	FrameIndex LZ35 P 4 1
+	FrameIndex LZ35 Q 4 2
+	FrameIndex LZ35 R 4 3
+	FrameIndex LZ35 S 4 4
+	FrameIndex LZ35 T 4 5
+	FrameIndex LZ35 U 4 6
+	FrameIndex LZ35 V 4 7
+	FrameIndex LZ35 W 4 8
+	FrameIndex LZ35 X 4 9
+	FrameIndex LZ35 Y 4 10
+	FrameIndex LZ35 Z 4 11
+	FrameIndex LZ36 A 4 12
+	FrameIndex LZ36 B 4 13
+	FrameIndex LZ36 C 4 14
+	FrameIndex LZ36 D 4 15
+	FrameIndex LZ36 E 4 16
+	FrameIndex LZ36 F 4 17
+	FrameIndex LZ36 G 4 18
+	FrameIndex LZ36 H 4 19
+	FrameIndex LZ36 I 4 20
+	FrameIndex LZ36 J 4 21
+	FrameIndex LZ36 K 4 22
+	FrameIndex LZ36 L 4 23
+	FrameIndex LZ36 M 4 24
+	FrameIndex LZ36 N 4 25
+	FrameIndex LZ36 O 4 26
+	FrameIndex LZ36 P 4 27
+	FrameIndex LZ36 Q 4 28
+	FrameIndex LZ36 R 4 29
+	FrameIndex LZ36 S 4 30
+	FrameIndex LZ36 T 4 31
+	FrameIndex LZ36 U 4 32
+	FrameIndex LZ36 V 4 33
+	FrameIndex LZ36 W 4 34
+	FrameIndex LZ36 X 4 35
+	FrameIndex LZ36 Y 4 36
+	FrameIndex LZ36 Z 4 37
+	FrameIndex LZ37 A 4 38
+	FrameIndex LZ37 B 4 39
+	FrameIndex LZ37 C 4 40
+	FrameIndex LZ37 D 4 41
+	FrameIndex LZ37 E 4 42
+	FrameIndex LZ37 F 4 43
+	FrameIndex LZ37 G 4 44
+	FrameIndex LZ37 H 4 45
+	FrameIndex LZ37 I 4 46
+	FrameIndex LZ37 J 4 47
+	FrameIndex LZ37 K 4 48
+	FrameIndex LZ37 L 4 49
+	FrameIndex LZ37 M 4 50
+	FrameIndex LZ37 N 4 51
+	FrameIndex LZ37 O 4 52
+	FrameIndex LZ37 P 4 53
+	FrameIndex LZ37 Q 4 54
+	FrameIndex LZ37 R 4 55
+	FrameIndex LZ37 S 4 56
+	FrameIndex LZ37 T 4 57
+	FrameIndex LZ37 U 4 58
+	FrameIndex LZ37 V 4 59
+	FrameIndex LZ37 W 4 60
+	FrameIndex LZ37 X 4 61
+	FrameIndex LZ37 Y 4 62
+	FrameIndex LZ37 Z 4 63
+	FrameIndex LZ38 A 4 64
+	FrameIndex LZ38 B 4 65
+	FrameIndex LZ38 C 4 66
+	FrameIndex LZ38 D 4 67
+	FrameIndex LZ38 E 4 68
+	FrameIndex LZ38 F 4 69
+	FrameIndex LZ38 G 4 70
+	FrameIndex LZ38 H 4 71
+}
+
+// RSQ_Off_MG42: placement 42
+Model RSQ_Off_MG42
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p042.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.7300 -2.8590 -0.4420
+	AngleOffset -3.7602
+	ForceCullBackfaces
+	FrameIndex LZ38 I 4 0
+	FrameIndex LZ38 J 4 1
+	FrameIndex LZ38 K 4 2
+	FrameIndex LZ38 L 4 3
+	FrameIndex LZ38 M 4 4
+	FrameIndex LZ38 N 4 5
+	FrameIndex LZ38 O 4 6
+	FrameIndex LZ38 P 4 7
+	FrameIndex LZ38 Q 4 8
+	FrameIndex LZ38 R 4 9
+	FrameIndex LZ38 S 4 10
+	FrameIndex LZ38 T 4 11
+	FrameIndex LZ38 U 4 12
+	FrameIndex LZ38 V 4 13
+	FrameIndex LZ38 W 4 14
+	FrameIndex LZ38 X 4 15
+	FrameIndex LZ38 Y 4 16
+	FrameIndex LZ38 Z 4 17
+	FrameIndex LZ39 A 4 18
+	FrameIndex LZ39 B 4 19
+	FrameIndex LZ39 C 4 20
+	FrameIndex LZ39 D 4 21
+	FrameIndex LZ39 E 4 22
+	FrameIndex LZ39 F 4 23
+	FrameIndex LZ39 G 4 24
+	FrameIndex LZ39 H 4 25
+	FrameIndex LZ39 I 4 26
+	FrameIndex LZ39 J 4 27
+	FrameIndex LZ39 K 4 28
+	FrameIndex LZ39 L 4 29
+	FrameIndex LZ39 M 4 30
+	FrameIndex LZ39 N 4 31
+	FrameIndex LZ39 O 4 32
+	FrameIndex LZ39 P 4 33
+	FrameIndex LZ39 Q 4 34
+	FrameIndex LZ39 R 4 35
+	FrameIndex LZ39 S 4 36
+	FrameIndex LZ39 T 4 37
+	FrameIndex LZ39 U 4 38
+	FrameIndex LZ39 V 4 39
+	FrameIndex LZ39 W 4 40
+	FrameIndex LZ39 X 4 41
+	FrameIndex LZ39 Y 4 42
+	FrameIndex LZ39 Z 4 43
+	FrameIndex LZ3A A 4 44
+	FrameIndex LZ3A B 4 45
+	FrameIndex LZ3A C 4 46
+	FrameIndex LZ3A D 4 47
+	FrameIndex LZ3A E 4 48
+	FrameIndex LZ3A F 4 49
+	FrameIndex LZ3A G 4 50
+	FrameIndex LZ3A H 4 51
+	FrameIndex LZ3A I 4 52
+	FrameIndex LZ3A J 4 53
+	FrameIndex LZ3A K 4 54
+	FrameIndex LZ3A L 4 55
+	FrameIndex LZ3A M 4 56
+	FrameIndex LZ3A N 4 57
+	FrameIndex LZ3A O 4 58
+	FrameIndex LZ3A P 4 59
+	FrameIndex LZ3A Q 4 60
+	FrameIndex LZ3A R 4 61
+	FrameIndex LZ3A S 4 62
+	FrameIndex LZ3A T 4 63
+	FrameIndex LZ3A U 4 64
+	FrameIndex LZ3A V 4 65
+	FrameIndex LZ3A W 4 66
+	FrameIndex LZ3A X 4 67
+	FrameIndex LZ3A Y 4 68
+	FrameIndex LZ3A Z 4 69
+	FrameIndex LZ3B A 4 70
+	FrameIndex LZ3B B 4 71
+}
+
+// RSQ_Off_MG42: placement 43
+Model RSQ_Off_MG42
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p043.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.7300 -2.8590 -0.4420
+	AngleOffset -3.6725
+	ForceCullBackfaces
+	FrameIndex LZ3B C 4 0
+	FrameIndex LZ3B D 4 1
+	FrameIndex LZ3B E 4 2
+	FrameIndex LZ3B F 4 3
+	FrameIndex LZ3B G 4 4
+	FrameIndex LZ3B H 4 5
+	FrameIndex LZ3B I 4 6
+	FrameIndex LZ3B J 4 7
+	FrameIndex LZ3B K 4 8
+	FrameIndex LZ3B L 4 9
+	FrameIndex LZ3B M 4 10
+	FrameIndex LZ3B N 4 11
+	FrameIndex LZ3B O 4 12
+	FrameIndex LZ3B P 4 13
+	FrameIndex LZ3B Q 4 14
+	FrameIndex LZ3B R 4 15
+	FrameIndex LZ3B S 4 16
+	FrameIndex LZ3B T 4 17
+	FrameIndex LZ3B U 4 18
+	FrameIndex LZ3B V 4 19
+	FrameIndex LZ3B W 4 20
+	FrameIndex LZ3B X 4 21
+	FrameIndex LZ3B Y 4 22
+	FrameIndex LZ3B Z 4 23
+	FrameIndex LZ3C A 4 24
+	FrameIndex LZ3C B 4 25
+	FrameIndex LZ3C C 4 26
+	FrameIndex LZ3C D 4 27
+	FrameIndex LZ3C E 4 28
+	FrameIndex LZ3C F 4 29
+	FrameIndex LZ3C G 4 30
+	FrameIndex LZ3C H 4 31
+	FrameIndex LZ3C I 4 32
+	FrameIndex LZ3C J 4 33
+	FrameIndex LZ3C K 4 34
+	FrameIndex LZ3C L 4 35
+	FrameIndex LZ3C M 4 36
+	FrameIndex LZ3C N 4 37
+	FrameIndex LZ3C O 4 38
+	FrameIndex LZ3C P 4 39
+	FrameIndex LZ3C Q 4 40
+	FrameIndex LZ3C R 4 41
+	FrameIndex LZ3C S 4 42
+	FrameIndex LZ3C T 4 43
+	FrameIndex LZ3C U 4 44
+	FrameIndex LZ3C V 4 45
+	FrameIndex LZ3C W 4 46
+	FrameIndex LZ3C X 4 47
+	FrameIndex LZ3C Y 4 48
+	FrameIndex LZ3C Z 4 49
+	FrameIndex LZ3D A 4 50
+	FrameIndex LZ3D B 4 51
+	FrameIndex LZ3D C 4 52
+	FrameIndex LZ3D D 4 53
+	FrameIndex LZ3D E 4 54
+	FrameIndex LZ3D F 4 55
+	FrameIndex LZ3D G 4 56
+	FrameIndex LZ3D H 4 57
+	FrameIndex LZ3D I 4 58
+	FrameIndex LZ3D J 4 59
+	FrameIndex LZ3D K 4 60
+	FrameIndex LZ3D L 4 61
+	FrameIndex LZ3D M 4 62
+	FrameIndex LZ3D N 4 63
+	FrameIndex LZ3D O 4 64
+	FrameIndex LZ3D P 4 65
+	FrameIndex LZ3D Q 4 66
+	FrameIndex LZ3D R 4 67
+	FrameIndex LZ3D S 4 68
+	FrameIndex LZ3D T 4 69
+	FrameIndex LZ3D U 4 70
+	FrameIndex LZ3D V 4 71
+}
+
 // RSQ_Off_MP40: placement 40
 Model RSQ_Off_MP40
 {
@@ -13689,6 +14029,686 @@ Model RSQ_Off_MP40
 	FrameIndex LZ35 L 4 69
 	FrameIndex LZ35 M 4 70
 	FrameIndex LZ35 N 4 71
+}
+
+// RSQ_Off_Machinegun: placement 94
+Model RSQ_Off_Machinegun
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p094.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.6120 -3.9670 -2.0370
+	AngleOffset -3.8474
+	ForceCullBackfaces
+	FrameIndex LZ78 I 4 0
+	FrameIndex LZ78 J 4 1
+	FrameIndex LZ78 K 4 2
+	FrameIndex LZ78 L 4 3
+	FrameIndex LZ78 M 4 4
+	FrameIndex LZ78 N 4 5
+	FrameIndex LZ78 O 4 6
+	FrameIndex LZ78 P 4 7
+	FrameIndex LZ78 Q 4 8
+	FrameIndex LZ78 R 4 9
+	FrameIndex LZ78 S 4 10
+	FrameIndex LZ78 T 4 11
+	FrameIndex LZ78 U 4 12
+	FrameIndex LZ78 V 4 13
+	FrameIndex LZ78 W 4 14
+	FrameIndex LZ78 X 4 15
+	FrameIndex LZ78 Y 4 16
+	FrameIndex LZ78 Z 4 17
+	FrameIndex LZ79 A 4 18
+	FrameIndex LZ79 B 4 19
+	FrameIndex LZ79 C 4 20
+	FrameIndex LZ79 D 4 21
+	FrameIndex LZ79 E 4 22
+	FrameIndex LZ79 F 4 23
+	FrameIndex LZ79 G 4 24
+	FrameIndex LZ79 H 4 25
+	FrameIndex LZ79 I 4 26
+	FrameIndex LZ79 J 4 27
+	FrameIndex LZ79 K 4 28
+	FrameIndex LZ79 L 4 29
+	FrameIndex LZ79 M 4 30
+	FrameIndex LZ79 N 4 31
+	FrameIndex LZ79 O 4 32
+	FrameIndex LZ79 P 4 33
+	FrameIndex LZ79 Q 4 34
+	FrameIndex LZ79 R 4 35
+	FrameIndex LZ79 S 4 36
+	FrameIndex LZ79 T 4 37
+	FrameIndex LZ79 U 4 38
+	FrameIndex LZ79 V 4 39
+	FrameIndex LZ79 W 4 40
+	FrameIndex LZ79 X 4 41
+	FrameIndex LZ79 Y 4 42
+	FrameIndex LZ79 Z 4 43
+	FrameIndex LZ7A A 4 44
+	FrameIndex LZ7A B 4 45
+	FrameIndex LZ7A C 4 46
+	FrameIndex LZ7A D 4 47
+	FrameIndex LZ7A E 4 48
+	FrameIndex LZ7A F 4 49
+	FrameIndex LZ7A G 4 50
+	FrameIndex LZ7A H 4 51
+	FrameIndex LZ7A I 4 52
+	FrameIndex LZ7A J 4 53
+	FrameIndex LZ7A K 4 54
+	FrameIndex LZ7A L 4 55
+	FrameIndex LZ7A M 4 56
+	FrameIndex LZ7A N 4 57
+	FrameIndex LZ7A O 4 58
+	FrameIndex LZ7A P 4 59
+	FrameIndex LZ7A Q 4 60
+	FrameIndex LZ7A R 4 61
+	FrameIndex LZ7A S 4 62
+	FrameIndex LZ7A T 4 63
+	FrameIndex LZ7A U 4 64
+	FrameIndex LZ7A V 4 65
+	FrameIndex LZ7A W 4 66
+	FrameIndex LZ7A X 4 67
+	FrameIndex LZ7A Y 4 68
+	FrameIndex LZ7A Z 4 69
+	FrameIndex LZ7B A 4 70
+	FrameIndex LZ7B B 4 71
+}
+
+// RSQ_Off_Machinegun: placement 95
+Model RSQ_Off_Machinegun
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p095.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.6120 -3.9670 -2.0370
+	AngleOffset -3.7159
+	ForceCullBackfaces
+	FrameIndex LZ7B C 4 0
+	FrameIndex LZ7B D 4 1
+	FrameIndex LZ7B E 4 2
+	FrameIndex LZ7B F 4 3
+	FrameIndex LZ7B G 4 4
+	FrameIndex LZ7B H 4 5
+	FrameIndex LZ7B I 4 6
+	FrameIndex LZ7B J 4 7
+	FrameIndex LZ7B K 4 8
+	FrameIndex LZ7B L 4 9
+	FrameIndex LZ7B M 4 10
+	FrameIndex LZ7B N 4 11
+	FrameIndex LZ7B O 4 12
+	FrameIndex LZ7B P 4 13
+	FrameIndex LZ7B Q 4 14
+	FrameIndex LZ7B R 4 15
+	FrameIndex LZ7B S 4 16
+	FrameIndex LZ7B T 4 17
+	FrameIndex LZ7B U 4 18
+	FrameIndex LZ7B V 4 19
+	FrameIndex LZ7B W 4 20
+	FrameIndex LZ7B X 4 21
+	FrameIndex LZ7B Y 4 22
+	FrameIndex LZ7B Z 4 23
+	FrameIndex LZ7C A 4 24
+	FrameIndex LZ7C B 4 25
+	FrameIndex LZ7C C 4 26
+	FrameIndex LZ7C D 4 27
+	FrameIndex LZ7C E 4 28
+	FrameIndex LZ7C F 4 29
+	FrameIndex LZ7C G 4 30
+	FrameIndex LZ7C H 4 31
+	FrameIndex LZ7C I 4 32
+	FrameIndex LZ7C J 4 33
+	FrameIndex LZ7C K 4 34
+	FrameIndex LZ7C L 4 35
+	FrameIndex LZ7C M 4 36
+	FrameIndex LZ7C N 4 37
+	FrameIndex LZ7C O 4 38
+	FrameIndex LZ7C P 4 39
+	FrameIndex LZ7C Q 4 40
+	FrameIndex LZ7C R 4 41
+	FrameIndex LZ7C S 4 42
+	FrameIndex LZ7C T 4 43
+	FrameIndex LZ7C U 4 44
+	FrameIndex LZ7C V 4 45
+	FrameIndex LZ7C W 4 46
+	FrameIndex LZ7C X 4 47
+	FrameIndex LZ7C Y 4 48
+	FrameIndex LZ7C Z 4 49
+	FrameIndex LZ7D A 4 50
+	FrameIndex LZ7D B 4 51
+	FrameIndex LZ7D C 4 52
+	FrameIndex LZ7D D 4 53
+	FrameIndex LZ7D E 4 54
+	FrameIndex LZ7D F 4 55
+	FrameIndex LZ7D G 4 56
+	FrameIndex LZ7D H 4 57
+	FrameIndex LZ7D I 4 58
+	FrameIndex LZ7D J 4 59
+	FrameIndex LZ7D K 4 60
+	FrameIndex LZ7D L 4 61
+	FrameIndex LZ7D M 4 62
+	FrameIndex LZ7D N 4 63
+	FrameIndex LZ7D O 4 64
+	FrameIndex LZ7D P 4 65
+	FrameIndex LZ7D Q 4 66
+	FrameIndex LZ7D R 4 67
+	FrameIndex LZ7D S 4 68
+	FrameIndex LZ7D T 4 69
+	FrameIndex LZ7D U 4 70
+	FrameIndex LZ7D V 4 71
+}
+
+// RSQ_Off_Machinegun: placement 96
+Model RSQ_Off_Machinegun
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p096.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.6120 -3.9670 -2.0370
+	AngleOffset -3.7343
+	ForceCullBackfaces
+	FrameIndex LZ7D W 4 0
+	FrameIndex LZ7D X 4 1
+	FrameIndex LZ7D Y 4 2
+	FrameIndex LZ7D Z 4 3
+	FrameIndex LZ7E A 4 4
+	FrameIndex LZ7E B 4 5
+	FrameIndex LZ7E C 4 6
+	FrameIndex LZ7E D 4 7
+	FrameIndex LZ7E E 4 8
+	FrameIndex LZ7E F 4 9
+	FrameIndex LZ7E G 4 10
+	FrameIndex LZ7E H 4 11
+	FrameIndex LZ7E I 4 12
+	FrameIndex LZ7E J 4 13
+	FrameIndex LZ7E K 4 14
+	FrameIndex LZ7E L 4 15
+	FrameIndex LZ7E M 4 16
+	FrameIndex LZ7E N 4 17
+	FrameIndex LZ7E O 4 18
+	FrameIndex LZ7E P 4 19
+	FrameIndex LZ7E Q 4 20
+	FrameIndex LZ7E R 4 21
+	FrameIndex LZ7E S 4 22
+	FrameIndex LZ7E T 4 23
+	FrameIndex LZ7E U 4 24
+	FrameIndex LZ7E V 4 25
+	FrameIndex LZ7E W 4 26
+	FrameIndex LZ7E X 4 27
+	FrameIndex LZ7E Y 4 28
+	FrameIndex LZ7E Z 4 29
+	FrameIndex LZ7F A 4 30
+	FrameIndex LZ7F B 4 31
+	FrameIndex LZ7F C 4 32
+	FrameIndex LZ7F D 4 33
+	FrameIndex LZ7F E 4 34
+	FrameIndex LZ7F F 4 35
+	FrameIndex LZ7F G 4 36
+	FrameIndex LZ7F H 4 37
+	FrameIndex LZ7F I 4 38
+	FrameIndex LZ7F J 4 39
+	FrameIndex LZ7F K 4 40
+	FrameIndex LZ7F L 4 41
+	FrameIndex LZ7F M 4 42
+	FrameIndex LZ7F N 4 43
+	FrameIndex LZ7F O 4 44
+	FrameIndex LZ7F P 4 45
+	FrameIndex LZ7F Q 4 46
+	FrameIndex LZ7F R 4 47
+	FrameIndex LZ7F S 4 48
+	FrameIndex LZ7F T 4 49
+	FrameIndex LZ7F U 4 50
+	FrameIndex LZ7F V 4 51
+	FrameIndex LZ7F W 4 52
+	FrameIndex LZ7F X 4 53
+	FrameIndex LZ7F Y 4 54
+	FrameIndex LZ7F Z 4 55
+	FrameIndex LZ7G A 4 56
+	FrameIndex LZ7G B 4 57
+	FrameIndex LZ7G C 4 58
+	FrameIndex LZ7G D 4 59
+	FrameIndex LZ7G E 4 60
+	FrameIndex LZ7G F 4 61
+	FrameIndex LZ7G G 4 62
+	FrameIndex LZ7G H 4 63
+	FrameIndex LZ7G I 4 64
+	FrameIndex LZ7G J 4 65
+	FrameIndex LZ7G K 4 66
+	FrameIndex LZ7G L 4 67
+	FrameIndex LZ7G M 4 68
+	FrameIndex LZ7G N 4 69
+	FrameIndex LZ7G O 4 70
+	FrameIndex LZ7G P 4 71
+}
+
+// RSQ_Off_Machinegun: placement 97
+Model RSQ_Off_Machinegun
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p097.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.6120 -3.9670 -2.0370
+	AngleOffset -3.7817
+	ForceCullBackfaces
+	FrameIndex LZ7G Q 4 0
+	FrameIndex LZ7G R 4 1
+	FrameIndex LZ7G S 4 2
+	FrameIndex LZ7G T 4 3
+	FrameIndex LZ7G U 4 4
+	FrameIndex LZ7G V 4 5
+	FrameIndex LZ7G W 4 6
+	FrameIndex LZ7G X 4 7
+	FrameIndex LZ7G Y 4 8
+	FrameIndex LZ7G Z 4 9
+	FrameIndex LZ7H A 4 10
+	FrameIndex LZ7H B 4 11
+	FrameIndex LZ7H C 4 12
+	FrameIndex LZ7H D 4 13
+	FrameIndex LZ7H E 4 14
+	FrameIndex LZ7H F 4 15
+	FrameIndex LZ7H G 4 16
+	FrameIndex LZ7H H 4 17
+	FrameIndex LZ7H I 4 18
+	FrameIndex LZ7H J 4 19
+	FrameIndex LZ7H K 4 20
+	FrameIndex LZ7H L 4 21
+	FrameIndex LZ7H M 4 22
+	FrameIndex LZ7H N 4 23
+	FrameIndex LZ7H O 4 24
+	FrameIndex LZ7H P 4 25
+	FrameIndex LZ7H Q 4 26
+	FrameIndex LZ7H R 4 27
+	FrameIndex LZ7H S 4 28
+	FrameIndex LZ7H T 4 29
+	FrameIndex LZ7H U 4 30
+	FrameIndex LZ7H V 4 31
+	FrameIndex LZ7H W 4 32
+	FrameIndex LZ7H X 4 33
+	FrameIndex LZ7H Y 4 34
+	FrameIndex LZ7H Z 4 35
+	FrameIndex LZ7I A 4 36
+	FrameIndex LZ7I B 4 37
+	FrameIndex LZ7I C 4 38
+	FrameIndex LZ7I D 4 39
+	FrameIndex LZ7I E 4 40
+	FrameIndex LZ7I F 4 41
+	FrameIndex LZ7I G 4 42
+	FrameIndex LZ7I H 4 43
+	FrameIndex LZ7I I 4 44
+	FrameIndex LZ7I J 4 45
+	FrameIndex LZ7I K 4 46
+	FrameIndex LZ7I L 4 47
+	FrameIndex LZ7I M 4 48
+	FrameIndex LZ7I N 4 49
+	FrameIndex LZ7I O 4 50
+	FrameIndex LZ7I P 4 51
+	FrameIndex LZ7I Q 4 52
+	FrameIndex LZ7I R 4 53
+	FrameIndex LZ7I S 4 54
+	FrameIndex LZ7I T 4 55
+	FrameIndex LZ7I U 4 56
+	FrameIndex LZ7I V 4 57
+	FrameIndex LZ7I W 4 58
+	FrameIndex LZ7I X 4 59
+	FrameIndex LZ7I Y 4 60
+	FrameIndex LZ7I Z 4 61
+	FrameIndex LZ7J A 4 62
+	FrameIndex LZ7J B 4 63
+	FrameIndex LZ7J C 4 64
+	FrameIndex LZ7J D 4 65
+	FrameIndex LZ7J E 4 66
+	FrameIndex LZ7J F 4 67
+	FrameIndex LZ7J G 4 68
+	FrameIndex LZ7J H 4 69
+	FrameIndex LZ7J I 4 70
+	FrameIndex LZ7J J 4 71
+}
+
+// RSQ_Off_Machinegun: placement 98
+Model RSQ_Off_Machinegun
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p098.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.6120 -3.9670 -2.0370
+	AngleOffset -3.8474
+	ForceCullBackfaces
+	FrameIndex LZ7J K 4 0
+	FrameIndex LZ7J L 4 1
+	FrameIndex LZ7J M 4 2
+	FrameIndex LZ7J N 4 3
+	FrameIndex LZ7J O 4 4
+	FrameIndex LZ7J P 4 5
+	FrameIndex LZ7J Q 4 6
+	FrameIndex LZ7J R 4 7
+	FrameIndex LZ7J S 4 8
+	FrameIndex LZ7J T 4 9
+	FrameIndex LZ7J U 4 10
+	FrameIndex LZ7J V 4 11
+	FrameIndex LZ7J W 4 12
+	FrameIndex LZ7J X 4 13
+	FrameIndex LZ7J Y 4 14
+	FrameIndex LZ7J Z 4 15
+	FrameIndex LZ7K A 4 16
+	FrameIndex LZ7K B 4 17
+	FrameIndex LZ7K C 4 18
+	FrameIndex LZ7K D 4 19
+	FrameIndex LZ7K E 4 20
+	FrameIndex LZ7K F 4 21
+	FrameIndex LZ7K G 4 22
+	FrameIndex LZ7K H 4 23
+	FrameIndex LZ7K I 4 24
+	FrameIndex LZ7K J 4 25
+	FrameIndex LZ7K K 4 26
+	FrameIndex LZ7K L 4 27
+	FrameIndex LZ7K M 4 28
+	FrameIndex LZ7K N 4 29
+	FrameIndex LZ7K O 4 30
+	FrameIndex LZ7K P 4 31
+	FrameIndex LZ7K Q 4 32
+	FrameIndex LZ7K R 4 33
+	FrameIndex LZ7K S 4 34
+	FrameIndex LZ7K T 4 35
+	FrameIndex LZ7K U 4 36
+	FrameIndex LZ7K V 4 37
+	FrameIndex LZ7K W 4 38
+	FrameIndex LZ7K X 4 39
+	FrameIndex LZ7K Y 4 40
+	FrameIndex LZ7K Z 4 41
+	FrameIndex LZ7L A 4 42
+	FrameIndex LZ7L B 4 43
+	FrameIndex LZ7L C 4 44
+	FrameIndex LZ7L D 4 45
+	FrameIndex LZ7L E 4 46
+	FrameIndex LZ7L F 4 47
+	FrameIndex LZ7L G 4 48
+	FrameIndex LZ7L H 4 49
+	FrameIndex LZ7L I 4 50
+	FrameIndex LZ7L J 4 51
+	FrameIndex LZ7L K 4 52
+	FrameIndex LZ7L L 4 53
+	FrameIndex LZ7L M 4 54
+	FrameIndex LZ7L N 4 55
+	FrameIndex LZ7L O 4 56
+	FrameIndex LZ7L P 4 57
+	FrameIndex LZ7L Q 4 58
+	FrameIndex LZ7L R 4 59
+	FrameIndex LZ7L S 4 60
+	FrameIndex LZ7L T 4 61
+	FrameIndex LZ7L U 4 62
+	FrameIndex LZ7L V 4 63
+	FrameIndex LZ7L W 4 64
+	FrameIndex LZ7L X 4 65
+	FrameIndex LZ7L Y 4 66
+	FrameIndex LZ7L Z 4 67
+	FrameIndex LZ7M A 4 68
+	FrameIndex LZ7M B 4 69
+	FrameIndex LZ7M C 4 70
+	FrameIndex LZ7M D 4 71
+}
+
+// RSQ_Off_Machinegun: placement 99
+Model RSQ_Off_Machinegun
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p099.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.6120 -3.9670 -2.0370
+	AngleOffset -3.3587
+	ForceCullBackfaces
+	FrameIndex LZ7M E 4 0
+	FrameIndex LZ7M F 4 1
+	FrameIndex LZ7M G 4 2
+	FrameIndex LZ7M H 4 3
+	FrameIndex LZ7M I 4 4
+	FrameIndex LZ7M J 4 5
+	FrameIndex LZ7M K 4 6
+	FrameIndex LZ7M L 4 7
+	FrameIndex LZ7M M 4 8
+	FrameIndex LZ7M N 4 9
+	FrameIndex LZ7M O 4 10
+	FrameIndex LZ7M P 4 11
+	FrameIndex LZ7M Q 4 12
+	FrameIndex LZ7M R 4 13
+	FrameIndex LZ7M S 4 14
+	FrameIndex LZ7M T 4 15
+	FrameIndex LZ7M U 4 16
+	FrameIndex LZ7M V 4 17
+	FrameIndex LZ7M W 4 18
+	FrameIndex LZ7M X 4 19
+	FrameIndex LZ7M Y 4 20
+	FrameIndex LZ7M Z 4 21
+	FrameIndex LZ7N A 4 22
+	FrameIndex LZ7N B 4 23
+	FrameIndex LZ7N C 4 24
+	FrameIndex LZ7N D 4 25
+	FrameIndex LZ7N E 4 26
+	FrameIndex LZ7N F 4 27
+	FrameIndex LZ7N G 4 28
+	FrameIndex LZ7N H 4 29
+	FrameIndex LZ7N I 4 30
+	FrameIndex LZ7N J 4 31
+	FrameIndex LZ7N K 4 32
+	FrameIndex LZ7N L 4 33
+	FrameIndex LZ7N M 4 34
+	FrameIndex LZ7N N 4 35
+	FrameIndex LZ7N O 4 36
+	FrameIndex LZ7N P 4 37
+	FrameIndex LZ7N Q 4 38
+	FrameIndex LZ7N R 4 39
+	FrameIndex LZ7N S 4 40
+	FrameIndex LZ7N T 4 41
+	FrameIndex LZ7N U 4 42
+	FrameIndex LZ7N V 4 43
+	FrameIndex LZ7N W 4 44
+	FrameIndex LZ7N X 4 45
+	FrameIndex LZ7N Y 4 46
+	FrameIndex LZ7N Z 4 47
+	FrameIndex LZ7O A 4 48
+	FrameIndex LZ7O B 4 49
+	FrameIndex LZ7O C 4 50
+	FrameIndex LZ7O D 4 51
+	FrameIndex LZ7O E 4 52
+	FrameIndex LZ7O F 4 53
+	FrameIndex LZ7O G 4 54
+	FrameIndex LZ7O H 4 55
+	FrameIndex LZ7O I 4 56
+	FrameIndex LZ7O J 4 57
+	FrameIndex LZ7O K 4 58
+	FrameIndex LZ7O L 4 59
+	FrameIndex LZ7O M 4 60
+	FrameIndex LZ7O N 4 61
+	FrameIndex LZ7O O 4 62
+	FrameIndex LZ7O P 4 63
+	FrameIndex LZ7O Q 4 64
+	FrameIndex LZ7O R 4 65
+	FrameIndex LZ7O S 4 66
+	FrameIndex LZ7O T 4 67
+	FrameIndex LZ7O U 4 68
+	FrameIndex LZ7O V 4 69
+	FrameIndex LZ7O W 4 70
+	FrameIndex LZ7O X 4 71
+}
+
+// RSQ_Off_Machinegun: placement 100
+Model RSQ_Off_Machinegun
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p100.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.6120 -3.9670 -2.0370
+	AngleOffset -3.3588
+	ForceCullBackfaces
+	FrameIndex LZ7O Y 4 0
+	FrameIndex LZ7O Z 4 1
+	FrameIndex LZ7P A 4 2
+	FrameIndex LZ7P B 4 3
+	FrameIndex LZ7P C 4 4
+	FrameIndex LZ7P D 4 5
+	FrameIndex LZ7P E 4 6
+	FrameIndex LZ7P F 4 7
+	FrameIndex LZ7P G 4 8
+	FrameIndex LZ7P H 4 9
+	FrameIndex LZ7P I 4 10
+	FrameIndex LZ7P J 4 11
+	FrameIndex LZ7P K 4 12
+	FrameIndex LZ7P L 4 13
+	FrameIndex LZ7P M 4 14
+	FrameIndex LZ7P N 4 15
+	FrameIndex LZ7P O 4 16
+	FrameIndex LZ7P P 4 17
+	FrameIndex LZ7P Q 4 18
+	FrameIndex LZ7P R 4 19
+	FrameIndex LZ7P S 4 20
+	FrameIndex LZ7P T 4 21
+	FrameIndex LZ7P U 4 22
+	FrameIndex LZ7P V 4 23
+	FrameIndex LZ7P W 4 24
+	FrameIndex LZ7P X 4 25
+	FrameIndex LZ7P Y 4 26
+	FrameIndex LZ7P Z 4 27
+	FrameIndex LZ7Q A 4 28
+	FrameIndex LZ7Q B 4 29
+	FrameIndex LZ7Q C 4 30
+	FrameIndex LZ7Q D 4 31
+	FrameIndex LZ7Q E 4 32
+	FrameIndex LZ7Q F 4 33
+	FrameIndex LZ7Q G 4 34
+	FrameIndex LZ7Q H 4 35
+	FrameIndex LZ7Q I 4 36
+	FrameIndex LZ7Q J 4 37
+	FrameIndex LZ7Q K 4 38
+	FrameIndex LZ7Q L 4 39
+	FrameIndex LZ7Q M 4 40
+	FrameIndex LZ7Q N 4 41
+	FrameIndex LZ7Q O 4 42
+	FrameIndex LZ7Q P 4 43
+	FrameIndex LZ7Q Q 4 44
+	FrameIndex LZ7Q R 4 45
+	FrameIndex LZ7Q S 4 46
+	FrameIndex LZ7Q T 4 47
+	FrameIndex LZ7Q U 4 48
+	FrameIndex LZ7Q V 4 49
+	FrameIndex LZ7Q W 4 50
+	FrameIndex LZ7Q X 4 51
+	FrameIndex LZ7Q Y 4 52
+	FrameIndex LZ7Q Z 4 53
+	FrameIndex LZ7R A 4 54
+	FrameIndex LZ7R B 4 55
+	FrameIndex LZ7R C 4 56
+	FrameIndex LZ7R D 4 57
+	FrameIndex LZ7R E 4 58
+	FrameIndex LZ7R F 4 59
+	FrameIndex LZ7R G 4 60
+	FrameIndex LZ7R H 4 61
+	FrameIndex LZ7R I 4 62
+	FrameIndex LZ7R J 4 63
+	FrameIndex LZ7R K 4 64
+	FrameIndex LZ7R L 4 65
+	FrameIndex LZ7R M 4 66
+	FrameIndex LZ7R N 4 67
+	FrameIndex LZ7R O 4 68
+	FrameIndex LZ7R P 4 69
+	FrameIndex LZ7R Q 4 70
+	FrameIndex LZ7R R 4 71
+}
+
+// RSQ_Off_Machinegun: placement 101
+Model RSQ_Off_Machinegun
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p101.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -0.6120 -3.9670 -2.0370
+	AngleOffset -3.7128
+	ForceCullBackfaces
+	FrameIndex LZ7R S 4 0
+	FrameIndex LZ7R T 4 1
+	FrameIndex LZ7R U 4 2
+	FrameIndex LZ7R V 4 3
+	FrameIndex LZ7R W 4 4
+	FrameIndex LZ7R X 4 5
+	FrameIndex LZ7R Y 4 6
+	FrameIndex LZ7R Z 4 7
+	FrameIndex LZ7S A 4 8
+	FrameIndex LZ7S B 4 9
+	FrameIndex LZ7S C 4 10
+	FrameIndex LZ7S D 4 11
+	FrameIndex LZ7S E 4 12
+	FrameIndex LZ7S F 4 13
+	FrameIndex LZ7S G 4 14
+	FrameIndex LZ7S H 4 15
+	FrameIndex LZ7S I 4 16
+	FrameIndex LZ7S J 4 17
+	FrameIndex LZ7S K 4 18
+	FrameIndex LZ7S L 4 19
+	FrameIndex LZ7S M 4 20
+	FrameIndex LZ7S N 4 21
+	FrameIndex LZ7S O 4 22
+	FrameIndex LZ7S P 4 23
+	FrameIndex LZ7S Q 4 24
+	FrameIndex LZ7S R 4 25
+	FrameIndex LZ7S S 4 26
+	FrameIndex LZ7S T 4 27
+	FrameIndex LZ7S U 4 28
+	FrameIndex LZ7S V 4 29
+	FrameIndex LZ7S W 4 30
+	FrameIndex LZ7S X 4 31
+	FrameIndex LZ7S Y 4 32
+	FrameIndex LZ7S Z 4 33
+	FrameIndex LZ7T A 4 34
+	FrameIndex LZ7T B 4 35
+	FrameIndex LZ7T C 4 36
+	FrameIndex LZ7T D 4 37
+	FrameIndex LZ7T E 4 38
+	FrameIndex LZ7T F 4 39
+	FrameIndex LZ7T G 4 40
+	FrameIndex LZ7T H 4 41
+	FrameIndex LZ7T I 4 42
+	FrameIndex LZ7T J 4 43
+	FrameIndex LZ7T K 4 44
+	FrameIndex LZ7T L 4 45
+	FrameIndex LZ7T M 4 46
+	FrameIndex LZ7T N 4 47
+	FrameIndex LZ7T O 4 48
+	FrameIndex LZ7T P 4 49
+	FrameIndex LZ7T Q 4 50
+	FrameIndex LZ7T R 4 51
+	FrameIndex LZ7T S 4 52
+	FrameIndex LZ7T T 4 53
+	FrameIndex LZ7T U 4 54
+	FrameIndex LZ7T V 4 55
+	FrameIndex LZ7T W 4 56
+	FrameIndex LZ7T X 4 57
+	FrameIndex LZ7T Y 4 58
+	FrameIndex LZ7T Z 4 59
+	FrameIndex LZ7U A 4 60
+	FrameIndex LZ7U B 4 61
+	FrameIndex LZ7U C 4 62
+	FrameIndex LZ7U D 4 63
+	FrameIndex LZ7U E 4 64
+	FrameIndex LZ7U F 4 65
+	FrameIndex LZ7U G 4 66
+	FrameIndex LZ7U H 4 67
+	FrameIndex LZ7U I 4 68
+	FrameIndex LZ7U J 4 69
+	FrameIndex LZ7U K 4 70
+	FrameIndex LZ7U L 4 71
 }
 
 // RSQ_Off_Plasma_Gun: placement 30
@@ -16836,6 +17856,176 @@ Model RSQ_Off_Rifle
 	FrameIndex LZ0J J 4 71
 }
 
+// RSQ_Off_Rocket_Launcher: placement 28
+Model RSQ_Off_Rocket_Launcher
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p028.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset 0.2590 -4.6080 0.6570
+	AngleOffset -3.8231
+	ForceCullBackfaces
+	FrameIndex LZ25 O 4 0
+	FrameIndex LZ25 P 4 1
+	FrameIndex LZ25 Q 4 2
+	FrameIndex LZ25 R 4 3
+	FrameIndex LZ25 S 4 4
+	FrameIndex LZ25 T 4 5
+	FrameIndex LZ25 U 4 6
+	FrameIndex LZ25 V 4 7
+	FrameIndex LZ25 W 4 8
+	FrameIndex LZ25 X 4 9
+	FrameIndex LZ25 Y 4 10
+	FrameIndex LZ25 Z 4 11
+	FrameIndex LZ26 A 4 12
+	FrameIndex LZ26 B 4 13
+	FrameIndex LZ26 C 4 14
+	FrameIndex LZ26 D 4 15
+	FrameIndex LZ26 E 4 16
+	FrameIndex LZ26 F 4 17
+	FrameIndex LZ26 G 4 18
+	FrameIndex LZ26 H 4 19
+	FrameIndex LZ26 I 4 20
+	FrameIndex LZ26 J 4 21
+	FrameIndex LZ26 K 4 22
+	FrameIndex LZ26 L 4 23
+	FrameIndex LZ26 M 4 24
+	FrameIndex LZ26 N 4 25
+	FrameIndex LZ26 O 4 26
+	FrameIndex LZ26 P 4 27
+	FrameIndex LZ26 Q 4 28
+	FrameIndex LZ26 R 4 29
+	FrameIndex LZ26 S 4 30
+	FrameIndex LZ26 T 4 31
+	FrameIndex LZ26 U 4 32
+	FrameIndex LZ26 V 4 33
+	FrameIndex LZ26 W 4 34
+	FrameIndex LZ26 X 4 35
+	FrameIndex LZ26 Y 4 36
+	FrameIndex LZ26 Z 4 37
+	FrameIndex LZ27 A 4 38
+	FrameIndex LZ27 B 4 39
+	FrameIndex LZ27 C 4 40
+	FrameIndex LZ27 D 4 41
+	FrameIndex LZ27 E 4 42
+	FrameIndex LZ27 F 4 43
+	FrameIndex LZ27 G 4 44
+	FrameIndex LZ27 H 4 45
+	FrameIndex LZ27 I 4 46
+	FrameIndex LZ27 J 4 47
+	FrameIndex LZ27 K 4 48
+	FrameIndex LZ27 L 4 49
+	FrameIndex LZ27 M 4 50
+	FrameIndex LZ27 N 4 51
+	FrameIndex LZ27 O 4 52
+	FrameIndex LZ27 P 4 53
+	FrameIndex LZ27 Q 4 54
+	FrameIndex LZ27 R 4 55
+	FrameIndex LZ27 S 4 56
+	FrameIndex LZ27 T 4 57
+	FrameIndex LZ27 U 4 58
+	FrameIndex LZ27 V 4 59
+	FrameIndex LZ27 W 4 60
+	FrameIndex LZ27 X 4 61
+	FrameIndex LZ27 Y 4 62
+	FrameIndex LZ27 Z 4 63
+	FrameIndex LZ28 A 4 64
+	FrameIndex LZ28 B 4 65
+	FrameIndex LZ28 C 4 66
+	FrameIndex LZ28 D 4 67
+	FrameIndex LZ28 E 4 68
+	FrameIndex LZ28 F 4 69
+	FrameIndex LZ28 G 4 70
+	FrameIndex LZ28 H 4 71
+}
+
+// RSQ_Off_Rocket_Launcher: placement 29
+Model RSQ_Off_Rocket_Launcher
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p029.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset 0.2590 -4.6080 0.6570
+	AngleOffset -2.1319
+	ForceCullBackfaces
+	FrameIndex LZ28 I 4 0
+	FrameIndex LZ28 J 4 1
+	FrameIndex LZ28 K 4 2
+	FrameIndex LZ28 L 4 3
+	FrameIndex LZ28 M 4 4
+	FrameIndex LZ28 N 4 5
+	FrameIndex LZ28 O 4 6
+	FrameIndex LZ28 P 4 7
+	FrameIndex LZ28 Q 4 8
+	FrameIndex LZ28 R 4 9
+	FrameIndex LZ28 S 4 10
+	FrameIndex LZ28 T 4 11
+	FrameIndex LZ28 U 4 12
+	FrameIndex LZ28 V 4 13
+	FrameIndex LZ28 W 4 14
+	FrameIndex LZ28 X 4 15
+	FrameIndex LZ28 Y 4 16
+	FrameIndex LZ28 Z 4 17
+	FrameIndex LZ29 A 4 18
+	FrameIndex LZ29 B 4 19
+	FrameIndex LZ29 C 4 20
+	FrameIndex LZ29 D 4 21
+	FrameIndex LZ29 E 4 22
+	FrameIndex LZ29 F 4 23
+	FrameIndex LZ29 G 4 24
+	FrameIndex LZ29 H 4 25
+	FrameIndex LZ29 I 4 26
+	FrameIndex LZ29 J 4 27
+	FrameIndex LZ29 K 4 28
+	FrameIndex LZ29 L 4 29
+	FrameIndex LZ29 M 4 30
+	FrameIndex LZ29 N 4 31
+	FrameIndex LZ29 O 4 32
+	FrameIndex LZ29 P 4 33
+	FrameIndex LZ29 Q 4 34
+	FrameIndex LZ29 R 4 35
+	FrameIndex LZ29 S 4 36
+	FrameIndex LZ29 T 4 37
+	FrameIndex LZ29 U 4 38
+	FrameIndex LZ29 V 4 39
+	FrameIndex LZ29 W 4 40
+	FrameIndex LZ29 X 4 41
+	FrameIndex LZ29 Y 4 42
+	FrameIndex LZ29 Z 4 43
+	FrameIndex LZ2A A 4 44
+	FrameIndex LZ2A B 4 45
+	FrameIndex LZ2A C 4 46
+	FrameIndex LZ2A D 4 47
+	FrameIndex LZ2A E 4 48
+	FrameIndex LZ2A F 4 49
+	FrameIndex LZ2A G 4 50
+	FrameIndex LZ2A H 4 51
+	FrameIndex LZ2A I 4 52
+	FrameIndex LZ2A J 4 53
+	FrameIndex LZ2A K 4 54
+	FrameIndex LZ2A L 4 55
+	FrameIndex LZ2A M 4 56
+	FrameIndex LZ2A N 4 57
+	FrameIndex LZ2A O 4 58
+	FrameIndex LZ2A P 4 59
+	FrameIndex LZ2A Q 4 60
+	FrameIndex LZ2A R 4 61
+	FrameIndex LZ2A S 4 62
+	FrameIndex LZ2A T 4 63
+	FrameIndex LZ2A U 4 64
+	FrameIndex LZ2A V 4 65
+	FrameIndex LZ2A W 4 66
+	FrameIndex LZ2A X 4 67
+	FrameIndex LZ2A Y 4 68
+	FrameIndex LZ2A Z 4 69
+	FrameIndex LZ2B A 4 70
+	FrameIndex LZ2B B 4 71
+}
+
 // RSQ_Off_SSG: placement 19
 Model RSQ_Off_SSG
 {
@@ -17939,6 +19129,91 @@ Model RSQ_Off_Shot_Gun
 	FrameIndex LZ1G N 4 69
 	FrameIndex LZ1G O 4 70
 	FrameIndex LZ1G P 4 71
+}
+
+// RSQ_Off_Sniper: placement 82
+Model RSQ_Off_Sniper
+{
+	Path "models/rsq/lsrod"
+	Model 4 "p082.md3"
+	SurfaceSkin 4 0 "strip.lmp"
+	SurfaceSkin 4 1 "none.lmp"
+	Scale 3.2000 3.2000 3.2000
+	Offset -4.3100 -51.0990 -4.2240
+	AngleOffset -3.8474
+	ForceCullBackfaces
+	FrameIndex LZ6B C 4 0
+	FrameIndex LZ6B D 4 1
+	FrameIndex LZ6B E 4 2
+	FrameIndex LZ6B F 4 3
+	FrameIndex LZ6B G 4 4
+	FrameIndex LZ6B H 4 5
+	FrameIndex LZ6B I 4 6
+	FrameIndex LZ6B J 4 7
+	FrameIndex LZ6B K 4 8
+	FrameIndex LZ6B L 4 9
+	FrameIndex LZ6B M 4 10
+	FrameIndex LZ6B N 4 11
+	FrameIndex LZ6B O 4 12
+	FrameIndex LZ6B P 4 13
+	FrameIndex LZ6B Q 4 14
+	FrameIndex LZ6B R 4 15
+	FrameIndex LZ6B S 4 16
+	FrameIndex LZ6B T 4 17
+	FrameIndex LZ6B U 4 18
+	FrameIndex LZ6B V 4 19
+	FrameIndex LZ6B W 4 20
+	FrameIndex LZ6B X 4 21
+	FrameIndex LZ6B Y 4 22
+	FrameIndex LZ6B Z 4 23
+	FrameIndex LZ6C A 4 24
+	FrameIndex LZ6C B 4 25
+	FrameIndex LZ6C C 4 26
+	FrameIndex LZ6C D 4 27
+	FrameIndex LZ6C E 4 28
+	FrameIndex LZ6C F 4 29
+	FrameIndex LZ6C G 4 30
+	FrameIndex LZ6C H 4 31
+	FrameIndex LZ6C I 4 32
+	FrameIndex LZ6C J 4 33
+	FrameIndex LZ6C K 4 34
+	FrameIndex LZ6C L 4 35
+	FrameIndex LZ6C M 4 36
+	FrameIndex LZ6C N 4 37
+	FrameIndex LZ6C O 4 38
+	FrameIndex LZ6C P 4 39
+	FrameIndex LZ6C Q 4 40
+	FrameIndex LZ6C R 4 41
+	FrameIndex LZ6C S 4 42
+	FrameIndex LZ6C T 4 43
+	FrameIndex LZ6C U 4 44
+	FrameIndex LZ6C V 4 45
+	FrameIndex LZ6C W 4 46
+	FrameIndex LZ6C X 4 47
+	FrameIndex LZ6C Y 4 48
+	FrameIndex LZ6C Z 4 49
+	FrameIndex LZ6D A 4 50
+	FrameIndex LZ6D B 4 51
+	FrameIndex LZ6D C 4 52
+	FrameIndex LZ6D D 4 53
+	FrameIndex LZ6D E 4 54
+	FrameIndex LZ6D F 4 55
+	FrameIndex LZ6D G 4 56
+	FrameIndex LZ6D H 4 57
+	FrameIndex LZ6D I 4 58
+	FrameIndex LZ6D J 4 59
+	FrameIndex LZ6D K 4 60
+	FrameIndex LZ6D L 4 61
+	FrameIndex LZ6D M 4 62
+	FrameIndex LZ6D N 4 63
+	FrameIndex LZ6D O 4 64
+	FrameIndex LZ6D P 4 65
+	FrameIndex LZ6D Q 4 66
+	FrameIndex LZ6D R 4 67
+	FrameIndex LZ6D S 4 68
+	FrameIndex LZ6D T 4 69
+	FrameIndex LZ6D U 4 70
+	FrameIndex LZ6D V 4 71
 }
 
 // Railgun: placement 57
