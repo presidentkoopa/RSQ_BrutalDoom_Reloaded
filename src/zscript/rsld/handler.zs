@@ -1082,6 +1082,7 @@ class RSLD_Handler : EventHandler
 	// of the engine's whole list of names on every tic)
 	private transient bool ldFound;
 	private transient class<Inventory> ldW[9], ldU[9];
+	private transient RSQ_Bag bags[MAXPLAYERS];
 	void TickPlayer(int pn, PlayerPawn p)
 	{
 		if (!ldFound)
@@ -1089,7 +1090,10 @@ class RSLD_Handler : EventHandler
 			ldFound = true;
 			for (int s = 0; s < 9; s++) { ldW[s] = RSLD_Data.LDWeapons[s]; ldU[s] = "LD" .. RSLD_Data.Slots[s] .. "_Unlock"; }
 		}
-		let amp = p.FindInventory("RSLD_Amp");
+		RSQ_Bag bag = bags[pn];	// what he carries, remembered (rsq/bag.zs)
+		if (!bag) { bag = new('RSQ_Bag'); bags[pn] = bag; }
+		bag.Open(p, 12);
+		let amp = bag.Find(9, 'RSLD_Amp');
 		if (!amp) { p.GiveInventory("RSLD_Amp", 1); amp = p.FindInventory("RSLD_Amp"); }
 		// NEEDS_B 3a: first in the inventory chain, or an owned ammo's HandlePickup (true for its own class) ends
 		// the chain before RSLD_Amp sees the pickup (inventory.zs TryPickup; AddInventory puts new items first)
@@ -1100,7 +1104,7 @@ class RSLD_Handler : EventHandler
 		{
 			class<Inventory> lc = ldW[s];
 			if (!lc) continue;
-			let w = p.FindInventory(lc);
+			let w = bag.Find(s, lc);
 			if (!w) continue;
 			bool hw = (pl.ReadyWeapon == w || pl.PendingWeapon == w);
 			class<Inventory> act = "LD" .. RSLD_Data.Slots[s] .. "EffectActive";
@@ -1144,7 +1148,7 @@ class RSLD_Handler : EventHandler
 			bool jam = RSLD_G2.Jammed(p, hand);
 			class<Inventory> tok = "RSLD_JamMain";
 			if (hand == RSLD.OFF) tok = "RSLD_JamOff";
-			bool had = p.CountInv(tok) > 0;
+			bool had = bag.Count(10 + hand, tok) > 0;
 			if (jam && !had) { p.GiveInventory(tok, 1); if (RSLD.Debug()) Console.Printf("RSLD %d Perfect: %s hand JAMMED (trigger blocked)", level.maptime, RSLD.HandName(hand)); }
 			else if (!jam && had) { p.TakeInventory(tok, 1); if (RSLD.Debug()) Console.Printf("RSLD %d Perfect: %s hand jam cleared", level.maptime, RSLD.HandName(hand)); }
 		}

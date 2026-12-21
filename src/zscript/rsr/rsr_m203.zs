@@ -926,18 +926,22 @@ class RSK_M203Handler : EventHandler
 			let s = st[n];
 			// 2.0.5d: the round left the launcher another way (death, BD22's own reload): RFGLoaded gone for a whole tic. (On the
 			// tic it is fired, RFGLoaded is gone here already and the round has not thought yet: WorldThingSpawned takes it then.)
-			bool rfg = mo.CountInv('RFGLoaded') > 0;
+			RSQ_Bag bag = bags[n];
+			if (!bag) { bag = new('RSQ_Bag'); bags[n] = bag; }
+			bag.Open(mo, 7);
+			class<Inventory> rfgc = 'RFGLoaded';	// (BD22's, DECORATE)
+			bool rfg = bag.Count(5, rfgc) > 0;
 			if (s.loadedNade > 0 && !rfg && !s.rfgWas)
 				s.loadedNade = 0;
 			s.rfgWas = rfg;
-			bool rfgOff = mo.CountInv('RSM_LoadedOff') > 0;	// 2.0.5e: the off-hand rifle's the same way
+			bool rfgOff = bag.Count(6, 'RSM_LoadedOff') > 0;	// 2.0.5e: the off-hand rifle's the same way
 			if (s.loadedNadeOff > 0 && !rfgOff && !s.offWas)
 				s.loadedNadeOff = 0;
 			s.offWas = rfgOff;
 			bool vr = RSM.VRReload(mo);
 			bool dual = p.OffhandWeapon && !(p.OffhandWeapon is 'RSQ_Hands');
-			Sync(mo, 'RSM_VR', vr);
-			Sync(mo, 'RSM_Dual', dual);
+			Sync(mo, bag, 0, 'RSM_VR', vr);
+			Sync(mo, bag, 1, 'RSM_Dual', dual);
 			if (mo.health <= 0)
 			{
 				s.Refund(mo);	// 2.0.5n
@@ -965,18 +969,20 @@ class RSK_M203Handler : EventHandler
 						s.roundNade = 0;
 				}
 			}
-			Sync(mo, 'RSM_Steady', s.active && s.steadied);
-			Sync(mo, 'RSM_KindLoaded', s.loadedNade > 0);	// 2.0.5d: the weapon fires RSM_KindRound (Rifle.dec, Machinegun.dec)
-			Sync(mo, 'RSM_KindLoadedOff', s.loadedNadeOff > 0);	// 2.0.5e: the off-hand rifle fires RSM_KindRoundOff (DECORATE.rsqdual)
+			Sync(mo, bag, 2, 'RSM_Steady', s.active && s.steadied);
+			Sync(mo, bag, 3, 'RSM_KindLoaded', s.loadedNade > 0);	// 2.0.5d: the weapon fires RSM_KindRound (Rifle.dec, Machinegun.dec)
+			Sync(mo, bag, 4, 'RSM_KindLoadedOff', s.loadedNadeOff > 0);	// 2.0.5e: the off-hand rifle fires RSM_KindRoundOff (DECORATE.rsqdual)
 			s.Draw(mo);
 		}
 	}
 
-	static void Sync(PlayerPawn mo, Name tok, bool on)
+	private transient RSQ_Bag bags[MAXPLAYERS];	// what he carries, remembered (rsq/bag.zs)
+	void Sync(PlayerPawn mo, RSQ_Bag bag, int i, class<Inventory> tok, bool on)
 	{
-		if (on && mo.CountInv(tok) <= 0)
+		int have = bag.Count(i, tok);
+		if (on && have <= 0)
 			mo.GiveInventory(tok, 1);
-		else if (!on && mo.CountInv(tok) > 0)
+		else if (!on && have > 0)
 			mo.TakeInventory(tok, 1);
 	}
 }

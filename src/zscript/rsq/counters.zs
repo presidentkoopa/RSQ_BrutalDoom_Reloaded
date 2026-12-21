@@ -44,6 +44,19 @@ class RSQ_Counters : EventHandler
 		}
 	}
 
+	// What he carries, remembered (bag.zs): seven items of each gun's, then the backpack and the HUD's five.
+	const BAGN = 9 * 7 + 6;
+	private transient RSQ_Bag bags[MAXPLAYERS], bag;	// (bag: the player being done now)
+	int Cnt(int k, int g, class<Inventory> c) { return bag.Count(g * 7 + k, c); }	// k: 0 magazine 1 reserve 2 empty 3 fill 4 no magazine 5 lent 6 pouch
+	void Drop1(int k, int g, class<Inventory> c) { bag.Take(g * 7 + k, c); }
+	void Give1(PlayerPawn mo, int k, int g, class<Inventory> c) { if (bag.Count(g * 7 + k, c) < 1) mo.GiveInventory(c, 1); }	// (these hold one at most)
+	void SetB(PlayerPawn mo, int i, class<Inventory> it, int n)	// SetCount, asked of the bag
+	{
+		int c = bag.Count(i, it);
+		if (n > c) mo.GiveInventory(it, n - c);
+		else if (n < c) mo.TakeInventory(it, c - n);
+	}
+
 	override void WorldTick()
 	{
 		Classes();
@@ -52,6 +65,9 @@ class RSQ_Counters : EventHandler
 			if (!playeringame[pn]) continue;
 			PlayerPawn mo = players[pn].mo;
 			if (!mo) continue;
+			bag = bags[pn];
+			if (!bag) { bag = new('RSQ_Bag'); bags[pn] = bag; }
+			bag.Open(mo, BAGN);
 			M202ToRockets(mo, pn);
 			heldRes = null; heldBonus = 0;
 			let w = players[pn].ReadyWeapon;
@@ -67,16 +83,16 @@ class RSQ_Counters : EventHandler
 					RealTick(mo, pn, g, mag, res, empty, fill, nomag, held);
 					continue;
 				}
-				int r = mo.CountInv(res);
+				int r = Cnt(1, g, res);
 				if (!held || !RSR_ReloadHandler.WantsHands(mo) || !NonStdOn(mo))
 				{
-					mo.TakeInventory(empty, 1);
+					Drop1(2, g, empty);
 					// 1.99x "Reload Non-Standard Guns" off: no magazine left out of the gun either
 					// (a reload switched off half way), and the counter starts again from the
 					// reserve when it is switched back on
 					if (held && !NonStdOn(mo))
 					{
-						mo.TakeInventory(nomag, 1);
+						Drop1(4, g, nomag);
 						inited[pn][g] = false;
 					}
 					lastRes[pn][g] = r;
@@ -85,20 +101,20 @@ class RSQ_Counters : EventHandler
 				if (!inited[pn][g])
 				{
 					inited[pn][g] = true;
-					SetCount(mo, mag, min(CAP[g], r));
-					mo.TakeInventory(nomag, 1);
+					SetB(mo, g * 7 + 0, mag, min(CAP[g], r));
+					Drop1(4, g, nomag);
 				}
 				int d = lastRes[pn][g] - r;
 				if (d > 0)
-					SetCount(mo, mag, max(0, mo.CountInv(mag) - d));
-				if (mo.CountInv(fill) > 0)
+					SetB(mo, g * 7 + 0, mag, max(0, Cnt(0, g, mag) - d));
+				if (Cnt(3, g, fill) > 0)
 				{
-					mo.TakeInventory(fill, 1);
-					SetCount(mo, mag, min(CAP[g], r));
-					mo.TakeInventory(nomag, 1);
+					Drop1(3, g, fill);
+					SetB(mo, g * 7 + 0, mag, min(CAP[g], r));
+					Drop1(4, g, nomag);
 				}
-				bool e = mo.CountInv(mag) <= 0 && r > 0;
-				if (e) mo.GiveInventory(empty, 1); else mo.TakeInventory(empty, 1);
+				bool e = Cnt(0, g, mag) <= 0 && r > 0;
+				if (e) Give1(mo, 2, g, empty); else Drop1(2, g, empty);
 				lastRes[pn][g] = r;
 			}
 			// r5 lane rev-unmaker: every gun's "reserve last tic" is read AFTER all nine ran. Guns share a reserve (Clip2:
@@ -108,7 +124,7 @@ class RSQ_Counters : EventHandler
 			{
 				class<Inventory> rc = RES[g];
 				if (rc)
-					lastRes[pn][g] = mo.CountInv(rc);
+					lastRes[pn][g] = Cnt(1, g, rc);
 			}
 			CapPass(mo);
 			Hud(mo);
@@ -122,13 +138,13 @@ class RSQ_Counters : EventHandler
 	// reserve of the nine guns is put back to its base the same tic.
 	class<Inventory> heldRes;
 	int heldBonus;
-	static int CapBase(PlayerPawn mo, Inventory am)
+	static int CapBase(PlayerPawn mo, Inventory am, int pack = -1)	// pack: 1 he has a backpack, 0 none, -1 look
 	{
 		let a = Ammo(am);
 		if (!a)
 			return am.MaxAmount;
 		int b = a.Default.MaxAmount;
-		if (mo.FindInventory('BackpackItem', true))
+		if (pack < 0 ? mo.FindInventory('BackpackItem', true) != null : pack == 1)
 			b = max(b, a.BackpackMaxAmount);
 		// 2.0 (owner, 2026-10-28): a full magazine plus two more magazines' worth in reserve for the guns whose
 		// magazine was the whole reserve. Magazines from CAP[]: NukeLauncher 1 -> Nuke 2 (BD22 gives Nuke no backpack
@@ -142,13 +158,15 @@ class RSQ_Counters : EventHandler
 	}
 	void CapPass(PlayerPawn mo)
 	{
+		class<Inventory> bpc = 'BackpackItem';
+		int pack = mo.FindInventory(bpc, true) ? 1 : 0;	// (once, not once a gun)
 		for (int g = 0; g < RES.Size(); g++)
 		{
 			class<Inventory> rc = RES[g];
-			let am = rc ? mo.FindInventory(rc) : null;
+			let am = rc ? bag.Find(g * 7 + 1, rc) : null;
 			if (!am || (heldRes && rc == heldRes))
 				continue;
-			int b = CapBase(mo, am);
+			int b = CapBase(mo, am, pack);
 			if (am.MaxAmount != b)
 				am.MaxAmount = b;
 		}
@@ -222,14 +240,14 @@ class RSQ_Counters : EventHandler
 			int m2;
 			[m2, r] = GunAmmo(mo, p.OffhandWeapon);
 		}
-		SetCount(mo, 'RSQ_HudRes', r);
-		SetCount(mo, 'RSQ_HudMag', max(m, 0));
-		SetCount(mo, 'RSQ_HudHasMag', magMode && m >= 0 ? 1 : 0);
+		SetB(mo, 63 + 0, 'RSQ_HudRes', r);
+		SetB(mo, 63 + 1, 'RSQ_HudMag', max(m, 0));
+		SetB(mo, 63 + 2, 'RSQ_HudHasMag', magMode && m >= 0 ? 1 : 0);
 		int mo2 = -1, r2;
 		if (RSQ_Dual.IsCopy(p.OffhandWeapon))
 			[mo2, r2] = GunAmmo(mo, p.OffhandWeapon);
-		SetCount(mo, 'RSQ_HudMagOff', max(mo2, 0));
-		SetCount(mo, 'RSQ_HudHasMagOff', magMode && mo2 >= 0 ? 1 : 0);
+		SetB(mo, 63 + 3, 'RSQ_HudMagOff', max(mo2, 0));
+		SetB(mo, 63 + 4, 'RSQ_HudHasMagOff', magMode && mo2 >= 0 ? 1 : 0);
 	}
 
 	// r6: a REAL magazine. M = RSQ_Mag_<gun> (rounds in the gun), P = the pouch (BD22's reserve item minus the
@@ -246,12 +264,12 @@ class RSQ_Counters : EventHandler
 		class<Inventory> pouchTok = cPouch[g];	// the gun's Reload starts only with rounds in the pouch
 		if (!lent || !pouchTok)
 			return;
-		int L = mo.CountInv(lent);
-		int r = mo.CountInv(res);
+		int L = Cnt(5, g, lent);
+		int r = Cnt(1, g, res);
 		bool on = held && RSR_ReloadHandler.WantsHands(mo) && NonStdOn(mo);
 		if (!on)
 		{
-			mo.TakeInventory(empty, 1);
+			Drop1(2, g, empty);
 			if (L > 0)
 			{
 				mo.TakeInventory(res, min(L, r));
@@ -261,21 +279,21 @@ class RSQ_Counters : EventHandler
 			{
 				// VR reloading off for this gun (option off, or not in VR): Brutal Doom's gun, so the rounds in
 				// the magazine go back to the reserve, as far as it holds them (the rest wait in the magazine)
-				int inMag = mo.CountInv(mag);
+				int inMag = Cnt(0, g, mag);
 				if (inMag > 0)
 				{
-					int before = mo.CountInv(res);
+					int before = Cnt(1, g, res);
 					mo.GiveInventory(res, inMag);
-					SetCount(mo, mag, inMag - (mo.CountInv(res) - before));
+					SetB(mo, g * 7 + 0, mag, inMag - (Cnt(1, g, res) - before));
 				}
-				mo.TakeInventory(nomag, 1);
+				Drop1(4, g, nomag);
 				inited[pn][g] = false;
 			}
-			mo.TakeInventory(pouchTok, 1);
-			lastRes[pn][g] = mo.CountInv(res);
+			Drop1(6, g, pouchTok);
+			lastRes[pn][g] = Cnt(1, g, res);
 			return;
 		}
-		int M = mo.CountInv(mag);
+		int M = Cnt(0, g, mag);
 		int M0 = M;
 		int d = lastRes[pn][g] - r;
 		if (inited[pn][g] && d > 0)
@@ -287,22 +305,22 @@ class RSQ_Counters : EventHandler
 			if (fromMag > fromLent)
 				mo.GiveInventory(res, fromMag - fromLent);	// BD22's code took it from the pouch, but it was a magazine round
 		}
-		bool top = !inited[pn][g] || mo.CountInv(fill) > 0;
+		bool top = !inited[pn][g] || Cnt(3, g, fill) > 0;
 		inited[pn][g] = true;
 		if (top)
 		{
-			mo.TakeInventory(fill, 1);
-			mo.TakeInventory(nomag, 1);
-			int p = mo.CountInv(res) - L;
+			Drop1(3, g, fill);
+			Drop1(4, g, nomag);
+			int p = Cnt(1, g, res) - L;
 			int n = clamp(min(CAP[g] - M, p), 0, CAP[g]);
 			mo.TakeInventory(res, n);
 			M += n;
 			if (RSR.Debug(mo.player))
 				Console.Printf("rsq t%d %s: RELOAD magazine %d -> %d, %d from the pouch, pouch %d -> %d", level.maptime, GUN[g], M - n, M, n, p, p - n);
 		}
-		bool magOut = mo.CountInv(nomag) > 0;
+		bool magOut = Cnt(4, g, nomag) > 0;
 		int want = magOut ? 0 : min(M, LEND);
-		let resItem = mo.FindInventory(res);
+		let resItem = bag.Find(g * 7 + 1, res);
 		if (resItem)
 		{
 			// r5 "on top": the cap is the pouch's; room for the lent rounds on top of it (CapPass leaves this one alone)
@@ -311,26 +329,26 @@ class RSQ_Counters : EventHandler
 		}
 		if (L > want)
 		{
-			mo.TakeInventory(res, min(L - want, mo.CountInv(res)));
+			mo.TakeInventory(res, min(L - want, Cnt(1, g, res)));
 			L = want;
 		}
 		else if (L < want)
 		{
-			int b = mo.CountInv(res);
+			int b = Cnt(1, g, res);
 			mo.GiveInventory(res, want - L);
-			L += mo.CountInv(res) - b;
+			L += Cnt(1, g, res) - b;
 		}
-		SetCount(mo, mag, M);
-		SetCount(mo, lent, L);
+		SetB(mo, g * 7 + 0, mag, M);
+		SetB(mo, g * 7 + 5, lent, L);
 		if (resItem)
 			resItem.MaxAmount = CapBase(mo, resItem) + L;
-		int pouch = mo.CountInv(res) - L;
+		int pouch = Cnt(1, g, res) - L;
 		bool e = magOut || (M <= 0 && pouch > 0);
-		if (e) mo.GiveInventory(empty, 1); else mo.TakeInventory(empty, 1);
-		if (pouch > 0) mo.GiveInventory(pouchTok, 1); else mo.TakeInventory(pouchTok, 1);
+		if (e) Give1(mo, 2, g, empty); else Drop1(2, g, empty);
+		if (pouch > 0) Give1(mo, 6, g, pouchTok); else Drop1(6, g, pouchTok);
 		if (M != M0 && RSR.Debug(mo.player))
 			Console.Printf("rsq t%d %s: mag %d pouch %d lent %d%s", level.maptime, GUN[g], M, pouch, L, e ? " EMPTY" : "");
-		lastRes[pn][g] = mo.CountInv(res);
+		lastRes[pn][g] = Cnt(1, g, res);
 	}
 
 	// 1.99x (owner): "Reload Non-Standard Guns" (rsq_reload_nonstd). Non-standard = the guns in GUN[]:

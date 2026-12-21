@@ -400,10 +400,12 @@ class RSQ_Dual : EventHandler
 	//   - a Silvergun you did not have arrives loaded (a full cylinder, as the off-hand version does);
 	//   - every player starts with one Silvergun pickup's rounds (18 Clip1, BrutalRevolver.dec AmmoGive1) on top of
 	//     BD22's own start, once a life, at the start of a map (RSQ_StartRounds remembers it).
+	// What he carries, remembered (bag.zs): the guns 0-31, their off-hand versions 32-63, then the tokens.
+	private transient RSQ_Bag bags[MAXPLAYERS], bag;	// (bag: the player being done now)
 	void Silvergun(PlayerPawn mo, int n)
 	{
 		int MOON = 10;	// RSQ_DualTable index of BrutalRevolver
-		if (primed[n] && !had[n][MOON] && Have(mo, RSQ_DualTable.Gun(MOON)))
+		if (primed[n] && !had[n][MOON] && GunNow(MOON))
 		{
 			Name cn = 'BrutalRevolverCylinder';
 			class<Inventory> cc = cn;
@@ -412,7 +414,7 @@ class RSQ_Dual : EventHandler
 			if (Logs(mo))
 				Console.Printf("RSQ silvergun t%d: picked up, cylinder loaded (6)", mo.Level.maptime);
 		}
-		if (mo.CountInv('RSQ_StartRounds') == 0 && mo.Level.maptime < 35)
+		if (mo.Level.maptime < 35 && mo.CountInv('RSQ_StartRounds') == 0)
 		{
 			mo.GiveInventory('RSQ_StartRounds', 1);
 			Name an = 'Clip1';
@@ -426,13 +428,22 @@ class RSQ_Dual : EventHandler
 
 	// owning a gun means owning its off-hand version (loaded). 2.0.4r: the axe too, always -- the axes are one count
 	// shared by both hands (melee.zs AxePool, axegrab.zs), so whoever has axes can hold one in either hand or both
+	bool GunNow(int i)
+	{
+		class<Actor> c = i < gunCls.Size() ? gunCls[i] : null;
+		return c && Weapon(bag.Find(i, (class<Inventory>)(c)));
+	}
 	void GrantBoth(PlayerPawn mo, int n)
 	{
 		for (int i = 0; i < RSQ_DualTable.COUNT; i++)
 		{
-			bool own = Have(mo, RSQ_DualTable.Gun(i)) != null;	// the gun itself (not BD22's Purist subclass)
-			if (own && (i != RSQ_DualTable.AXE || mo.CountInv('RSVR_Axes') > 0))	// (no axes left: both are on their way out)
-				GiveCopyLoaded(mo, i);
+			bool own = GunNow(i);	// the gun itself (not BD22's Purist subclass)
+			if (own && (i != RSQ_DualTable.AXE || bag.Count(64, 'RSVR_Axes') > 0))	// (no axes left: both are on their way out)
+			{
+				class<Actor> cc = i < copyCls.Size() ? copyCls[i] : null;
+				if (!cc || !bag.Find(32 + i, (class<Inventory>)(cc)))
+					GiveCopyLoaded(mo, i);
+			}
 		}
 	}
 
@@ -461,6 +472,9 @@ class RSQ_Dual : EventHandler
 				continue;
 			}
 
+			bag = bags[n];
+			if (!bag) { bag = new('RSQ_Bag'); bags[n] = bag; }
+			bag.Open(mo, 80);
 			// 2.0.3y the off-hand rule (below): had[] read before any gift on a level's first tic. 2026-12-12 code read:
 			// here, before Pistol Start, which now reads had[] (ReadOwned) instead of walking the inventory itself
 			if (!primed[n])
@@ -479,7 +493,7 @@ class RSQ_Dual : EventHandler
 				if (hasDual[i] == 'None')
 					continue;
 				class<Inventory> tc = hasDual[i];
-				if (tc && mo.CountInv(tc) > 0 && had[n][i])
+				if (tc && had[n][i] && bag.Count(66 + i, tc) > 0)
 					GiveCopy(mo, i);
 			}
 
@@ -509,7 +523,8 @@ class RSQ_Dual : EventHandler
 			}
 
 			// the Dual key (BD22: +user3 gives StartDualWield; the guns no longer take it)
-			if (mo.CountInv('StartDualWield') > 0)
+			class<Inventory> sdw = 'StartDualWield';	// (BD22's, DECORATE)
+			if (bag.Count(65, sdw) > 0)
 			{
 				mo.TakeInventory('StartDualWield', 0x7fffffff);
 				Toggle(mo);
