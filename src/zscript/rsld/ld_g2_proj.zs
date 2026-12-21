@@ -53,9 +53,9 @@ class RSLD_G2_ProjFx : RSLD_G2_Effect
 		}
 		// the pellet's event was taken before BD22 VR's recoil and muzzle flash saw it (they listen to the same event):
 		// they get the shot here, as they would from the pellet
-		let rc = RSQ_Recoil(EventHandler.Find("RSQ_Recoil"));
+		let rc = RSQ_Recoil(RSQBV_CvKeep.Handler("RSQ_Recoil"));
 		if (rc) rc.Kick(s.mo);
-		let fl = RSQ_FlashHandler(EventHandler.Find("RSQ_FlashHandler"));
+		let fl = RSQ_FlashHandler(RSQBV_CvKeep.Handler("RSQ_FlashHandler"));
 		if (fl) fl.Shot(s.mo);
 		s.i1++;
 		if (s.i1 == 1 || RSLD.DebugLevel() > 1)

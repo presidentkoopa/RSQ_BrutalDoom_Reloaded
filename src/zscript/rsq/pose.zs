@@ -223,7 +223,7 @@ class RSQ_PoseHandler : EventHandler
 
 	static clearscope RSQ_PoseHandler Get()
 	{
-		return RSQ_PoseHandler(EventHandler.Find('RSQ_PoseHandler'));
+		return RSQ_PoseHandler(RSQBV_CvKeep.Handler('RSQ_PoseHandler'));
 	}
 
 	// what everything downstream should call, instead of RSVR_VRHand.HandPos
@@ -299,8 +299,7 @@ class RSQ_PoseHandler : EventHandler
 
 	static clearscope bool LeftHanded()
 	{
-		let cv = CVar.FindCVar('vr_control_scheme');
-		return cv && cv.GetInt() >= 10;
+		return vr_control_scheme >= 10;
 	}
 
 	void Send(PlayerPawn mo, Vector3 hand, Vector3 F, Vector3 Lreal, int btn, int flags)

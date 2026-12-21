@@ -165,8 +165,7 @@ class RSA_Casings : EventHandler
 		double ps = mo.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		let cv = CVar.FindCVar('vr_vunits_per_meter');
-		double vu = cv ? cv.GetFloat() : 34;
+		double vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		Vector3 F = off ? RSVR_VRHand.OffDir(mo, 0, 0, ps) : RSVR_VRHand.HandDir(mo, 0, 0, ps);

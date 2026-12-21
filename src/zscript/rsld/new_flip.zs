@@ -77,7 +77,7 @@ class RSLD_Fx_Flipping : RSLD_Effect
 		if ((o3 - g3).Length() > NEAR_GUN) return;	// it starts beside the gun
 		double ps = mo.Level.pixelstretch;
 		if (ps <= 0) ps = 1.2;
-		let cv = CVar.FindCVar('vr_vunits_per_meter');
+		let cv = RSQBV_CvKeep.Find('vr_vunits_per_meter');
 		double vu = cv && cv.GetFloat() > 0 ? cv.GetFloat() : 34;
 		Vector3 d = off - o3;
 		double rel = d.z - (gun.z - g3.z);	// raising both hands to aim is not a toss

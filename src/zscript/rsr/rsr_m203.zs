@@ -79,8 +79,7 @@ class RSM abstract play
 	// Grenade, or with it standing down, GrenadeAmmo as before.
 	static class<Inventory> AmmoClass()
 	{
-		let cv = CVar.FindCVar('rsm_ammo');
-		Name n = cv && cv.GetInt() == 1 ? 'GrenadeAmmo' : 'AmmoRocket';
+		Name n = rsm_ammo == 1 ? 'GrenadeAmmo' : 'AmmoRocket';
 		if (n == 'GrenadeAmmo' && RSG_Handler.StandDown())
 		{
 			Name rn = 'RSQGN_Ammo';
@@ -710,7 +709,7 @@ class RSM_Nades play
 		let s = kind >= 0 ? RSM.GnSvc() : null;
 		if (s && s.GetInt("burst", "", kind, 0, at) == 1)
 			return;
-		String un = "UGBLExplosion";
+		Name un = 'UGBLExplosion';
 		class<Actor> uc = un;
 		let e = uc ? Actor.Spawn(uc, at.pos, ALLOW_REPLACE) : null;
 		if (e)
@@ -793,7 +792,7 @@ class RSK_M203Handler : EventHandler
 
 	clearscope static RSK_M203Handler Get()
 	{
-		return RSK_M203Handler(EventHandler.Find('RSK_M203Handler'));
+		return RSK_M203Handler(RSQBV_CvKeep.Handler('RSK_M203Handler'));
 	}
 
 	clearscope static RSM_State Peek(Actor mo)

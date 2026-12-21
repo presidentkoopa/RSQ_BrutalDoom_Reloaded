@@ -23,7 +23,7 @@ class RSA_Handler : EventHandler
 	{
 		if (!mo)
 			return false;
-		string a = "RSLD_AltDown", b = "RSLD_AltDownOff";
+		Name a = 'RSLD_AltDown', b = 'RSLD_AltDownOff';	// a Name written in the code is made once, when the game loads; a string was searched for at every ask
 		class<Inventory> ca = a, cb = b;
 		return (ca && mo.CountInv(ca) > 0) || (cb && mo.CountInv(cb) > 0);
 	}
@@ -38,7 +38,7 @@ class RSA_Handler : EventHandler
 				players[n].mo.GiveInventory('RSQ_TriggerHeld', 1);
 		for (int k = 0; k < cv.Size(); k++)
 		{
-			let c = CVar.FindCVar(cv[k]);
+			let c = RSQBV_CvKeep.Find(cv[k]);
 			bool on = c && c.GetBool();
 			for (int n = 0; n < MAXPLAYERS; n++)
 			{

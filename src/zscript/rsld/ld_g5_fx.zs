@@ -347,7 +347,7 @@ class RSLD_Fx_Burst : RSLD_G5Effect
 		if (!w) return;
 		string cn = w.GetClassName();
 		if (cn.IndexOf("Shot_Gun") < 0) return;
-		class<Inventory> we = RSLD.IC(cn.IndexOf("RSQ_Off_") == 0 ? "RSQ_ShotgunWasEmptyOff" : "ShotgunWasEmpty");	// 2.0.5u: each hand's own
+		class<Inventory> we = RSLD.IC(cn.IndexOf("RSQ_Off_") == 0 ? 'RSQ_ShotgunWasEmptyOff' : 'ShotgunWasEmpty');	// 2.0.5u: each hand's own
 		if (we) mo.TakeInventory(we, 999);
 	}
 
@@ -361,7 +361,7 @@ class RSLD_Fx_Burst : RSLD_G5Effect
 		h.f2 = true;
 		strikeCls[s.pn] = strike.GetClass();
 		// 3.0.5.4: RSQ Melee's punch (ld_g7_fx.zs RSLD_GlovePunch stands for it) bursts in BD22's own strikes from the fist
-		if (strike is "RSLD_GlovePunch") strikeCls[s.pn] = RSLD.AC(s.mo && s.mo.FindInventory("PowerStrength", true) ? "MeleeStrike1Berserked" : "MeleeStrikeNormal");
+		if (strike is "RSLD_GlovePunch") strikeCls[s.pn] = RSLD.AC(s.mo && s.mo.FindInventory("PowerStrength", true) ? 'MeleeStrike1Berserked' : 'MeleeStrikeNormal');
 		strikeAng[s.pn] = strike.angle;
 		strikePit[s.pn] = strike.pitch;
 		strikeSpd[s.pn] = strike.Vel.Length();
@@ -677,7 +677,7 @@ class RSLD_Fx_Quickdraw : RSLD_G5Effect
 		if (!psp || !psp.CurState || psp.Caller != c.weapon) return;
 		let p = c.mo.player;
 		// switching: with BD22 VR's Instant Weapon Switch off, this gun still comes up / goes down at once
-		cvar sw = CVar.GetCVar('rsq_instant_switch', p);
+		cvar sw = RSQBV_CvKeep.Get('rsq_instant_switch', p);
 		if (c.hand == RSLD.MAIN && sw && !sw.GetBool())
 		{
 			if (psp.y < WEAPONBOTTOM && InAny(c.weapon, psp.CurState, 1)) psp.y = WEAPONBOTTOM;

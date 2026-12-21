@@ -168,7 +168,7 @@ class RSQ_PlayerRounds : EventHandler
 	// 2.0.5 (owner 2026-11-09): the "True Bullet Speed" slider, sv_rsq_round_speed (CVARINFO.rsx). ROUND_SPEED is its default (renamed from SPEED 11-09: ZScript names are case-insensitive, so the const SPEED and Speed() clashed: "Attempt to redefine Speed").
 	static double Speed()
 	{
-		let cv = CVar.FindCVar('sv_rsq_round_speed');
+		let cv = RSQBV_CvKeep.Find('sv_rsq_round_speed');
 		return cv ? clamp(cv.GetFloat(), 10.0, 1000.0) : ROUND_SPEED;
 	}
 
@@ -181,15 +181,15 @@ class RSQ_PlayerRounds : EventHandler
 
 	static void SetDelivering(bool on)
 	{
-		let h = RSQ_PlayerRounds(EventHandler.Find('RSQ_PlayerRounds'));
+		let h = RSQ_PlayerRounds(RSQBV_CvKeep.Handler('RSQ_PlayerRounds'));
 		if (h)
 			h.delivering = on;
 	}
 
 	static bool On()
 	{
-		let cv = CVar.FindCVar('sv_rsq_true_bullets');	// "True Bullets: On / Off" (CVARINFO.rsx)
-		return cv && cv.GetBool();
+			// "True Bullets: On / Off" (CVARINFO.rsx)
+		return sv_rsq_true_bullets;
 	}
 
 	// THE OFF-HAND MUZZLE (round 4). muzzle.zs moves only the main hand's shots; a dual-wield copy's hitscan

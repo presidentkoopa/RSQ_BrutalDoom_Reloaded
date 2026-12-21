@@ -70,8 +70,7 @@ class RSQ_ScopeReal : EventHandler
 	String texNow;		// the camera texture the glass wears now ("" none): a change of setting re-applies the skin
 	private static String TexFor(PlayerInfo p)
 	{
-		let cv = CVar.GetCVar('rsq_scope_sharp', p);
-		return (!cv || cv.GetInt() != 0) ? TEXNAME_SHARP : TEXNAME;
+		return (rsq_scope_sharp != 0) ? TEXNAME_SHARP : TEXNAME;
 	}
 
 	// The eye distance FovFor uses when neither eye is behind the glass (the lens seen from in
@@ -104,7 +103,7 @@ class RSQ_ScopeReal : EventHandler
 		int top = max(1, int(RSQ_ScopeTable.Mag(i) + 0.5));
 		if (zoomSel[i] == 0 || zoomSel[i] > top)
 		{
-			let cv = CVar.GetCVar(RSQ_ScopeTable.ModeCVar(i), mo.player);
+			let cv = RSQBV_CvKeep.Get(RSQ_ScopeTable.ModeCVar(i), mo.player);
 			zoomSel[i] = (cv && cv.GetInt() == 1) ? top : 1;
 		}
 		return zoomSel[i];
@@ -115,8 +114,7 @@ class RSQ_ScopeReal : EventHandler
 	{
 		int top = max(1, int(RSQ_ScopeTable.Mag(i) + 0.5));
 		int z = ZoomNow(mo, i);
-		let cv = CVar.GetCVar('rsq_scope_steps', mo.player);
-		bool withOff = cv && cv.GetInt() == 1;
+		bool withOff = rsq_scope_steps == 1;
 		if (z == ZOOM_OFF)
 			z = 1;
 		else if (z < top)
@@ -163,7 +161,7 @@ class RSQ_ScopeReal : EventHandler
 
 	private static double CVarF(Name n, double def)
 	{
-		let cv = CVar.FindCVar(n);
+		let cv = RSQBV_CvKeep.Find(n);
 		return cv ? cv.GetFloat() : def;
 	}
 
@@ -178,12 +176,12 @@ class RSQ_ScopeReal : EventHandler
 		fF = RSVR_VRHand.HandDir(mo, 0, 0, ps);
 		fR = -RSVR_VRHand.HandDir(mo, 90, 0, ps);
 		fU = RSVR_VRHand.HandDir(mo, 0, 90, ps);
-		vu = CVarF('vr_vunits_per_meter', 34);
+		vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
-		ox = CVarF('vr_3dweaponOffsetX', 0);
-		oy = CVarF('vr_3dweaponOffsetY', 0);
-		oz = CVarF('vr_3dweaponOffsetZ', 0);
+		ox = vr_3dweaponOffsetX;
+		oy = vr_3dweaponOffsetY;
+		oz = vr_3dweaponOffsetZ;
 		return true;
 	}
 
@@ -379,7 +377,7 @@ class RSQ_ScopeReal : EventHandler
 		//           and the objective's own cap, never the world. A 1x picture through the
 		//           glass IS the see-through lens, at the same one-extra-render cost.
 		// 2026-12-14: either way alt fire then steps the power (ZoomNext), on guns with AltToggle.
-		let cv = CVar.GetCVar(RSQ_ScopeTable.ModeCVar(i), mo.player);
+		let cv = RSQBV_CvKeep.Get(RSQ_ScopeTable.ModeCVar(i), mo.player);
 		bool dotMode = !cv || cv.GetInt() != 1;
 		int rsurf = RSQ_ScopeTable.ReticleSurface(i);
 
@@ -503,7 +501,7 @@ class RSQ_ScopeService : Service
 		if (request ~== "scope.up")
 		{
 			if ((intArg & 1) != 0) return 0;
-			let r = RSQ_ScopeReal(EventHandler.Find("RSQ_ScopeReal"));
+			let r = RSQ_ScopeReal(RSQBV_CvKeep.Handler("RSQ_ScopeReal"));
 			return (r && r.liveUp) ? 1 : 0;
 		}
 		return -1;
@@ -514,7 +512,7 @@ class RSQ_ScopeService : Service
 		if (request ~== "scope.fov")
 		{
 			if ((intArg & 1) != 0) return 0;
-			let r = RSQ_ScopeReal(EventHandler.Find("RSQ_ScopeReal"));
+			let r = RSQ_ScopeReal(RSQBV_CvKeep.Handler("RSQ_ScopeReal"));
 			return (r && r.liveUp) ? r.liveFov : 0;
 		}
 		return 0;

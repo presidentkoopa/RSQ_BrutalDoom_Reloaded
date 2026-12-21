@@ -362,7 +362,7 @@ class RSQ_Counters : EventHandler
 			return;
 		int n = am.Amount;
 		am.Destroy();
-		String rn = "AmmoRocket";	// BD22's class (DECORATE), by name at run time
+		Name rn = 'AmmoRocket';	// BD22's class (DECORATE), by name at run time
 		class<Ammo> rc = rn;
 		if (!rc)
 			return;
@@ -427,7 +427,7 @@ class RSQ_Counters : EventHandler
 			return;
 		mo.TakeInventory(rc, n);
 		mo.GiveInventory(mc, n);
-		let h = RSQ_Counters(EventHandler.Find('RSQ_Counters'));
+		let h = RSQ_Counters(RSQBV_CvKeep.Handler('RSQ_Counters'));
 		int pn = mo.PlayerNumber();
 		if (h && pn >= 0 && pn < MAXPLAYERS)
 			h.lastRes[pn][g] -= n;

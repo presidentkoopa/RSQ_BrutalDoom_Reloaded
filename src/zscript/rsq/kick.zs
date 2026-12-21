@@ -447,8 +447,7 @@ class RSQ_KickBoot : Actor
 		double ps = who.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		let cv = CVar.FindCVar('vr_vunits_per_meter');
-		double vu = cv ? cv.GetFloat() : 34;
+		double vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		double s = vu / 100.0;		// the path: real centimetres at this player's scale

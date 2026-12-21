@@ -39,9 +39,8 @@ class RSG_Handler : EventHandler
 	// metres, 0.10 to 0.35, x vr_vunits_per_meter, never past SHOT_R
 	static double ShotR()
 	{
-		let c = CVar.FindCVar('rsg_shot_r');
-		double m = clamp(c ? c.GetFloat() : 0.35, 0.10, 0.35);
-		double vu = RSR.Float('vr_vunits_per_meter', 34);
+		double m = clamp(rsg_shot_r, 0.10, 0.35);
+		double vu = vr_vunits_per_meter;
 		return min(m * (vu > 0 ? vu : 34), SHOT_R);
 	}
 	const SHOT_GRACE = 6;
@@ -62,7 +61,7 @@ class RSG_Handler : EventHandler
 		let s = it.Next();
 		return s ? clamp(s.GetInt("scale", "", 0, 0, null) / 1000.0, 0.01, 1.0) : 1.0;
 	}
-	static bool CvOn(Name n, bool d) { let c = CVar.FindCVar(n); return c ? c.GetInt() != 0 : d; }
+	static bool CvOn(Name n, bool d) { let c = RSQBV_CvKeep.Find(n); return c ? c.GetInt() != 0 : d; }
 	static bool CanShoot() { return CvOn('rsg_shoot', true) && (!CvOn('rsg_shoot_slowmo', false) || WorldScale() < 0.999); }
 
 	override void WorldThingSpawned(WorldEvent e)
@@ -87,8 +86,7 @@ class RSG_Handler : EventHandler
 		double want = 1.0;
 		if (w < 0.9999 && CvOn('rsg_slowmo_fast', false) && CvOn('rsqsm_slow_own', true))
 		{
-			let k = CVar.FindCVar('rsg_slowmo_speed');
-			want = (w + (1.0 - w) * clamp(k ? k.GetFloat() : 0.5, 0.0, 1.0)) / w;
+			want = (w + (1.0 - w) * clamp(rsg_slowmo_speed, 0.0, 1.0)) / w;
 		}
 		bool open = CanShoot();
 		for (int i = nades.Size() - 1; i >= 0; i--)
@@ -232,7 +230,7 @@ class RSG_Handler : EventHandler
 	// field Step() set this tic, the way RSP_Handler.Busy and RSB_Handler.Busy do.
 	clearscope static bool WantsGrab(int n)
 	{
-		let h = RSG_Handler(EventHandler.Find('RSG_Handler'));
+		let h = RSG_Handler(RSQBV_CvKeep.Handler('RSG_Handler'));
 		if (!h || n < 0 || n >= MAXPLAYERS)
 			return false;
 		let s = h.st[n];
@@ -263,13 +261,13 @@ class RSG_Handler : EventHandler
 	// weapon comes back with no ammo of its own (RSG_StoodDown remembers it across levels).
 	static bool StandDown()
 	{
-		String n = "RSQGN_Handler";
+		Name n = 'RSQGN_Handler';
 		class<Object> c = n;
 		if (!c)
 			return false;
 		if (CvOn('rsg_rsq_nade', false))
 			return true;
-		let cv = CVar.FindCVar('rsqgn_replace_bd');
+		let cv = RSQBV_CvKeep.Find('rsqgn_replace_bd');
 		return cv && cv.GetInt() != 0;
 	}
 
@@ -283,7 +281,7 @@ class RSG_Handler : EventHandler
 		let w = Weapon(mo.FindInventory(wc));
 		if (down)
 		{
-			String tn = "TossGrenade";	// BD22's grenade key's token (DEFAULTWEAPON.dec TossGrenade): no throw; by name at run time
+			Name tn = 'TossGrenade';	// BD22's grenade key's token (DEFAULTWEAPON.dec TossGrenade): no throw; by name at run time
 			class<Inventory> tc = tn;
 			if (tc)
 				mo.SetInventory(tc, 0);
@@ -562,7 +560,7 @@ class RSG_State play
 	// held at your mouth for a run of tics (rsg_face_hold, 12). 2.0.3r: at your MOUTH (see the top, 4.), measured from
 	// your real eyes; once taken, a hand clear of the mouth by rsg_face_far (0.71 m) or a let-go squeeze re-arms it.
 	// Only runs with the pin in.
-	static double PFloat(PlayerInfo p, Name n, double d) { let c = CVar.GetCVar(n, p); return c ? c.GetFloat() : d; }
+	static double PFloat(PlayerInfo p, Name n, double d) { let c = RSQBV_CvKeep.Get(n, p); return c ? c.GetFloat() : d; }
 
 	// YOUR REAL EYES (rsq/scope.zs Eye, the way the renderer places them): the pawn's x, y; viewz plus the headset's
 	// height less the pawn's view height (vr_crouch_use_button on, the default: viewz stays at the pawn's eye and the
@@ -572,9 +570,8 @@ class RSG_State play
 	{
 		let p = mo.player;
 		Vector3 e = (mo.pos.x, mo.pos.y, p.viewz);
-		let cb = CVar.FindCVar('vr_crouch_use_button');
-		if (mo.HmdPosition.y > 0.3 && (!cb || cb.GetBool()))
-			e.z += (mo.HmdPosition.y + RSR.Float('vr_height_adjust', 0)) * geo.vu / geo.ps - RSVR_VRHand.StandEyeHeight(mo);	// 2.0.4g: never DOWN's scaled ViewHeight
+		if (mo.HmdPosition.y > 0.3 && (vr_crouch_use_button))
+			e.z += (mo.HmdPosition.y + vr_height_adjust) * geo.vu / geo.ps - RSVR_VRHand.StandEyeHeight(mo);	// 2.0.4g: never DOWN's scaled ViewHeight
 		return e;
 	}
 

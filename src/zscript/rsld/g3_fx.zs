@@ -37,7 +37,7 @@ class RSLD_G3Util play
 	}
 	static bool Still(Actor m, double lim) { return abs(m.vel.x) < lim && abs(m.vel.y) < lim && abs(m.vel.z) < lim; }
 	// round 4 (owner: "speeds scaled to our rocket"): our projectile's speed over LegenDoom's class's (both read at run time)
-	static double SpeedRatio(RSLD_Rider r, string ldCls)
+	static double SpeedRatio(RSLD_Rider r, Name ldCls)
 	{
 		class<Actor> lc = RSLD.AC(ldCls);
 		if (!r || !r.cls || !lc) return 1;

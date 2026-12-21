@@ -113,7 +113,7 @@ class RSLD_B play
 		if (RSLD.Debug()) Console.Printf("RSLD %d %s pickup p%d: %s", level.maptime, eff, p ? p.PlayerNumber() : -1, msg);
 	}
 
-	static bool IsA(readonly<Actor> a, string cls)
+	static bool IsA(readonly<Actor> a, Name cls)
 	{
 		class<Actor> c = cls;
 		return a && c && a is c;
@@ -143,7 +143,7 @@ class RSLD_B play
 	}
 
 	// a powerup for exactly t tics, added to one already running (LegenDoom's givers are +ADDITIVETIME)
-	static void GivePower(RSLD_BState st, PlayerPawn p, string cls, int t)
+	static void GivePower(RSLD_BState st, PlayerPawn p, Name cls, int t)
 	{
 		class<Inventory> c = cls;
 		if (!c || t <= 0) return;

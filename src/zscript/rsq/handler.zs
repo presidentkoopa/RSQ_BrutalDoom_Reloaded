@@ -11,13 +11,13 @@ class RSQ abstract play
 {
 	static int PlayerInt(PlayerPawn mo, Name n, int def)
 	{
-		let cv = CVar.GetCVar(n, mo.player);
+		let cv = RSQBV_CvKeep.Get(n, mo.player);
 		return cv ? cv.GetInt() : def;
 	}
 
 	static double Float(Name n, double def)
 	{
-		let cv = CVar.FindCVar(n);
+		let cv = RSQBV_CvKeep.Find(n);
 		return cv ? cv.GetFloat() : def;
 	}
 
@@ -27,7 +27,7 @@ class RSQ abstract play
 		double ps = mo.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		double vu = Float('vr_vunits_per_meter', 34);
+		double vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		Vector3 f = RSVR_VRHand.HandDir(mo, 0, 0, ps);
@@ -54,7 +54,7 @@ class RSQ_Handler : EventHandler
 
 	static RSQ_State StateOf(PlayerPawn mo)
 	{
-		let h = RSQ_Handler(EventHandler.Find('RSQ_Handler'));
+		let h = RSQ_Handler(RSQBV_CvKeep.Handler('RSQ_Handler'));
 		if (!h || !mo || !mo.player)
 			return null;
 		int n = mo.PlayerNumber();

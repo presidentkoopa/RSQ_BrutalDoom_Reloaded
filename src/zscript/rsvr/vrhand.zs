@@ -33,11 +33,9 @@ class RSVR_VRHand play
 		if (!mo || !mo.player)
 			return 0;
 		double z = mo.player.viewz;
-		let cb = CVar.FindCVar('vr_crouch_use_button');
-		if (mo.HmdPosition.y > 0.3 && ps > 0 && (!cb || cb.GetBool()))
+		if (mo.HmdPosition.y > 0.3 && ps > 0 && (vr_crouch_use_button))
 		{
-			let ha = CVar.FindCVar('vr_height_adjust');
-			z += (mo.HmdPosition.y + (ha ? ha.GetFloat() : 0.0)) * vu / ps - StandEyeHeight(mo);
+			z += (mo.HmdPosition.y + (vr_height_adjust)) * vu / ps - StandEyeHeight(mo);
 		}
 		return z;
 	}
@@ -125,8 +123,7 @@ class RSVR_VRHand play
 		double ps = mo.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		let cv = CVar.FindCVar('vr_vunits_per_meter');
-		double vu = cv ? cv.GetFloat() : 34;
+		double vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		Vector3 w = mo.OffhandPos - mo.AttackPos;
@@ -225,7 +222,7 @@ class RSVR_HandSync : StaticEventHandler
 	}
 
 	// QuestZDoom 17.3's VR_OPENVR (hw_vrmodes.h): PCVR through SteamVR
-	static ui bool OpenVR() { let c = CVar.FindCVar('vr_mode'); return c && c.GetInt() == 10; }
+	static ui bool OpenVR() {  return vr_mode == 10; }
 
 	override void NetworkProcess(ConsoleEvent e)
 	{

@@ -196,7 +196,7 @@ class RSQ_HandTone : EventHandler
 			return;
 		if (!parsed)
 			Parse();
-		let cv = CVar.GetCVar('rsq_hand_tone', pl);
+		let cv = RSQBV_CvKeep.Get('rsq_hand_tone', pl);
 		int tone = cv ? clamp(cv.GetInt(), 0, TONES - 1) : 0;
 		// code read 2026-12-14: what is drawn is toned every tic (the layers below); the whole inventory only every
 		// 8th tic. It was walked every tic, with a name search for each item.

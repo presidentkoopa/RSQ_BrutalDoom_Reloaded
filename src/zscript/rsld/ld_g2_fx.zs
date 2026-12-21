@@ -227,8 +227,7 @@ class RSLD_Fx_Slug : RSLD_G2_Effect
 	{
 		int n = PatternIndex(s, p);
 		if (n < 0) return false;
-		let cv = CVar.FindCVar('rsld_slug_primary');
-		if (cv && !cv.GetBool()) return false;
+		if (!rsld_slug_primary) return false;
 		string sq = SeqName(s);
 		// primary fire only (Q12). Lane L2 2026-12-07: the Assault Shotgun and the shotgun Revolver (the Shotgun slot's
 		// guns since 2.0.5o, their sequences in ld_g2_spread.zs) fire one slug as the pump does

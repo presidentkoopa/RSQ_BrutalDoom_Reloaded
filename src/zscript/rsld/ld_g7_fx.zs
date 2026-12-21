@@ -156,7 +156,7 @@ class RSLD_G7 play
 
 	// BD22's own strike damage of a class (brutal22test6 Melee.dec: MeleeStrikeNormal 10, MeleeStrike1Berserked 60),
 	// read from the class itself at run time (a dummy that never ticks)
-	static int StrikeDamage(string cls)
+	static int StrikeDamage(Name cls)
 	{
 		class<Actor> c = RSLD.AC(cls);
 		if (!c) return 0;
@@ -324,7 +324,7 @@ class RSLD_G7OnePunchLine : FastProjectile
 		TNT1 A 1 Boom();
 		Stop;
 	}
-	void Visual(string cls, double vx, double ang)
+	void Visual(Name cls, double vx, double ang)
 	{
 		class<Actor> c = RSLD.AC(cls);
 		if (!c) return;

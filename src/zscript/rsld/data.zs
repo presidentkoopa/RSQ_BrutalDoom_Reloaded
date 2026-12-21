@@ -155,7 +155,7 @@ class RSLD_Data
 	// LegenDoom's rarityColors[] (LEGENDINF.acs): CR_GREEN, CR_BLUE, CR_PURPLE, CR_ORANGE
 	static const int RarityColor[] = { Font.CR_GREEN, Font.CR_BLUE, Font.CR_PURPLE, Font.CR_ORANGE };
 	// a class by name at run time (BD22, BD22 VR and LegenDoom classes are DECORATE: unknown when ZScript compiles)
-	clearscope static class<Actor> AC(string n) { class<Actor> c = n; return c; }
+	clearscope static class<Actor> AC(Name n) { class<Actor> c = n; return c; }
 
 	// LegenDoom's per-slot variant suffix of some death items (LDMurderousEffectDeathRocket etc.)
 	static const string DeathVariant[] = { "", "", "", "", "", "", "Rocket", "Plasma", "BFG9000" };

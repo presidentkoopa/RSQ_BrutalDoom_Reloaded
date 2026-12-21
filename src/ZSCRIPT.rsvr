@@ -2,6 +2,7 @@ version "4.14"	// 1.97 F5: WorldHitscanPreFired is 4.13+; qzd17.3 is 4.14.3
 
 // RSVR_Lookup: ServiceIterator.Find, remembered (the series' tools/lookup/lookup_template.zs under prefix RSVR; a
 // generated copy, never hand-edit). First so every lump after this one (rsx, rsz) can use it. (performance, 2026-11-27)
+#include "zscript/rsvr/cvkeep.zs"	// settings read by name, kept (RSQ_UBQSeries tools/cvkeep, stamped: RSQBV)
 #include "zscript/rsvr_lookup.zs"
 // RSVR_FakeLights: RSQ Glow In The Dark's Fake Lights, asked by name (the series' tools/core/fakelight_template.zs under prefix
 // RSVR, stamped by its tools/core/stamp.py with RSQ_BD22=this repo; never hand-edit). Used by rsq/hit.zs, rsq/flash.zs, rsld g3.

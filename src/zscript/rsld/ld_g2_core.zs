@@ -51,8 +51,8 @@ class RSLD_G2_Effect : RSLD_Effect
 
 	static bool Enhanced(PlayerPawn mo)
 	{
-		let cv = CVar.GetCVar('rsq_pump_spread', mo ? mo.player : null);
-		if (!cv) cv = CVar.FindCVar('rsq_pump_spread');
+		let cv = RSQBV_CvKeep.Get('rsq_pump_spread', mo ? mo.player : null);
+		if (!cv) cv = RSQBV_CvKeep.Find('rsq_pump_spread');
 		return cv && cv.GetInt() == 1;
 	}
 

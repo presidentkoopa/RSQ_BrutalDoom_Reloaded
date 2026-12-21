@@ -97,7 +97,7 @@ class RSQ_Voxels : EventHandler
 			return m;
 		for (int i = 0; i < RSQ_VoxTable.COUNT; i++)
 		{
-			let cv = CVar.GetCVar(RSQ_VoxTable.CVarName(i), players[consoleplayer]);
+			let cv = RSQBV_CvKeep.Get(RSQ_VoxTable.CVarName(i), players[consoleplayer]);
 			if (cv ? cv.GetBool() : RSQ_VoxTable.Defaults(i) != 0)
 				m |= 1 << i;
 		}

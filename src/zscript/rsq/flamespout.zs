@@ -89,8 +89,7 @@ class RSA_FlameSpout : EventHandler
 		double ps = mo.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		let cv = CVar.FindCVar('vr_vunits_per_meter');
-		double vu = cv ? cv.GetFloat() : 34;
+		double vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		// 2.0.6c: an off-hand flamer's flame starts at ITS drawn spout: the same tip point in the off controller's frame
@@ -122,7 +121,7 @@ class RSA_FlameSpout : EventHandler
 			c.SetOrigin(was, false);
 			c.vel = wasVel;
 		}
-		let lg = CVar.FindCVar('lanec_flamelog');
+		let lg = RSQBV_CvKeep.Find('lanec_flamelog');
 		if (lg && lg.GetInt() != 0)
 		{
 			Vector3 back = c.pos - c.vel * c.GetAge();

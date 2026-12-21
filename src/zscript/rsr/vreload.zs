@@ -85,7 +85,7 @@ class RSR abstract
 
 	clearscope static int PlayerInt(PlayerInfo p, Name n, int def)
 	{
-		let cv = CVar.GetCVar(n, p);
+		let cv = RSQBV_CvKeep.Get(n, p);
 		return cv ? cv.GetInt() : def;
 	}
 
@@ -126,7 +126,7 @@ class RSR abstract
 
 	clearscope static double Float(Name n, double def)
 	{
-		let cv = CVar.FindCVar(n);
+		let cv = RSQBV_CvKeep.Find(n);
 		return cv ? cv.GetFloat() : def;
 	}
 
@@ -145,7 +145,7 @@ class RSR abstract
 	//   a steadied grip (WF_TWOHANDSTABILIZED) is never a grab.
 	play static bool GripCanGrab(PlayerPawn mo)
 	{
-		let cv = CVar.FindCVar('vr_two_handed_weapons');
+		let cv = RSQBV_CvKeep.Find('vr_two_handed_weapons');
 		if (!cv || !cv.GetBool())
 			return true;
 		return RSVR_VRHand.SteadyGap(mo) >= STEADY_RANGE;
@@ -290,7 +290,7 @@ class RSR_State play
 		ps = mo.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		vu = RSR.Float('vr_vunits_per_meter', 34);
+		vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		F = RSVR_VRHand.HandDir(mo, 0, 0, ps);
@@ -1092,7 +1092,7 @@ class RSR_ReloadHandler : EventHandler
 
 	clearscope static RSR_ReloadHandler Get()
 	{
-		return RSR_ReloadHandler(EventHandler.Find('RSR_ReloadHandler'));
+		return RSR_ReloadHandler(RSQBV_CvKeep.Handler('RSR_ReloadHandler'));
 	}
 
 	static RSR_State StateOf(PlayerPawn mo)
@@ -1195,7 +1195,7 @@ class RSR_ReloadHandler : EventHandler
 	// the off hand's layers by where the (scripted) off hand is relative to the gun hand
 	clearscope static Vector3 DeskShift(Actor owner, RSR_State s, Vector3 scale)
 	{
-		let cv = CVar.FindCVar('rsr_test_offdraw');
+		let cv = RSQBV_CvKeep.Find('rsr_test_offdraw');
 		if (!cv || !cv.GetBool())
 			return (0, 0, 0);
 		Vector3 c = s.offLocal;		// F L U cm
@@ -1455,7 +1455,7 @@ class RSR_ReloadHandler : EventHandler
 
 	ui bool IsGripKey(PlayerInfo me, int k)
 	{
-		let cv = CVar.GetCVar('rsr_grip_keys', me);
+		let cv = RSQBV_CvKeep.Get('rsr_grip_keys', me);
 		String keys = cv ? cv.GetString() : "443 436";
 		if (keys != gripKeysFrom)
 		{

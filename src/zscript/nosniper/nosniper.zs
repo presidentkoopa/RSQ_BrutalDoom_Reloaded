@@ -38,8 +38,7 @@ class RSQ_NoSniper : EventHandler
 
 	static bool ExtraOn()
 	{
-		let cv = CVar.FindCVar('rsq_extra_weapons');
-		return cv && cv.GetBool();
+		return rsq_extra_weapons;
 	}
 
 	// 3.0.5.4 (owner 12-14 14:54: "i do not want the flame cannon, hellish launcher, devastator" ... "they can stay just
@@ -48,8 +47,7 @@ class RSQ_NoSniper : EventHandler
 	// LegenDoom's legendary drops never pick them (rsld/data.zs PickDropGun). Their classes and files are untouched.
 	clearscope static bool HeavyOn()
 	{
-		let cv = CVar.FindCVar('rsq_extra_heavy');
-		return cv && cv.GetBool();
+		return rsq_extra_heavy;
 	}
 	clearscope static bool IsHeavy(Name n)	// (named here: a static function cannot read a static array on 17.3)
 	{
@@ -121,8 +119,7 @@ class RSQ_NoSniper : EventHandler
 		{
 			// 2.0.5n (owner 11-24: "Make it work"): Machinegun replaces MG42 (rsq_mg_replaces_mg42) never showed, because the
 			// map's MG42 spot is this spawner and it always became the Minigun. With the row on it is the Machinegun
-			let mgc = CVar.FindCVar('rsq_mg_replaces_mg42');
-			Name mgn = (mgc && mgc.GetInt() != 0) ? 'Machinegun' : 'Minigun';
+			Name mgn = ((rsq_mg_replaces_mg42 ? 1 : 0) != 0) ? 'Machinegun' : 'Minigun';
 			e.Replacement = Find(mgn);
 		}
 		else if (n == 'DevastatorSpawner')	e.Replacement = Find('Rocket_Launcher');	// Devastator

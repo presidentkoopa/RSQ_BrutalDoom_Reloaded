@@ -199,7 +199,7 @@ class RSLD3_Handler : EventHandler
 
 	override void OnRegister() { ldOn = RSLD.On(); }
 
-	static RSLD3_Handler Get() { return RSLD3_Handler(EventHandler.Find("RSLD3_Handler")); }
+	static RSLD3_Handler Get() { return RSLD3_Handler(RSQBV_CvKeep.Handler("RSLD3_Handler")); }
 
 	static bool HostileMissile(Actor a)
 	{

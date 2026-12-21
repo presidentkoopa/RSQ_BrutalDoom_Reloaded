@@ -66,7 +66,7 @@
 class RSLD_KioskService : Service
 {
 	// LEGENDARY ECONOMY (2.0.5w, CVARINFO.rsld rsq_ld_economy): on unless switched off
-	clearscope static bool Economy() { let c = CVar.FindCVar("rsq_ld_economy"); return !c || c.GetBool(); }
+	clearscope static bool Economy() {  return rsq_ld_economy; }
 	static play int SlotOf(string offer, out int r, out string e)
 	{
 		Array<string> f; offer.Split(f, "|");

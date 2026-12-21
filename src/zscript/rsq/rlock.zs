@@ -26,7 +26,7 @@ class RSQ_RocketLock : EventHandler
 
 	static bool Logs(PlayerInfo p)
 	{
-		let c = CVar.GetCVar('rsq_switch_log', p);
+		let c = RSQBV_CvKeep.Get('rsq_switch_log', p);
 		return c && c.GetInt() > 0;
 	}
 
@@ -82,7 +82,7 @@ class RSQ_RocketLock : EventHandler
 			let p = players[n];
 			let mo = p.mo;
 			let w = p.ReadyWeapon;
-			let c = CVar.GetCVar('rsa_rl_lock', p);
+			let c = RSQBV_CvKeep.Get('rsa_rl_lock', p);
 			bool on = c && c.GetBool() && w && w is 'Rocket_Launcher' && p.playerstate == PST_LIVE && mo.health > 0
 				&& !RSA_Handler.AltDown(mo);	// LD mode (round 3): a Seeker rocket launcher's lock-on stands down
 			if (!on)
@@ -169,7 +169,7 @@ class RSQ_RocketLock : EventHandler
 		Vector3 from, aim;
 		[from, aim] = Aim(mo);
 		Actor best = null;
-		let cc = CVar.GetCVar('rsa_rl_lock_cone', mo.player);
+		let cc = RSQBV_CvKeep.Get('rsa_rl_lock_cone', mo.player);
 		double cone = cc ? clamp(cc.GetFloat(), 1.0, 45.0) : CONE;
 		double bestAng = cone;
 		int seen = 0;

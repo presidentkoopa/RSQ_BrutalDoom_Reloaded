@@ -22,8 +22,7 @@ class RSB_Guns abstract
 	// Server, not user: Index() is clearscope static with no player to read a user cvar against.
 	clearscope static bool PerRound()
 	{
-		let cv = CVar.FindCVar('rsb_revolver_feed');
-		return cv && cv.GetInt() != 0;
+		return rsb_revolver_feed != 0;
 	}
 
 	clearscope static int Index(Weapon w)

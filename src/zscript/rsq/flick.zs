@@ -121,7 +121,7 @@ class RSQ_Flick : EventHandler
 
 	static double OffDeg(PlayerPawn mo)
 	{
-		let cv = CVar.GetCVar('rsq_offscreen_deg', mo.player);
+		let cv = RSQBV_CvKeep.Get('rsq_offscreen_deg', mo.player);
 		return clamp(cv ? cv.GetFloat() : 60.0, 40.0, 85.0);
 	}
 
@@ -327,14 +327,14 @@ class RSQ_Flick : EventHandler
 					p.SetPsprite(layer, hs, false, w);
 					holding[n][h] = true;
 				}
-				if (CVar.GetCVar('rsq_switch_log', p).GetInt() > 0)
+				if (RSQBV_CvKeep.Get('rsq_switch_log', p).GetInt() > 0)
 					Console.Printf("RSQ off-screen t%d: %s hand %d loaded its launcher", level.maptime, w.GetClassName(), h);
 				continue;
 			}
 			if (Reload(p, h))
 			{
 				pressLeft[n][h] = 0;
-				if (CVar.GetCVar('rsq_switch_log', p).GetInt() > 0)
+				if (RSQBV_CvKeep.Get('rsq_switch_log', p).GetInt() > 0)
 					Console.Printf("RSQ off-screen t%d: %s hand %d reloads%s", level.maptime, w.GetClassName(), h, late ? " (it was busy)" : "");
 			}
 		}
@@ -378,7 +378,7 @@ class RSQ_Flick : EventHandler
 			{
 				rs.autoDone = true;
 				autoWatch[n] = 0;
-				if (CVar.GetCVar('rsq_switch_log', p).GetInt() > 0)
+				if (RSQBV_CvKeep.Get('rsq_switch_log', p).GetInt() > 0)
 					Console.Printf("RSQ reload button t%d: the hand reload of %s finishes by itself", mo.Level.maptime, rs.weap.GetClassName());
 			}
 		}
@@ -403,11 +403,11 @@ class RSQ_Flick : EventHandler
 		// reload is finished for you (no autoWatch); its launcher is not loaded by the button either.
 		if (h == 0 && !IsGun(p.OffhandWeapon))
 		{
-			if (first && CVar.GetCVar('rsq_switch_log', p).GetInt() > 0)
+			if (first && RSQBV_CvKeep.Get('rsq_switch_log', p).GetInt() > 0)
 				Console.Printf("RSQ reload button t%d: %s alone in the main hand: left to the hand reload", mo.Level.maptime, w.GetClassName());
 			return true;
 		}
-		bool log = CVar.GetCVar('rsq_switch_log', p).GetInt() > 0;
+		bool log = RSQBV_CvKeep.Get('rsq_switch_log', p).GetInt() > 0;
 		// a rifle's launcher at once: it needs no ready gun
 		if (first && RSM.IsAnyRifle(w) && RSM.FlickLoad(mo, h != 0) && log)
 			Console.Printf("RSQ reload button t%d: hand %d launcher loaded", mo.Level.maptime, h);
@@ -455,7 +455,7 @@ class RSQ_Flick : EventHandler
 			if (bs && bs.weap == w && bs.phase != RSB.IDLE)
 				bs.Abort(p.mo);
 			p.SetPsprite(h == 0 ? PSP_WEAPON : PSP_OFFHANDWEAPON, fl, false, w);
-			if (CVar.GetCVar('rsq_switch_log', p).GetInt() > 0)
+			if (RSQBV_CvKeep.Get('rsq_switch_log', p).GetInt() > 0)
 				Console.Printf("RSQ flick t%d: %s hand %d flick reload (%s)", level.maptime, w.GetClassName(), h, open ? "was open" : "was ready");
 			return true;
 		}
@@ -472,7 +472,7 @@ class RSQ_Flick : EventHandler
 			return true;
 		p.SetPsprite(h == 0 ? PSP_WEAPON : PSP_OFFHANDWEAPON, st, false, w);
 		p.WeaponState &= ~ready;
-		if (CVar.GetCVar('rsq_switch_log', p).GetInt() > 0)
+		if (RSQBV_CvKeep.Get('rsq_switch_log', p).GetInt() > 0)
 			Console.Printf("RSQ flick t%d: %s hand %d flick reload (off hand %s)", level.maptime, w.GetClassName(), h,
 				p.OffhandWeapon ? p.OffhandWeapon.GetClassName() : 'none');
 		// 1.30 (owner: "flick down to reload both barrels"): a rifle's empty M203 loads with it
@@ -499,7 +499,7 @@ class RSQ_HotdGate : CustomInventory
 	action void A_RSQHotdGate(bool late)
 	{
 		let pmo = PlayerPawn(self);
-		let h = RSQ_Flick(EventHandler.Find('RSQ_Flick'));
+		let h = RSQ_Flick(RSQBV_CvKeep.Handler('RSQ_Flick'));
 		if (h && pmo && pmo.player)
 			h.Gate(pmo, late);
 	}

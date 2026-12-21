@@ -79,7 +79,7 @@ class RSVR_AxePool : EventHandler
 	int nextId;
 	Array<RSVR_AxeStun> stuns;	// code read 2026-12-14: the stuns running, so a monster is only held by one
 
-	static RSVR_AxePool Get() { return RSVR_AxePool(EventHandler.Find('RSVR_AxePool')); }
+	static RSVR_AxePool Get() { return RSVR_AxePool(RSQBV_CvKeep.Handler('RSVR_AxePool')); }
 	static bool Logs(PlayerPawn mo) { return RSQ.PlayerInt(mo, 'rsq_switch_log', 0) > 0; }
 	static bool IsAxeItem(Actor a)
 	{
@@ -96,7 +96,7 @@ class RSVR_AxePool : EventHandler
 		class<Inventory> c = cn;
 		if (!c)
 			return false;
-		let cv = CVar.FindCVar('csh_critical_enabled');
+		let cv = RSQBV_CvKeep.Find('csh_critical_enabled');
 		return !cv || cv.GetBool();
 	}
 
@@ -292,11 +292,11 @@ class RSVR_AxePool : EventHandler
 			'csh_visual_TF2Crit' };
 		int si = 1, ei = 3;
 		double vol = 1.0;
-		let c1 = CVar.FindCVar('csh_critical_sound');
+		let c1 = RSQBV_CvKeep.Find('csh_critical_sound');
 		if (c1) si = c1.GetInt();
-		let c2 = CVar.FindCVar('csh_critical_effect');
+		let c2 = RSQBV_CvKeep.Find('csh_critical_effect');
 		if (c2) ei = c2.GetInt();
-		let c3 = CVar.FindCVar('csh_critical_vol');
+		let c3 = RSQBV_CvKeep.Find('csh_critical_vol');
 		if (c3) vol = c3.GetFloat();
 		String fxName = "none";
 		if (ei > 0 && ei < fxs.Size())
@@ -309,7 +309,7 @@ class RSVR_AxePool : EventHandler
 				fxName = fx.GetClassName();
 		}
 		double f = 2.0;
-		let fc = CVar.FindCVar('csh_critical_factor');
+		let fc = RSQBV_CvKeep.Find('csh_critical_factor');
 		if (fc)
 			f = max(1.0, fc.GetFloat());
 		int extra = int(dmg * (f - 1.0));
@@ -335,7 +335,7 @@ class RSVR_AxePool : EventHandler
 	override void WorldTick()
 	{
 		bool calm = false;
-		let pc = CVar.FindCVar('rsqa_photosafe');	// RSQ Accessibility's Photosensitive Mode: steady red, no blinking
+		let pc = RSQBV_CvKeep.Find('rsqa_photosafe');	// RSQ Accessibility's Photosensitive Mode: steady red, no blinking
 		if (pc)
 			calm = pc.GetInt() != 0;
 		for (int i = axes.Size() - 1; i >= 0; i--)

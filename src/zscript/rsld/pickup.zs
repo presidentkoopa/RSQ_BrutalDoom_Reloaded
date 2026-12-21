@@ -34,7 +34,7 @@ class RSLD_Converter : Thinker
 		// Bossfights the only source (handler.zs BossfightOnly): a monster's legendary weapon from outside one drops nothing
 		if (!dropped && RSLD_Handler.BossfightOnly())
 		{
-			let hb = RSLD_Handler(EventHandler.Find("RSLD_Handler"));
+			let hb = RSLD_Handler(RSQBV_CvKeep.Handler("RSLD_Handler"));
 			int from = hb ? hb.DropFromBossfight(at) : -1;
 			// WHO DROPS A LEGENDARY WEAPON (2.0.4m, owner 11-12 14:11: "legendary weapons: only dropped by
 			// boostedlegendarydormantchampions and miniboss, not thralls"): the Bossfight's MINIBOSS, and any monster
@@ -79,7 +79,7 @@ class RSLD_Converter : Thinker
 		// LegenDoom tossed it from (0,0) + 4 because the monster actor was gone (handler.zs WorldThingDied)
 		if (abs(src.pos.x) < 64 && abs(src.pos.y) < 64)
 		{
-			let h = RSLD_Handler(EventHandler.Find("RSLD_Handler"));
+			let h = RSLD_Handler(RSQBV_CvKeep.Handler("RSLD_Handler"));
 			if (h && h.DeathSpot())
 			{
 				vector3 d = h.spot;
@@ -152,7 +152,7 @@ class RSLD_LegendaryPickup : Inventory
 		Setup(s, r, eff, true, g);
 	}
 
-	void GiveTok(string n)
+	void GiveTok(Name n)
 	{
 		class<Inventory> c = n;
 		if (!c) return;

@@ -244,11 +244,11 @@ class RSQ_Muzzle : EventHandler
 			return 1.0;
 		if (w is 'Shot_Gun' || w is 'SSG' || w is 'AssaultShotgun' || w is 'Revolver')
 		{
-			let sg = CVar.FindCVar('sv_rsq_twohand_shotguns');
+			let sg = RSQBV_CvKeep.Find('sv_rsq_twohand_shotguns');
 			if (!sg || !sg.GetBool())
 				return 1.0;
 		}
-		let cv = CVar.FindCVar('sv_rsq_twohand_spread');
+		let cv = RSQBV_CvKeep.Find('sv_rsq_twohand_spread');
 		return cv ? clamp(cv.GetFloat(), 0.0, 1.0) : 1.0;
 	}
 
@@ -439,8 +439,7 @@ class RSQ_Muzzle : EventHandler
 		double ps = mo.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		let cv = CVar.FindCVar('vr_vunits_per_meter');
-		double vu = cv ? cv.GetFloat() : 34;
+		double vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		Vector3 F = RSVR_VRHand.OffDir(mo, 0, 0, ps);
@@ -472,8 +471,7 @@ class RSQ_Muzzle : EventHandler
 		double ps = mo.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		let cv = CVar.FindCVar('vr_vunits_per_meter');
-		double vu = cv ? cv.GetFloat() : 34;
+		double vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		// the same frame casings.zs places brass in

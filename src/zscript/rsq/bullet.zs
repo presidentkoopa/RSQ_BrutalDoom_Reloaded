@@ -124,7 +124,7 @@ class RSQ_Bullet : Actor
 		double dist = d.Length();
 		if (dist < 1)
 			return;
-		let cv = CVar.FindCVar('rsq_round_speed');
+		let cv = RSQBV_CvKeep.Find('rsq_round_speed');
 		double k = cv ? clamp(cv.GetFloat(), 0.02, 1.0) : 1.0;
 		sp *= k;
 		let b = RSQ_Bullet(Actor.Spawn('RSQ_Bullet', from));

@@ -241,7 +241,7 @@ class RSLD_Fx_Stasis : RSLD_G4Fx
 		let t = r.m ? r.m.tracer : null;
 		if (!t) t = r.a1;
 		if (r.sky || !t || !t.bISMONSTER || t.health <= 0) { RSLD_G3.Log(r, "no enemy hit"); return; }
-		let c = RSLD.AC(t.bBOSS ? "LDStasisEffectBoss" : "LDStasisEffect");
+		let c = RSLD.AC(t.bBOSS ? 'LDStasisEffectBoss' : 'LDStasisEffect');
 		if (!c) return;
 		let e = Actor.Spawn(c, t.pos, NO_REPLACE);
 		if (!e) return;

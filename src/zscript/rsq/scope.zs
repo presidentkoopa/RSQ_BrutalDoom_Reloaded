@@ -238,13 +238,12 @@ class RSQ_Scope abstract
 		double ps = mo.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		double vu = CVarF('vr_vunits_per_meter', 34);
+		double vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		Vector3 eye = (mo.pos.x, mo.pos.y, p.viewz);
-		let cb = CVar.FindCVar('vr_crouch_use_button');
-		if (!cb || cb.GetBool())
-			eye.z += (mo.HmdPosition.y + CVarF('vr_height_adjust', 0)) * vu / ps - RSVR_VRHand.StandEyeHeight(mo);	// 2.0.4g: never DOWN's scaled ViewHeight
+		if (vr_crouch_use_button)
+			eye.z += (mo.HmdPosition.y + vr_height_adjust) * vu / ps - RSVR_VRHand.StandEyeHeight(mo);	// 2.0.4g: never DOWN's scaled ViewHeight
 		if (side != 0)
 		{
 			double half = CVarF('vr_ipd', 0.064) * 0.5 * vu * side;
@@ -255,7 +254,7 @@ class RSQ_Scope abstract
 
 	clearscope static double CVarF(Name n, double def)
 	{
-		let cv = CVar.FindCVar(n);
+		let cv = RSQBV_CvKeep.Find(n);
 		return cv ? cv.GetFloat() : def;
 	}
 
@@ -272,7 +271,7 @@ class RSQ_Scope abstract
 			ps = 1.2;
 		d.z *= ps;				// undo the vertical squash the hand transform applies
 		double vu = 34.0;
-		let cv = CVar.FindCVar('vr_vunits_per_meter');
+		let cv = RSQBV_CvKeep.Find('vr_vunits_per_meter');
 		if (cv && cv.GetFloat() > 0)
 			vu = cv.GetFloat();
 		Vector3 f, r, u;

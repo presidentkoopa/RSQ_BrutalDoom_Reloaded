@@ -18,7 +18,7 @@ class RSQ_Fists : EventHandler
 	Array<int> recHand, recTic;
 	Array<double> recMps;
 
-	static RSQ_Fists Get() { return RSQ_Fists(EventHandler.Find("RSQ_Fists")); }
+	static RSQ_Fists Get() { return RSQ_Fists(RSQBV_CvKeep.Handler("RSQ_Fists")); }
 	static void Record(Actor strike, int hand, double mps)
 	{
 		let f = Get();

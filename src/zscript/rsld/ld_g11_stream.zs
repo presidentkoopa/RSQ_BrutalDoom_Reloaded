@@ -208,7 +208,7 @@ class RSLD_StreamFx : RSLD_Effect
 	}
 
 	// a projectile of the stream: tagged to the pull (its damage is the pull's: x the damage ratio below)
-	Actor Shoot(RSLD_StreamHand h, PlayerPawn mo, string cls, Vector3 at, double a, double p, bool track = false)
+	Actor Shoot(RSLD_StreamHand h, PlayerPawn mo, Name cls, Vector3 at, double a, double p, bool track = false)
 	{
 		class<Actor> c = RSLD.AC(cls);
 		if (!c || !h.s) return null;
@@ -259,7 +259,7 @@ class RSLD_Fx_Beam : RSLD_StreamFx
 
 	override void Emit(RSLD_StreamHand h, PlayerPawn mo, int hand, int slot, Vector3 at, double a, double p)
 	{
-		Ray(h, mo, slot, at, a, p, int(Num(slot == 8 ? "bf_dmg" : "pr_dmg")), slot == 8 ? "LD_BFGBeamPuff" : "LD_PlasmaBeamPuff",
+		Ray(h, mo, slot, at, a, p, int(Num(slot == 8 ? "bf_dmg" : "pr_dmg")), slot == 8 ? 'LD_BFGBeamPuff' : 'LD_PlasmaBeamPuff',
 			slot == 8 ? "LD_BFGBeamImpact" : "LD_PlasmaBeamImpact", slot == 8 ? "LDBFGBeamEmitter" : "LDPlasmaBeamEmitter");
 	}
 
@@ -277,7 +277,7 @@ class RSLD_Fx_Beam : RSLD_StreamFx
 	}
 
 	// LegenDoom's A_FireBullets(0, 0, -1, dmg x random(1,8)) along the barrel from the drawn muzzle: the first thing or wall
-	void Ray(RSLD_StreamHand h, PlayerPawn mo, int slot, Vector3 at, double a, double p, int dmg, string beamCls, string impCls, string emitCls)
+	void Ray(RSLD_StreamHand h, PlayerPawn mo, int slot, Vector3 at, double a, double p, int dmg, Name beamCls, string impCls, string emitCls)
 	{
 		FLineTraceData d;
 		mo.LineTrace(a, PLAYERMISSILERANGE, p, TRF_ABSPOSITION, at.z, at.x, at.y, d);

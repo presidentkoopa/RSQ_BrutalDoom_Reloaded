@@ -45,7 +45,7 @@ class RSQ_Ballistics : EventHandler
 	// every Level.SpawnParticle below stops compiling.
 	static int FxLevel()
 	{
-		let cv = CVar.FindCVar('rsq_ballistics');
+		let cv = RSQBV_CvKeep.Find('rsq_ballistics');
 		return cv ? clamp(cv.GetInt(), 0, 2) : 0;
 	}
 
@@ -56,17 +56,17 @@ class RSQ_Ballistics : EventHandler
 
 	static RSQ_Ballistics Get()
 	{
-		return RSQ_Ballistics(EventHandler.Find('RSQ_Ballistics'));
+		return RSQ_Ballistics(RSQBV_CvKeep.Handler('RSQ_Ballistics'));
 	}
 
 	// 2.0.4j: a config saved before the default became Low still holds 0, and a saved value outlives a new default.
 	// Once per config, a saved Stock is moved to Low; after that the Ballistics row is the player's and stays as set.
 	override void WorldLoaded(WorldEvent e)
 	{
-		let done = CVar.FindCVar('rsq_ballistics_cfg');
+		let done = RSQBV_CvKeep.Find('rsq_ballistics_cfg');
 		if (!done || done.GetInt() >= 1)
 			return;
-		let cv = CVar.FindCVar('rsq_ballistics');
+		let cv = RSQBV_CvKeep.Find('rsq_ballistics');
 		if (cv && cv.GetInt() == 0)
 			cv.SetInt(1);
 		done.SetInt(1);

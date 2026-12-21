@@ -611,7 +611,7 @@ class RSLD_Handler : EventHandler
 	{
 		if (!a) return false;
 		// 3.0.5.4: the name test (up to 17 searches per ancestor) is answered once per class; the damage test stays live
-		let h = RSLD_Handler(EventHandler.Find("RSLD_Handler"));
+		let h = RSLD_Handler(RSQBV_CvKeep.Handler("RSLD_Handler"));
 		Name cn = a.GetClassName();
 		int v = h ? h.helperCls.GetIfExists(cn) : 0;
 		if (!v)
@@ -636,7 +636,7 @@ class RSLD_Handler : EventHandler
 		double rm;
 		[rh, rm] = RSQ_Fists.Lookup(a);
 		if (rh >= 0) return true;
-		let h = RSLD_Handler(EventHandler.Find("RSLD_Handler"));
+		let h = RSLD_Handler(RSQBV_CvKeep.Handler("RSLD_Handler"));
 		Name cn = a.GetClassName();
 		int v = h ? h.strikeCls.GetIfExists(cn) : 0;
 		if (v) return v == 1;
@@ -1078,8 +1078,17 @@ class RSLD_Handler : EventHandler
 		}
 	}
 
+	// LegenDoom's nine weapon classes and their unlock items, found once a level (structure lane 2026-12-21: by name, nine searches
+	// of the engine's whole list of names on every tic)
+	private transient bool ldFound;
+	private transient class<Inventory> ldW[9], ldU[9];
 	void TickPlayer(int pn, PlayerPawn p)
 	{
+		if (!ldFound)
+		{
+			ldFound = true;
+			for (int s = 0; s < 9; s++) { ldW[s] = RSLD_Data.LDWeapons[s]; ldU[s] = "LD" .. RSLD_Data.Slots[s] .. "_Unlock"; }
+		}
 		let amp = p.FindInventory("RSLD_Amp");
 		if (!amp) { p.GiveInventory("RSLD_Amp", 1); amp = p.FindInventory("RSLD_Amp"); }
 		// NEEDS_B 3a: first in the inventory chain, or an owned ammo's HandlePickup (true for its own class) ends
@@ -1089,7 +1098,7 @@ class RSLD_Handler : EventHandler
 		// LegenDoom's own weapons leave; their tokens stay
 		for (int s = 0; s < 9; s++)
 		{
-			class<Inventory> lc = RSLD_Data.LDWeapons[s];
+			class<Inventory> lc = ldW[s];
 			if (!lc) continue;
 			let w = p.FindInventory(lc);
 			if (!w) continue;
@@ -1110,7 +1119,7 @@ class RSLD_Handler : EventHandler
 		{
 			for (int s = 0; s < 9; s++)
 			{
-				class<Inventory> u = "LD" .. RSLD_Data.Slots[s] .. "_Unlock";
+				class<Inventory> u = ldU[s];
 				if (u && p.CountInv(u) == 0 && OwnsFamily(p, s)) p.GiveInventory(u, 1);
 			}
 		}
@@ -1655,7 +1664,7 @@ class RSLD_Handler : EventHandler
 		{
 			Actor who = null;
 			for (int i = probeTargets.Size() - 1; i >= 0 && !who; i--) who = probeTargets[i];
-			class<Actor> c = RSLD.AC(e.Args[0] > 0 ? "LDLegendaryMonsterSoundGeneratorBoss" : "LDLegendaryMonsterSoundGenerator");
+			class<Actor> c = RSLD.AC(e.Args[0] > 0 ? 'LDLegendaryMonsterSoundGeneratorBoss' : 'LDLegendaryMonsterSoundGenerator');
 			if (!who || !c) { Console.Printf("RSLD probe: no target / no generator class"); return; }
 			let g = Actor.Spawn(c, who.pos, NO_REPLACE);
 			if (g) { g.master = who; Console.Printf("RSLD probe: %s on %s", g.GetClassName(), who.GetClassName()); }

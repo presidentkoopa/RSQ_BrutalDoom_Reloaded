@@ -54,13 +54,13 @@ class RSR_Assist abstract
 
 	clearscope static double Scale(PlayerInfo p)
 	{
-		let cv = p ? CVar.GetCVar('rsr_assist', p) : CVar.FindCVar('rsr_assist');
+		let cv = p ? RSQBV_CvKeep.Get('rsr_assist', p) : RSQBV_CvKeep.Find('rsr_assist');
 		return cv ? clamp(cv.GetFloat(), 0.5, 3.0) : 1.0;
 	}
 
 	clearscope static bool Dbg(PlayerInfo p)
 	{
-		let cv = p ? CVar.GetCVar('rsr_assist_debug', p) : CVar.FindCVar('rsr_assist_debug');
+		let cv = p ? RSQBV_CvKeep.Get('rsr_assist_debug', p) : RSQBV_CvKeep.Find('rsr_assist_debug');
 		return cv && cv.GetBool();
 	}
 

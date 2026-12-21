@@ -20,9 +20,9 @@ class RSQ_BottomHud : StaticEventHandler
 
 	override void OnRegister()
 	{
-		let ver = CVar.FindCVar("rsq_hud_vrrow_ver");
+		let ver = RSQBV_CvKeep.Find("rsq_hud_vrrow_ver");
 		if (!ver || ver.GetInt() >= 1) return;
-		let sb = CVar.FindCVar("bd_sbartype");
+		let sb = RSQBV_CvKeep.Find("bd_sbartype");
 		if (sb && sb.GetInt() == 1) sb.SetInt(ROW_TYPE);
 		ver.SetInt(1);
 	}
@@ -30,19 +30,18 @@ class RSQ_BottomHud : StaticEventHandler
 	static clearscope bool LeftLayout()
 	{
 		CVar h = null;
-		{ Name an = "RSQA_Menu"; class<Object> ac = an; if (ac) h = CVar.FindCVar("rsqa_handed"); }
+		{ Name an = "RSQA_Menu"; class<Object> ac = an; if (ac) h = RSQBV_CvKeep.Find("rsqa_handed"); }
 		int v = h ? h.GetInt() : 0;
 		if (v == 1) return false;
 		if (v == 2) return true;
-		let cs = CVar.FindCVar("vr_control_scheme");
-		return cs && cs.GetInt() >= 10;
+		return vr_control_scheme >= 10;
 	}
 	// a hand's counter on its own side: a right-hander's off hand left, a left-hander's main hand left
 	static clearscope bool OnLeft(int hand) { return (hand == 1) != LeftLayout(); }
 
 	override void RenderOverlay(RenderEvent e)
 	{
-		let sb = CVar.GetCVar("bd_sbartype", players[consoleplayer]);
+		let sb = RSQBV_CvKeep.Get("bd_sbartype", players[consoleplayer]);
 		if (!sb || sb.GetInt() != ROW_TYPE) return;
 		if (gamestate != GS_LEVEL || !playeringame[consoleplayer] || automapactive) return;
 		let mo = players[consoleplayer].mo;
@@ -77,7 +76,7 @@ class RSQ_BottomHud : StaticEventHandler
 		double cx = wide / 2;
 		TextureID face = StatusBar ? StatusBar.GetMugshot(5) : TexMan.CheckForTexture("STFST01", TexMan.Type_Any);
 		Picture(face, cx - 17, H - 36, 34, 32);
-		let nohp = CVar.GetCVar('rsq_hud_nohp', players[consoleplayer]);
+		let nohp = RSQBV_CvKeep.Get('rsq_hud_nohp', players[consoleplayer]);
 		if (nohp && nohp.GetBool()) return;
 		double hw = Digits(big, 24, String.Format("%d", mo.health), cx - 26, H - 33, Font.CR_UNTRANSLATED, 2);
 		Picture(TexMan.CheckForTexture("MEDIA0", TexMan.Type_Any), cx - 26 - hw - 38, H - 34, 32, 29);

@@ -70,19 +70,19 @@ class RSB abstract
 
 	clearscope static int PlayerInt(PlayerInfo p, Name n, int def)
 	{
-		let cv = CVar.GetCVar(n, p);
+		let cv = RSQBV_CvKeep.Get(n, p);
 		return cv ? cv.GetInt() : def;
 	}
 
 	clearscope static double PlayerFloat(PlayerInfo p, Name n, double def)
 	{
-		let cv = CVar.GetCVar(n, p);
+		let cv = RSQBV_CvKeep.Get(n, p);
 		return cv ? cv.GetFloat() : def;
 	}
 
 	clearscope static double Float(Name n, double def)
 	{
-		let cv = CVar.FindCVar(n);
+		let cv = RSQBV_CvKeep.Find(n);
 		return cv ? cv.GetFloat() : def;
 	}
 
@@ -103,21 +103,21 @@ class RSB abstract
 		return h >= 0 && h < n.Size() ? n[h] : "?";
 	}
 
-	clearscope static int Count(Actor mo, String n)
+	clearscope static int Count(Actor mo, Name n)
 	{
 		class<Inventory> c = n;
 		return c && mo ? mo.CountInv(c) : 0;
 	}
 
 	// the set's own items by name (the other set's classes do not exist in its build)
-	play static void Give(Actor mo, String n, int k = 1)
+	play static void Give(Actor mo, Name n, int k = 1)
 	{
 		class<Inventory> c = n;
 		if (c && mo)
 			mo.GiveInventory(c, k);
 	}
 
-	play static void Take(Actor mo, String n, int k = 1)
+	play static void Take(Actor mo, Name n, int k = 1)
 	{
 		class<Inventory> c = n;
 		if (c && mo)
@@ -310,7 +310,7 @@ class RSB_State play
 		ps = mo.Level.pixelstretch;
 		if (ps <= 0)
 			ps = 1.2;
-		vu = RSB.Float('vr_vunits_per_meter', 34);
+		vu = vr_vunits_per_meter;
 		if (vu <= 0)
 			vu = 34;
 		F = RSVR_VRHand.HandDir(mo, 0, 0, ps);
@@ -384,7 +384,7 @@ class RSB_State play
 		usedPresses = presses;
 		if (gripPressNow)
 		{
-			let cv = CVar.FindCVar('vr_two_handed_weapons');
+			let cv = RSQBV_CvKeep.Find('vr_two_handed_weapons');
 			bool steadyOn = !cv || cv.GetBool();
 			Vector3 dw = RSVR_VRHand.OffPos(mo) - RSVR_VRHand.HandPos(mo);
 			dw.z *= ps;
@@ -1271,7 +1271,7 @@ class RSB_Handler : EventHandler
 
 	clearscope static RSB_Handler Get()
 	{
-		return RSB_Handler(EventHandler.Find('RSB_Handler'));
+		return RSB_Handler(RSQBV_CvKeep.Handler('RSB_Handler'));
 	}
 
 	static RSB_State StateOf(PlayerPawn mo)
@@ -1329,7 +1329,7 @@ class RSB_Handler : EventHandler
 
 	clearscope static bool TestDraw()
 	{
-		let cv = CVar.FindCVar('rsr_test_offdraw');
+		let cv = RSQBV_CvKeep.Find('rsr_test_offdraw');
 		return cv && cv.GetBool();
 	}
 
@@ -1392,7 +1392,7 @@ class RSB_Handler : EventHandler
 			{
 				// vr_3dweaponOffset moves each model by its own block's Scale: the round (the gun's
 				// block) goes where Ermac's hand (Scale -1 1 1) goes
-				Vector3 v3 = (-RSB.Float('vr_3dweaponOffsetX', 0), RSB.Float('vr_3dweaponOffsetY', 0), RSB.Float('vr_3dweaponOffsetZ', 0));
+				Vector3 v3 = (-vr_3dweaponOffsetX, vr_3dweaponOffsetY, vr_3dweaponOffsetZ);
 				Vector3 sl = (sc.x, sc.z, sc.y);
 				t += ((-1 - sl.x) * v3.x / sl.x, (1 - sl.y) * v3.y / sl.y, (1 - sl.z) * v3.z / sl.z);
 			}

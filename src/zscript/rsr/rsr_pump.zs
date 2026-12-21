@@ -81,13 +81,13 @@ class RSP abstract
 
 	clearscope static bool TestCvarOn(Name n)	// a cvar that is ON unless set to 0
 	{
-		let cv = CVar.FindCVar(n);
+		let cv = RSQBV_CvKeep.Find(n);
 		return !cv || cv.GetInt() != 0;
 	}
 
 	clearscope static bool TestCvar(Name n)
 	{
-		let cv = CVar.FindCVar(n);
+		let cv = RSQBV_CvKeep.Find(n);
 		return cv && cv.GetBool();
 	}
 
@@ -100,7 +100,7 @@ class RSP abstract
 
 	clearscope static bool SteadyOn()
 	{
-		let cv = CVar.FindCVar('vr_two_handed_weapons');
+		let cv = RSQBV_CvKeep.Find('vr_two_handed_weapons');
 		return !cv || cv.GetBool();
 	}
 
@@ -1082,7 +1082,7 @@ class RSP_Handler : EventHandler
 
 	clearscope static RSP_Handler Get()
 	{
-		return RSP_Handler(EventHandler.Find('RSP_Handler'));
+		return RSP_Handler(RSQBV_CvKeep.Handler('RSP_Handler'));
 	}
 
 	static RSP_State StateOf(PlayerPawn mo)

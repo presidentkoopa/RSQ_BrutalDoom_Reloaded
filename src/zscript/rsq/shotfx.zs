@@ -180,12 +180,12 @@ class RSQ_ShotFX : EventHandler
 	// drawn. Server settings (they were playsim actors then; since 2026-12-12 they are particles, PutDot).
 	static double Gap()	// units between a tracer's dots: 12 (Dakka's own) to 48
 	{
-		let cv = CVar.FindCVar('sv_rsq_tb_spacing');
+		let cv = RSQBV_CvKeep.Find('sv_rsq_tb_spacing');
 		return cv ? clamp(cv.GetFloat(), 12.0, 48.0) : 12.0;
 	}
 	static int Cap()	// most dots alive at once: 600 as before, 100 to 600
 	{
-		let cv = CVar.FindCVar('sv_rsq_tb_maxdots');
+		let cv = RSQBV_CvKeep.Find('sv_rsq_tb_maxdots');
 		return cv ? clamp(cv.GetInt(), 100, MAX_DOTS) : MAX_DOTS;
 	}
 
@@ -202,13 +202,13 @@ class RSQ_ShotFX : EventHandler
 
 	static bool On()
 	{
-		let cv = CVar.FindCVar('sv_rsq_true_bullets');	// "True Bullets: On / Off": one switch for the rounds and their look
-		return cv && cv.GetBool();
+			// "True Bullets: On / Off": one switch for the rounds and their look
+		return sv_rsq_true_bullets;
 	}
 
 	static RSQ_ShotFX Get()
 	{
-		return RSQ_ShotFX(EventHandler.Find('RSQ_ShotFX'));
+		return RSQ_ShotFX(RSQBV_CvKeep.Handler('RSQ_ShotFX'));
 	}
 
 	static void Count(int d, int s)

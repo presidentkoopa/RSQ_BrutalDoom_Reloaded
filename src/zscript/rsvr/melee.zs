@@ -37,7 +37,7 @@ class RSVR_MeleeHandler : EventHandler
 
 	static bool KeyHeld(PlayerPawn mo)
 	{
-		let h = RSVR_MeleeHandler(EventHandler.Find('RSVR_MeleeHandler'));
+		let h = RSVR_MeleeHandler(RSQBV_CvKeep.Handler('RSVR_MeleeHandler'));
 		if (!h || !mo || !mo.player)
 			return false;
 		int n = mo.PlayerNumber();
@@ -61,7 +61,7 @@ class RSVR_MeleeHandler : EventHandler
 		if (e.Type != InputEvent.Type_KeyDown && e.Type != InputEvent.Type_KeyUp)
 			return false;
 		let me = players[consoleplayer];
-		let cv = CVar.GetCVar('rsvr_axe_keys', me);
+		let cv = RSQBV_CvKeep.Get('rsvr_axe_keys', me);
 		String keys = cv ? cv.GetString() : "";
 		if (keys != axeKeysFrom)
 		{
@@ -223,7 +223,7 @@ class RSVR_MeleeHandler : EventHandler
 
 	static RSVR_Hand HandOf(PlayerPawn mo, bool off = false)
 	{
-		let h = RSVR_MeleeHandler(EventHandler.Find('RSVR_MeleeHandler'));
+		let h = RSVR_MeleeHandler(RSQBV_CvKeep.Handler('RSVR_MeleeHandler'));
 		if (!h || !mo || !mo.player)
 			return null;
 		int n = mo.PlayerNumber();
@@ -456,13 +456,13 @@ class RSVR_Hand play
 	// Both are user cvars (CVARINFO.rsvr), read per player so a netgame cannot disagree.
 	clearscope static double Cv(PlayerPawn mo, Name n, double def)
 	{
-		let cv = mo && mo.player ? CVar.GetCVar(n, mo.player) : CVar.FindCVar(n);
+		let cv = mo && mo.player ? RSQBV_CvKeep.Get(n, mo.player) : RSQBV_CvKeep.Find(n);
 		return cv ? cv.GetFloat() : def;
 	}
 
 	clearscope static int CvI(PlayerPawn mo, Name n, int def)
 	{
-		let cv = mo && mo.player ? CVar.GetCVar(n, mo.player) : CVar.FindCVar(n);
+		let cv = mo && mo.player ? RSQBV_CvKeep.Get(n, mo.player) : RSQBV_CvKeep.Find(n);
 		return cv ? cv.GetInt() : def;
 	}
 
@@ -794,7 +794,7 @@ class RSVR_Hand play
 
 	static double CVarF(Name n, double def)
 	{
-		let cv = CVar.FindCVar(n);
+		let cv = RSQBV_CvKeep.Find(n);
 		return cv ? cv.GetFloat() : def;
 	}
 
@@ -825,11 +825,11 @@ class RSVR_Hand play
 		pBod = ph.bod[0];
 		pByaw = ph.byaw[0];
 		pStamp = ph.stamp[0];
-		vu = CVarF('vr_vunits_per_meter', 34);
-		ws = CVarF('vr_weaponScale', 1.02);
-		ox = CVarF('vr_3dweaponOffsetX', 0);
-		oy = CVarF('vr_3dweaponOffsetY', 0);
-		oz = CVarF('vr_3dweaponOffsetZ', 0);
+		vu = vr_vunits_per_meter;
+		ws = vr_weaponScale;
+		ox = vr_3dweaponOffsetX;
+		oy = vr_3dweaponOffsetY;
+		oz = vr_3dweaponOffsetZ;
 		return true;
 	}
 
@@ -904,8 +904,7 @@ class RSVR_Hand play
 	// height kept -- the tracking space turning, which no pair of arms does. The angle, or 0. Asked only with no step kept.
 	double FrameTurn(PlayerPawn mo)
 	{
-		let cv = CVar.FindCVar('vr_snapTurn');
-		double snap = cv ? cv.GetFloat() : 45.0;
+		double snap = vr_snapTurn;
 		if (snap <= SNAP_DEG)
 			return 0;
 		let m = RSQ_PoseHandler.Of(mo, RSQ_Pose.MAIN);
@@ -1409,7 +1408,7 @@ class RSVR_Hand play
 	{
 		if (!mo || !mo.player)
 			return false;
-		let cv = CVar.FindCVar('rsqa_rumble_backup');
+		let cv = RSQBV_CvKeep.Find('rsqa_rumble_backup');
 		if (!cv || cv.GetInt() == 0)
 			return false;
 		// the cached lookup (rsvr_lookup.zs): the same service, without walking the engine's service map on every buzz,
@@ -1417,8 +1416,7 @@ class RSVR_Hand play
 		let s = RSVR_Lookup.Find("RSQA_Service").Next();
 		if (!s)
 			return false;
-		let cs = CVar.FindCVar('vr_control_scheme');
-		bool left = off != (cs && cs.GetInt() >= 10);	// the off hand is the left controller for a right-handed player
+		bool left = off != (vr_control_scheme >= 10);	// the off hand is the left controller for a right-handed player
 		return s.GetInt("buzz", "RSVR", mo.PlayerNumber(), left ? 1 : 0) == 1;
 	}
 
@@ -1821,7 +1819,7 @@ class RSVR_AxeSeek : Thinker
 		axe.vel = nd * spd;
 		axe.angle = VectorAngle(nd.x, nd.y);
 		axe.pitch = -asin(clamp(nd.z, -1, 1));
-		if (CVar.FindCVar('rsvr_axe_seek_log') && CVar.FindCVar('rsvr_axe_seek_log').GetInt())
+		if (RSQBV_CvKeep.Find('rsvr_axe_seek_log') && RSQBV_CvKeep.Find('rsvr_axe_seek_log').GetInt())
 			Console.Printf("RSVR axe seek t%d: %.0f units to %s, turned %.1f deg", axe.Level.maptime, d, tgt.GetClassName(), ang);
 	}
 }

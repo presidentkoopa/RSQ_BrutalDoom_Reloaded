@@ -965,9 +965,24 @@ class RSQ_Hands : Weapon
 
 	// put a layer on a state only when it changes, so a pose is not
 	// restarted every tic
+	// (structure lane 2026-12-21: the state a label stands for in a class never changes, so the last answer of each layer is
+	// kept: finding it cut the label into names and searched the engine's whole list for each, for every hand on every tic)
+	private transient int slId[4];
+	private transient class<Actor> slCls[4];
+	private transient String slLab[4];
+	private transient State slWant[4];
 	void SetLayer(PlayerInfo p, int id, Actor caller, String label)
 	{
-		State want = caller.FindStateByString(label);
+		State want = null;
+		int sl = 0;
+		class<Actor> cc = caller.GetClass();
+		while (sl < 4 && slCls[sl] && slId[sl] != id) sl++;
+		if (sl < 4 && slCls[sl] == cc && slLab[sl] == label) want = slWant[sl];
+		else
+		{
+			want = caller.FindStateByString(label);
+			if (sl < 4) { slId[sl] = id; slCls[sl] = cc; slLab[sl] = label; slWant[sl] = want; }
+		}
 		let psp = p.FindPSprite(id);
 		if (psp && psp.Caller == caller && psp.CurState == want)
 			return;

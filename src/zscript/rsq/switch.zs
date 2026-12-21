@@ -41,7 +41,7 @@ class RSQ_Switch : EventHandler
 			let mo = p.mo;
 			if (!mo)
 				continue;
-			bool on = CVar.GetCVar('rsq_instant_switch', p).GetBool();
+			bool on = RSQBV_CvKeep.Get('rsq_instant_switch', p).GetBool();
 			if (on)
 				p.cheats |= CF_INSTANTWEAPSWITCH;
 			else
@@ -73,7 +73,7 @@ class RSQ_Switch : EventHandler
 				okPrev[k] = (p.WeaponState & SwitchOk(h)) != 0;
 				wPrev[k] = HandWeapon(p, h);
 			}
-			if (p.PendingWeapon != WP_NOCHANGE && CVar.GetCVar('rsq_switch_log', p).GetInt() > 1)
+			if (p.PendingWeapon != WP_NOCHANGE && RSQBV_CvKeep.Get('rsq_switch_log', p).GetInt() > 1)
 			{
 				int lh = ph < 0 ? 0 : ph;
 				let ps = p.GetPSprite(Layer(lh));
@@ -136,7 +136,7 @@ class RSQ_Switch : EventHandler
 
 	static void Log(PlayerInfo p, int h, Weapon from, Weapon to, int steps, String what)
 	{
-		if (CVar.FindCVar('rsq_switch_log') && CVar.FindCVar('rsq_switch_log').GetInt())
+		if (RSQBV_CvKeep.Find('rsq_switch_log') && RSQBV_CvKeep.Find('rsq_switch_log').GetInt())
 			Console.Printf("RSQ switch t%d (%s hand): %s -> %s: %d deselect frames, %s", level.maptime, h ? "off" : "main",
 				from ? from.GetClassName() : 'none', to ? to.GetClassName() : 'none', steps, what);
 	}

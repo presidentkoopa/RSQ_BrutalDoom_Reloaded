@@ -40,10 +40,10 @@ class RSLD_ScaleCv : Service
 		let k = RSLD_ScaleCv(Service.Find("RSLD_ScaleCv"));
 		if (k && !k.looked)
 		{
-			k.on = CVar.FindCVar('rsld_scale');
-			k.step = CVar.FindCVar('rsld_scale_step');
-			k.world = CVar.FindCVar('rsq_mon_worldtier');	// RSQ Monsters (absent: no bonus)
-			k.ladder = CVar.FindCVar('rsq_mon_bdtier');		// RSQ Monsters' World Tier Ladder switch
+			k.on = RSQBV_CvKeep.Find('rsld_scale');
+			k.step = RSQBV_CvKeep.Find('rsld_scale_step');
+			k.world = RSQBV_CvKeep.Find('rsq_mon_worldtier');	// RSQ Monsters (absent: no bonus)
+			k.ladder = RSQBV_CvKeep.Find('rsq_mon_bdtier');		// RSQ Monsters' World Tier Ladder switch
 			k.looked = true;
 		}
 		return k;
