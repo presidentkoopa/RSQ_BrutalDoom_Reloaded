@@ -1029,8 +1029,23 @@ class RSQ_Hands : Weapon
 	// Where the gun-side hands sit for the gun in hand (ui scope, inherited).
 	// The incoming translation is the weapon bob every layer gets; the hook is
 	// added to it. The free hand keeps Ermac's own placement on its controller.
+	// RSQ Avatar's arms (rsq/guest.zs)
+	private transient ui RSQ_LayerGuest guest;
+	private transient ui bool guestSought;
+
 	override Vector3, Vector3 ModifyBobLayer3D(Vector3 translation, Vector3 rotation, int layer, double ticfrac)
 	{
+		if (layer >= RSQ_LayerGuest.FIRST && layer <= RSQ_LayerGuest.LAST)
+		{
+			if (!guestSought) { guestSought = true; guest = RSQ_LayerGuest.Find(); }
+			if (guest)
+			{
+				Vector3 gt, gr;
+				[gt, gr] = guest.Place(self, layer, ticfrac);
+				return gt, gr;
+			}
+			return translation, rotation;
+		}
 		// 2026-10-23: THE VR SCOPE'S COLLIMATED DOT (rsq/scope.zs). It is placed here, per
 		// rendered FRAME, and not from a tic hook, because holding still against the world while
 		// the head moves is the entire point of it: a dot sampled at tic rate visibly lags.

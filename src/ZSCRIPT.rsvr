@@ -22,6 +22,7 @@ version "4.14"	// 1.97 F5: WorldHitscanPreFired is 4.13+; qzd17.3 is 4.14.3
 #include "zscript/rsq/rlock.zs"
 #include "zscript/rsq/handtable.zs"
 #include "zscript/rsq/gunmoves.zs"
+#include "zscript/rsq/guest.zs"	// who may place layers of its own (RSQ Avatar's arms)
 #include "zscript/rsq/hands.zs"
 #include "zscript/rsq/ballistics.zs"
 #include "zscript/rsq/fists.zs"
